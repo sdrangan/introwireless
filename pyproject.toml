@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "introwireless"
+version = "0.1.0"
+description = "Helpers for the Introduction to Wireless Communications course"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Sundeep Rangan", email = "srangan@nyu.edu"}]
+# Sionna and the Pluto driver are added with the first lab that needs them.
+dependencies = ["numpy"]
+
+[tool.setuptools.packages.find]
+include = ["introwireless*"]

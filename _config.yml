@@ -1,0 +1,69 @@
+title: "Introduction to Wireless Communications"
+description: "Wireless communications from antennas to MIMO, simulated in Sionna and measured on a software radio"
+remote_theme: just-the-docs/just-the-docs
+baseurl: "/introwireless"
+url: "https://sdrangan.github.io"
+
+nav_sort: case_insensitive
+search_enabled: true
+
+# Everything else in the repo is published, so units/<topic>/ is a live deck.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - introwireless/
+  - README.md
+  - CLAUDE.md
+  - pyproject.toml
+  - materials.xml
+
+defaults:
+  - scope:
+      path: "demos"
+    values:
+      nav_exclude: true
+  - scope:
+      path: "labs"
+    values:
+      nav_exclude: true
+  - scope:
+      path: "units"
+    values:
+      nav_exclude: true
+
+# Mermaid diagrams. Without this block, ```mermaid fences render as plain code
+# blocks rather than diagrams -- just-the-docs only loads the library when a
+# version is pinned here. The version is fetched from the jsdelivr CDN at page
+# load; check https://data.jsdelivr.com/v1/package/npm/mermaid before bumping it.
+mermaid:
+  version: "11.16.1"
+
+# Markdown options
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Callouts. Without this block just-the-docs emits no CSS for .note/.warning,
+# so `{: .note }` markers render as plain blockquotes with no styling.
+# Usage — the marker must sit directly above the block, with NO blank line:
+#
+#     {: .warning }
+#     > Text of the warning.
+#
+callouts_level: loud
+callouts:
+  note:
+    title: Note
+    color: blue
+  warning:
+    title: Warning
+    color: red
+  important:
+    title: Important
+    color: yellow
+
+github_repo_url: "https://github.com/sdrangan/introwireless"

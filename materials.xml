@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Corrections to the course materials the LLM Grader portal serves from this
+     repo: a unit, title or description that no slide or docs page gives.
+     Read on every sync.  Schema: llmgrader_materials.xsd in llmgrader. -->
+<materials>
+</materials>

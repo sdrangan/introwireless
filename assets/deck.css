@@ -1,0 +1,26 @@
+/* The look of every deck: units/<topic>/index.html */
+:root{color-scheme:light}html,body{height:100%;margin:0;background:#fff}
+.reveal{font:28px/1.35 "Source Sans 3",system-ui,sans-serif;color:#142033}
+.reveal .slides{text-align:left}.reveal .slides section{height:100%;padding:0 50px;box-sizing:border-box}
+.reveal *{box-sizing:border-box}.reveal .katex *{box-sizing:content-box}
+.reveal h1{font-size:46px;line-height:1.08;margin:22px 0 20px;font-weight:700}
+.reveal p,.reveal ul,.reveal ol{margin:0 0 18px}.reveal ul,.reveal ol{padding-left:30px}.reveal li{margin-bottom:12px}
+.chain{display:flex;gap:5px;list-style:none;padding:14px 0 0!important;margin:0!important;font-size:18px}
+.chain li{flex:1;text-align:center;background:#e8edf5;color:#4a566b;padding:6px 4px;margin:0}
+.chain li.on{background:#1457d9;color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.two>*{min-width:0}
+.reveal svg{display:block;width:100%;font-size:17px;fill:#4a566b}.reveal .three svg{font-size:25px}#many-paths .two{grid-template-columns:1.25fr 1fr}.narrow #many-paths .two{grid-template-columns:1fr}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}.three h2{font-size:34px;margin:0;color:#1457d9}.three p{font-size:24px;margin:0 0 8px}
+iframe{width:100%;height:520px;border:0;display:block}
+.key{font-size:32px;font-weight:600}.reveal .katex-display{margin:18px 0}
+.reveal button,#nb{font:600 22px/1 "Source Sans 3",system-ui,sans-serif;background:#1457d9;color:#fff;border:0;border-radius:6px;padding:14px 20px;cursor:pointer}
+
+.question{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:start}.question{font-size:25px}.question img{display:block;max-height:150px!important;margin:0 0 12px!important}.question li{margin-bottom:8px!important}.question p,.question ol{margin-bottom:12px!important}
+.reveal .llmgrader-question-points{font-size:22px}.reveal .llmgrader-question-open{display:block;font-size:24px;font-weight:600}.reveal .llmgrader-question-qr{width:300px;margin-bottom:8px}
+.narrow .question{grid-template-columns:1fr;gap:12px;font-size:28px}.narrow .reveal .llmgrader-question-qr{display:none}
+#nb{position:fixed;left:12px;bottom:12px;z-index:40;font-size:16px;background:#e8edf5;color:#142033}
+#np{position:fixed;inset:auto 0 0;z-index:35;max-height:45%;overflow:auto;background:#142033;color:#fff;padding:18px 24px 70px;font:18px/1.5 "Source Sans 3",system-ui,sans-serif}#np p{max-width:70ch;margin:0 auto 10px}
+:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+.narrow .reveal .slides section{padding:0 24px}.narrow .chain{flex-wrap:wrap}.narrow .chain li{flex:1 0 18%}
+.narrow .two,.narrow .three{grid-template-columns:1fr;gap:16px}.narrow iframe{height:880px}.narrow .three>div{display:grid;grid-template-columns:160px 1fr;column-gap:14px}.narrow .three p{font-size:22px}.narrow .three svg{grid-column:2;grid-row:1/3}.narrow .three h2{align-self:end}.narrow .reveal h1{font-size:42px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
