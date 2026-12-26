@@ -1,4 +1,4 @@
-title: "Introduction to Wireless Communications"
+title: "Intro to Wireless"
 description: "Wireless communications from antennas to MIMO, simulated in Sionna and measured on a software radio"
 remote_theme: just-the-docs/just-the-docs
 baseurl: "/introwireless"
