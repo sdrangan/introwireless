@@ -95,6 +95,20 @@ Each slide is a `<section>` with:
 Before pushing, check the deck in a browser at laptop size and at phone width. When
 LLM Grader's deck check is released, also run `llmgrader_validate units/<topic>`.
 
+## Code and notation
+
+`docs/conventions/index.md` is the course's notation, for students. Follow it, and add to it when a
+unit brings a new convention.
+
+- Show the formula in class. In code, use the library: SciPy's `Rotation`, and Sionna's
+  `orientation`, `look_at` and `scene.wavelength`. Write a function by hand only if no library has it.
+- Check a simulation against theory once, in one cell. Do not carry the hand calculation through
+  the notebook.
+- `Rotation.from_euler("ZYX", ...)`, in capitals. `"zyx"` is another rotation, and gives no error.
+- Sionna's `orientation` is yaw, pitch, roll in radians, as plain Python numbers: `math.radians`,
+  not `np.radians`.
+- To add a demo or change its notebook, use the `add-demo` skill in `.claude/skills/`.
+
 ## Writing
 
 Plain and short. US spelling. Say *planned* where something is not ready.

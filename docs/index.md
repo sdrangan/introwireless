@@ -20,6 +20,7 @@ with a software radio.
 * [Getting started](./getting_started/)
 * [Units](./units/): objectives, slides and problems, in the order taught
 * [Demos](./demos/) and [labs](./labs/)
+* [Conventions](./conventions/): signs, units and angles
 * [Support](./support/): software and radio setup
 
 The course is ECE-GY 6023 at NYU, taught by
