@@ -11,7 +11,7 @@ Working notes for whoever writes the material, not a syllabus.
 ## Shape of the course
 
 - Students move inward from the antenna. A transceiver block appears when a unit
-  needs it, and every deck shows the whole chain with the current block lit.
+  needs it.
 - Channel estimation comes right after OFDM. The OFDM unit simulates with a known
   channel; the next takes it away, because over the air nobody provides it.
 - Coding, fading capacity and adaptation then run without a break.

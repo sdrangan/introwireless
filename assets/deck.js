@@ -1,12 +1,7 @@
-// Shared by every deck: the header strip, live figures, equations and notes.
+// Shared by every deck: live figures, equations and notes.
 // Load after reveal.js, its notes plugin, KaTeX and KaTeX auto-render.
 {
-const CHAIN = ['Bits', 'Code', 'Modulate', 'Upconvert', 'Channel', 'Downconvert', 'Sync', 'Equalize', 'Decode'];
-const lit = (document.body.dataset.block || '').split(' ');
 const slides = [...document.querySelectorAll('.slides section')];
-
-const strip = `<ul class="chain" aria-hidden="true">${CHAIN.map(c => `<li${lit.includes(c) ? ' class="on"' : ''}>${c}</li>`).join('')}</ul>`;
-for (const slide of slides) slide.insertAdjacentHTML('afterbegin', strip);
 
 // data-figure is the only place a figure and its settings are written.
 for (const slide of slides) {

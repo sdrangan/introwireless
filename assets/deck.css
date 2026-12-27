@@ -7,37 +7,32 @@ html,body,.reveal-viewport{height:100%;margin:0;background:var(--bg)}
 .reveal .slides section{height:100%;padding:42px 72px 0;background:url(nyu_wireless_violet.png) right 72px top 30px/134px auto no-repeat}
 .kick{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--violet);font-weight:600;margin:0 0 10px!important}
 .reveal h1{font:600 43px/1.12 var(--serif);margin:0 0 26px;color:var(--ink);max-width:950px}
-.reveal p,.reveal ul{margin:0 0 16px}.reveal ul{padding-left:26px}.reveal li{margin-bottom:12px}
+.reveal p,.reveal ul{margin:0 0 16px}.reveal ul{padding-left:26px}.reveal li{margin-bottom:14px}.reveal li ul{margin:10px 0 0}.reveal li li{margin-bottom:6px;font-size:.92em}
 .reveal b{font-weight:600}.reveal .katex-display{margin:14px 0 18px}
-.two{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center}.two>*{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;min-height:470px}.two>*{min-width:0}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.four h2{font-size:23px;font-weight:600;margin:12px 0 2px}.four p{font-size:19px;line-height:1.35;color:var(--soft);margin:0}
 .card{background:#fff;border:2px solid var(--line);border-radius:11px;padding:18px}
 .callout{background:var(--deep);color:#F7F5FA;border-radius:11px;padding:16px 22px;margin:22px 0 0!important}
 .reveal svg.pic{display:block;width:100%;height:auto;font-family:var(--sans);font-size:20px;fill:var(--ink)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:18px}.three h2{font-size:32px;margin:0;color:var(--violet)}.three p{font-size:22px;margin:0 0 8px}.reveal .three svg.pic{font-size:25px}
 .wide{grid-template-columns:1.25fr 1fr}
-/* A live figure takes the whole slide, so the strip gives way to it. */
+/* A live figure takes the whole slide. */
 .reveal iframe{width:100%;height:548px;border:0;display:block;max-width:none;max-height:none;margin:0}
-section[data-kind=figure] .chain{display:none}.reveal section[data-kind=figure] h1{margin-bottom:12px}
+.reveal section[data-kind=figure] h1{margin-bottom:12px}
 .reveal button{font:600 20px/1 var(--sans);background:var(--violet);color:#fff;border:0;border-radius:8px;padding:14px 20px;cursor:pointer}
 /* A question from LLM Grader, with its link and QR code. */
 .question{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start;font-size:23px;line-height:1.35}
 .reveal .question img{display:block;max-width:100%;max-height:150px;margin:0 0 12px}.reveal .question p,.reveal .question ol{margin-bottom:10px}.reveal .question li{margin-bottom:6px}
 .reveal .llmgrader-question-points{font-size:20px}.reveal .llmgrader-question-open{display:block;font-size:22px;font-weight:600;color:var(--violet)}.reveal .llmgrader-question-qr{width:260px;margin-bottom:8px}
-/* The transceiver strip runs along the bottom in this theme. */
-.chain{position:absolute;left:130px;right:130px;bottom:16px;display:flex;gap:4px;list-style:none;padding:0!important;margin:0!important;font-size:14px;line-height:1.3}
-.chain li{flex:1;text-align:center;background:#EEE6F3;color:var(--soft);padding:5px 2px;margin:0!important}
-.chain li.on{background:var(--violet);color:#fff;font-weight:600}
 .reveal section.dark{background:var(--deep) url(nyu_wireless_white.png) right 72px top 30px/134px auto no-repeat;color:#F7F5FA;border-left:16px solid var(--bright);padding-top:96px}
-.dark .kick{color:#C9A8E6}.reveal .dark h1{color:#F7F5FA;font-size:62px;margin:70px 0 20px}.dark p{color:#D9CCE5}.dark .chain{display:none}
+.dark .kick{color:#C9A8E6}.reveal .dark h1{color:#F7F5FA;font-size:62px;margin:70px 0 20px}.dark p{color:#D9CCE5}
 #nb{position:fixed;left:12px;bottom:12px;z-index:40;font:600 16px/1 var(--sans);background:var(--violet);color:#F7F5FA;border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
 #np{position:fixed;inset:auto 0 0;z-index:35;max-height:45%;overflow:auto;background:var(--deep);color:#F7F5FA;padding:18px 24px 70px;font:18px/1.5 var(--sans)}#np p{max-width:70ch;margin:0 auto 10px}
 .reveal .controls{color:var(--violet)}.reveal:has(section.dark.present) .controls{color:#C9A8E6}.reveal .slide-number{background:none;color:var(--soft)}
 :focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 .narrow .reveal .slides section{padding:28px 26px 0;background-size:110px auto;background-position:right 26px top 24px}
 .narrow .kick{max-width:440px}.narrow .reveal h1{font-size:40px;margin-top:22px}.narrow .reveal .dark h1{font-size:52px}
-.narrow .two{grid-template-columns:1fr;gap:22px}.narrow .four{grid-template-columns:1fr 1fr;gap:16px}.narrow .card{padding:12px}
-.narrow .chain{left:26px;right:26px;bottom:100px;flex-wrap:wrap}.narrow .chain li{flex:1 0 18%}
+.narrow .two{min-height:0;grid-template-columns:1fr;gap:22px}.narrow .four{grid-template-columns:1fr 1fr;gap:16px}.narrow .card{padding:12px}
 .narrow .three{grid-template-columns:1fr;gap:16px}.narrow .three>div{display:grid;grid-template-columns:160px 1fr;column-gap:14px}.narrow .three svg.pic{grid-column:2;grid-row:1/3}.narrow .three h2{align-self:end}.narrow .reveal iframe{height:910px}
 .narrow .question{grid-template-columns:1fr;gap:12px;font-size:26px}.narrow .reveal .llmgrader-question-qr{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
