@@ -1,7 +1,7 @@
 // Shared physics and drawing for the multipath figures. Distances in m, time in ns, frequency in GHz.
 const MP = (() => {
   const C = 0.299792458, FC = 2.4, LAMBDA = C / FC;
-  const COLORS = ['#1457d9', '#d9480f', '#0b7a75', '#a3195b', '#8a6100'];
+  const COLORS = ['#57068C', '#B4570F', '#138A80', '#A3195B', '#1F5FA8'];
   // Walls are infinite planes x=at or y=at. Each gives one reflection (image method).
   const SCENES = {
     room: { w: 12, h: 7, tx: [3, 1.2], rx: [8.5, 4.2], gamma: -0.8,
@@ -44,10 +44,10 @@ const MP = (() => {
   function drawRoom(svg, scene, rx) {
     const S = 100, X = p => p[0] * S, Y = p => (scene.h - p[1]) * S, ps = paths(scene, rx);
     svg.setAttribute('viewBox', `-14 -14 ${scene.w * S + 28} ${scene.h * S + 28}`);
-    let h = `<rect width="${scene.w * S}" height="${scene.h * S}" fill="#f1f4f9"/>`;
+    let h = `<rect width="${scene.w * S}" height="${scene.h * S}" fill="#EEE9F4"/>`;
     for (const [axis, at] of scene.walls) h += axis === 'x'
-      ? `<rect x="${at * S - 7}" y="-7" width="14" height="${scene.h * S + 14}" fill="#38445a"/>`
-      : `<rect x="-7" y="${Y([0, at]) - 7}" width="${scene.w * S + 14}" height="14" fill="#38445a"/>`;
+      ? `<rect x="${at * S - 7}" y="-7" width="14" height="${scene.h * S + 14}" fill="#5A6B85"/>`
+      : `<rect x="-7" y="${Y([0, at]) - 7}" width="${scene.w * S + 14}" height="14" fill="#5A6B85"/>`;
     ps.forEach((p, i) => {
       // In the one-wall scene the reflection lies on top of the direct path, so lift it a little.
       const lift = scene === SCENES.wall && i ? -26 : 0;
@@ -55,8 +55,8 @@ const MP = (() => {
       if (lift) q[0][1] += lift;
       h += `<path d="${line(q)}" fill="none" stroke="${COLORS[i]}" stroke-width="${i ? 5 : 8}"/>`;
     });
-    const dot = (p, t, c, id) => `<g id="${id}"><circle cx="${X(p)}" cy="${Y(p)}" r="60" fill="transparent"/><circle cx="${X(p)}" cy="${Y(p)}" r="24" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${X(p)}" y="${Y(p) + 66}" text-anchor="middle" font-size="38" font-weight="700" fill="#142033" stroke="#f1f4f9" stroke-width="9" paint-order="stroke">${t}</text></g>`;
-    svg.innerHTML = h + dot(scene.tx, 'TX', '#142033', 'tx') + dot(rx, 'RX', '#1457d9', 'rx');
+    const dot = (p, t, c, id) => `<g id="${id}"><circle cx="${X(p)}" cy="${Y(p)}" r="60" fill="transparent"/><circle cx="${X(p)}" cy="${Y(p)}" r="24" fill="${c}" stroke="#fff" stroke-width="5"/><text x="${X(p)}" y="${Y(p) + 66}" text-anchor="middle" font-size="38" font-weight="700" fill="#2A0D45" stroke="#EEE9F4" stroke-width="9" paint-order="stroke">${t}</text></g>`;
+    svg.innerHTML = h + dot(scene.tx, 'TX', '#2A0D45', 'tx') + dot(rx, 'RX', '#57068C', 'rx');
     return ps;
   }
 
@@ -66,14 +66,14 @@ const MP = (() => {
     const x = t => L + (t - t0) / (t1 - t0) * (R - L), y = v => Bt - v / top * (Bt - T);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     let h = '';
-    for (const v of [0, 1]) h += `<path d="M${L} ${y(v)}H${R}" stroke="#cdd5e1"/><text x="${L - 8}" y="${y(v) + 6}" text-anchor="end">${v}</text>`;
+    for (const v of [0, 1]) h += `<path d="M${L} ${y(v)}H${R}" stroke="#D3C8DE"/><text x="${L - 8}" y="${y(v) + 6}" text-anchor="end">${v}</text>`;
     for (const t of [-40, -20, 0, 20, 40, 60]) h += `<text x="${x(t)}" y="${Bt + 20}" text-anchor="${t === 60 ? 'end' : 'middle'}">${t}</text>`;
     if (label) h += `<text x="${(L + R) / 2}" y="${H - 4}" text-anchor="middle">Excess delay (ns)</text>`;
     const pts = [];
     for (let i = 0; i <= 500; i++) { const t = t0 + (t1 - t0) * i / 500; pts.push([x(t), y(response(ps, B, t))]); }
-    h += `<path d="${line(pts)}L${R} ${Bt}L${L} ${Bt}Z" fill="#142033" opacity=".1"/>`;
+    h += `<path d="${line(pts)}L${R} ${Bt}L${L} ${Bt}Z" fill="#2A0D45" opacity=".1"/>`;
     ps.forEach((p, i) => { h += `<path d="M${x(p.tau)} ${Bt}V${y(Math.abs(p.g))}" stroke="${COLORS[i]}" stroke-width="4"/><circle cx="${x(p.tau)}" cy="${y(Math.abs(p.g))}" r="5.5" fill="${COLORS[i]}"/>`; });
-    svg.innerHTML = h + `<path d="${line(pts)}" fill="none" stroke="#142033" stroke-width="2.5"/>`;
+    svg.innerHTML = h + `<path d="${line(pts)}" fill="none" stroke="#2A0D45" stroke-width="2.5"/>`;
   }
 
   // Gain in dB of the tap at the direct-path delay, relative to the direct path alone.
@@ -83,13 +83,13 @@ const MP = (() => {
     const x = c => L + (c + 25) / 50 * (R - L), y = v => Bt - (Math.max(-25, Math.min(8, v)) + 25) / 33 * (Bt - T);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     let h = '';
-    for (const v of [0, -10, -20]) h += `<path d="M${L} ${y(v)}H${R}" stroke="#cdd5e1"/><text x="${L - 8}" y="${y(v) + 6}" text-anchor="end">${v}</text>`;
+    for (const v of [0, -10, -20]) h += `<path d="M${L} ${y(v)}H${R}" stroke="#D3C8DE"/><text x="${L - 8}" y="${y(v) + 6}" text-anchor="end">${v}</text>`;
     for (const c of [-20, -10, 0, 10, 20]) h += `<text x="${x(c)}" y="${Bt + 20}" text-anchor="middle">${c}</text>`;
     const pts = [];
     for (let c = -25; c <= 25; c += .1) pts.push([x(c), y(tapDb(scene, [base[0] + c / 100, base[1]], B))]);
-    h += `<text x="${(L + R) / 2}" y="${H - 4}" text-anchor="middle">Receiver movement (cm)</text><path d="${line(pts)}" fill="none" stroke="#142033" stroke-width="2.5"/>`;
+    h += `<text x="${(L + R) / 2}" y="${H - 4}" text-anchor="middle">Receiver movement (cm)</text><path d="${line(pts)}" fill="none" stroke="#2A0D45" stroke-width="2.5"/>`;
     const g = tapDb(scene, [base[0] + cm / 100, base[1]], B);
-    svg.innerHTML = h + `<path d="M${x(cm)} ${T}V${Bt}" stroke="#1457d9" stroke-dasharray="4 4"/><circle cx="${x(cm)}" cy="${y(g)}" r="8" fill="#1457d9" stroke="#fff" stroke-width="2"/>`;
+    svg.innerHTML = h + `<path d="M${x(cm)} ${T}V${Bt}" stroke="#57068C" stroke-dasharray="4 4"/><circle cx="${x(cm)}" cy="${y(g)}" r="8" fill="#57068C" stroke="#fff" stroke-width="2"/>`;
     return g;
   }
   return { C, FC, LAMBDA, SCENES, COLORS, paths, pulse, response, tapDb, drawRoom, drawCIR, drawFading };

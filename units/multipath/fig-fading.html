@@ -8,16 +8,17 @@
    "bw": {"min": 10, "max": 1000, "unit": "MHz", "default": 400, "about": "bandwidth"},
    "cm": {"min": -25, "max": 25, "unit": "cm", "default": 0, "about": "receiver movement"}}}
 </script>
+<link rel="stylesheet" href="../../assets/nyu.css">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
-body{margin:0;padding:4px;background:#fff;color:#142033;font:16px/1.35 "Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:4px;background:var(--bg);color:var(--ink);font:16px/1.35 var(--sans)}
 main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;max-width:1240px;margin:auto}
-svg{display:block;width:100%;height:auto;font-size:16px;fill:#4a566b}#room{touch-action:none}#rx{cursor:grab}
-h2{font-size:18px;margin:0 0 2px}h2 b{color:#1457d9}
+svg{display:block;width:100%;height:auto;font-size:16px;fill:var(--soft)}#room{touch-action:none}#rx{cursor:grab}
+h2{font-size:18px;margin:0 0 2px}h2 b{color:var(--violet)}
 form{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px 28px;align-items:end}
-label{font-weight:600}input{display:block;width:100%;height:32px;accent-color:#1457d9;margin:0}
-button,select{font:600 16px/1 inherit;font-family:inherit;height:44px;padding:0 16px;border-radius:6px;border:1px solid #142033;background:#fff;color:#142033}
-button{background:#1457d9;border-color:#1457d9;color:#fff}:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+label{font-weight:600}input{display:block;width:100%;height:32px;accent-color:var(--violet);margin:0}
+button,select{font:600 16px/1 inherit;font-family:inherit;height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+button{background:var(--violet);border-color:var(--violet);color:#fff}:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 #say{margin:12px 0 0;font-size:18px;min-height:3em}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:1fr 1fr}#say{margin-top:4px}#room{width:68%;margin:auto}#cir,#fade{width:84%;margin:auto}}
 </style></head><body><main>

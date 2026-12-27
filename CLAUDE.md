@@ -37,7 +37,8 @@ coding. So:
   (page), and unit id `multipath` in LLM Grader. **No unit numbers in folder names
   or ids**, because units get reordered. Numbers appear only in page titles,
   `nav_order` and the unit's display name.
-- `assets/`: shared by the decks. `llmgrader-question.js` is a copy from the
+- `assets/`: shared by the decks. `nyu.css` holds the colors and fonts, `deck.css` the slide
+  layout, `deck.js` the strip, equations and notes. `llmgrader-question.js` is a copy from the
   llmgrader repo; replace it, never edit it.
 - `introwireless/`: Python package for the labs.
 
@@ -62,6 +63,12 @@ Each slide is a `<section>` with:
 | `data-figure` | The figure file and the settings it opens with. The only place they are written. |
 | `<aside class="notes">` | The spoken explanation. |
 
+- **Style lives in `assets/`, never in a deck.** No `<style>` block in `index.html`. A new
+  color goes in `nyu.css`; a new layout goes in `deck.css`. A figure links `nyu.css`.
+- Above the heading, `<p class="kick">` names the section: `RF signals · Ports`.
+- A simple picture on every slide: inline SVG with `class="pic"`, `role="img"` and an
+  `aria-label`.
+- Phasors are RMS, so power is \(|a|^2\) with no factor of 1/2.
 - One heading per slide, first. It states the point, except on a solution slide,
   where it does not give the answer.
 - Text and equations go in the HTML, not in JavaScript. Only the source reaches
