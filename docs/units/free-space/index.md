@@ -11,14 +11,24 @@ How a signal gets from one antenna to another with nothing in the way.
 
 ## Objectives
 
-* Model RF signals and interfaces with S-parameters
-* Compute and visualize antenna patterns
-* Compute path loss with the Friis formula
-* Model orientation with frames of reference and rotation matrices
+1. Compute reflected, transferred and consumed power from S-parameters
+2. Describe a plane wave: direction, wavenumber, frequency, polarization
+3. Identify the bands and power levels of common wireless products
+4. Calculate power and gain in dB, dBm and dBi
+5. Convert to and from spherical coordinates, and integrate over solid angle
+6. Compute the power radiated into an angular region
+7. Compute and plot directivity, gain and efficiency in Sionna
+8. Derive the Friis formula, and use it to compute path loss
+9. Find an antenna's gain in any orientation, with rotation matrices
 
 ## Slides
 
-[Open the slides](../../../units/free-space/). *Three sections so far: RF signals, EM waves and antennas.*
+[Open the slides](../../../units/free-space/). *Four sections so far: RF signals, EM waves, antennas and free-space path loss.*
+
+## Demos
+
+* [Antenna Patterns in Sionna](../../demos/antennas/): make an antenna, place a base station and a phone, and turn the phone.
+* [Spherical Coordinates and Rotations](../../demos/rotations/): find a direction as the antenna sees it, and tilt a base station.
 
 ## Lab
 

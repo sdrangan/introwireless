@@ -11,7 +11,8 @@ Make an antenna, place a base station and a phone, and see what happens to the l
 turns.
 
 [Open in Google Colab](https://colab.research.google.com/github/sdrangan/introwireless/blob/main/demos/antennas/antenna_patterns.ipynb){: .btn .btn-purple }
-[View the notebook](https://github.com/sdrangan/introwireless/blob/main/demos/antennas/antenna_patterns.ipynb){: .btn }
+[Read the notebook](./notebook.html){: .btn }
+[Source on GitHub](https://github.com/sdrangan/introwireless/blob/main/demos/antennas/antenna_patterns.ipynb){: .btn }
 
 This demo goes with the [antennas section](../../../units/free-space/#/section-antennas) of Unit 1.
 

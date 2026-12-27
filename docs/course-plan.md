@@ -23,10 +23,15 @@ Working notes for whoever writes the material, not a syllabus.
 
 ### 1. Free Space Propagation (`free-space`)
 
-- Model RF signals and interfaces with S-parameters
-- Compute and visualize antenna patterns
-- Compute path loss with the Friis formula
-- Model orientation with frames of reference and rotation matrices
+- Compute reflected, transferred and consumed power from S-parameters
+- Describe a plane wave: direction, wavenumber, frequency, polarization
+- Identify the bands and power levels of common wireless products
+- Calculate power and gain in dB, dBm and dBi
+- Convert to and from spherical coordinates, and integrate over solid angle
+- Compute the power radiated into an angular region
+- Compute and plot directivity, gain and efficiency in Sionna
+- Derive the Friis formula, and use it to compute path loss
+- Find an antenna's gain in any orientation, with rotation matrices
 - **Lab:** Import an antenna pattern simulated in HFSS into Sionna and compute the received power along a path.
 - Draw on: wirelesscomm unit01_antennas
 

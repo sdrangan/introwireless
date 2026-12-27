@@ -10,5 +10,6 @@ has_children: true
 Short worked examples shown in class, with code you can run.
 
 * [Antenna patterns in Sionna](./antennas/)
+* [Spherical coordinates and rotations](./rotations/)
 
 More are planned.
