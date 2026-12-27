@@ -72,6 +72,8 @@ Each slide is a `<section>` with:
   `aria-label`.
 - Phasors are RMS: `v_p(t) = \sqrt{2} Re{V e^{j2\pi ft}}`, so power is `|a|^2` with no factor of
   1/2. The subscript `p` marks a real passband signal.
+- `Z_ref` is the reference impedance for a, b and S. `Z_0` is only ever the characteristic
+  impedance of a line.
 - One heading per slide, first. It states the point, except on a solution slide,
   where it does not give the answer.
 - Text and equations go in the HTML, not in JavaScript. Only the source reaches
