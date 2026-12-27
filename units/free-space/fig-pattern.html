@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Antenna pattern explorer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="figure-settings">
+{"about": "An antenna pattern in 3D with its two main cuts, and the gain in one chosen direction. The radius is gain in dB, with -20 dBi at the center.",
+ "settings": {
+   "ant": {"values": {"iso": "isotropic", "dipole": "half-wave dipole along z", "bs": "3GPP base station element", "ue": "3GPP handset element"}, "default": "dipole"},
+   "theta": {"min": 0, "max": 180, "unit": "degrees", "default": 60, "about": "angle from the z axis"},
+   "phi": {"min": -180, "max": 180, "unit": "degrees", "default": 30, "about": "angle from the x axis"}}}
+</script>
+<link rel="stylesheet" href="../../assets/figure.css">
+<style>
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:6px 26px;align-items:center}#c{touch-action:none;cursor:grab}
+form{grid-column:1/-1;grid-template-columns:auto 1fr 1fr;margin:0}#say{font-size:19px;min-height:2.6em;margin:0}#out{font-size:21px;margin:0 0 4px}#out b{color:var(--violet)}
+@media(max-width:760px){main{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}form select{grid-column:1/-1}#c{width:86%;margin:auto}}
+</style></head><body><main>
+<canvas id="c" width="1100" height="860" role="img" aria-label="The pattern in 3D. Drag to turn it."></canvas>
+<div><p id="out" aria-live="polite"></p><p id="say"></p><svg id="s" viewBox="0 0 520 262" role="img" aria-label="Two cuts through the pattern: vertical, through the z axis, and horizontal"></svg></div>
+<form onsubmit="return false"><select id="ant" aria-label="Antenna"></select>
+<label for="theta">θ, from the z axis: <b id="tt"></b><input id="theta" type="range" min="0" max="180"></label>
+<label for="phi">φ, from the x axis: <b id="pt"></b><input id="phi" type="range" min="-180" max="180"></label></form>
+</main><script src="../../assets/figure.js"></script><script src="../../assets/patterns.js"></script><script>
+{
+const { $, path } = FIG, D = Math.PI / 180, V = '#57068C', O = '#B4570F', S = '#5E5468', ctx = $('c').getContext('2d');
+$('ant').innerHTML = Object.entries(PAT.LIST).map(([k, a]) => `<option value="${k}">${a.name}</option>`).join('');
+$('ant').value = PAT.LIST[FIG.q.get('ant')] ? FIG.q.get('ant') : 'dipole'; $('theta').value = FIG.num('theta', 60, 0, 180); $('phi').value = FIG.num('phi', 30, -180, 180);
+let az = -62 * D, el = 20 * D;
+const rad = g => Math.max(0, (g + 20) / 28), sgn = v => (v < -.05 ? '−' : '') + Math.abs(v).toFixed(1);
+const col = (u, k) => { const a = [226, 210, 240], b = [87, 6, 140]; return `rgb(${a.map((v, i) => Math.round((v + (b[i] - v) * u) * k)).join()})`; };
+function draw() {
+  const A = PAT.LIST[$('ant').value], th = +$('theta').value, ph = +$('phi').value, cx = 550, cy = 440, R = 370;
+  const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+  const P = (x, y, z) => [cx + R * (-sa * x + ca * y), cy - R * (-se * ca * x - se * sa * y + ce * z), ce * ca * x + ce * sa * y + se * z];
+  const at = (t, p, r) => P(r * Math.sin(t * D) * Math.cos(p * D), r * Math.sin(t * D) * Math.sin(p * D), r * Math.cos(t * D));
+  const quads = [], n = 6, G = {}; const g = (t, p) => G[t + ',' + p] ??= A.g(t, p);
+  for (let t = 0; t < 180; t += n) for (let p = -180; p < 180; p += n) {
+    const c = [[t, p], [t + n, p], [t + n, p + n], [t, p + n]], q = c.map(([a, b]) => at(a, b, rad(g(a, b)))), m = g(t + n / 2, p + n / 2);
+    quads.push([(q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4, q, rad(m), t + n / 2, p + n / 2]);
+  }
+  ctx.clearRect(0, 0, 1100, 860); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const axis = (v, name) => { const a = P(0, 0, 0), b = P(...v.map(x => 1.08 * x)); ctx.strokeStyle = S; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.fillStyle = '#2A0D45'; ctx.font = 'italic 34px "IBM Plex Sans",Arial'; ctx.fillText(name, b[0] + 10, b[1] + 4); };
+  const ax = [[[1, 0, 0], 'x'], [[0, 1, 0], 'y'], [[0, 0, 1], 'z']];
+  ax.forEach(a => axis(...a));
+  quads.sort((a, b) => a[0] - b[0]);
+  for (const [, q, u, t, p] of quads) {
+    const nx = Math.sin(t * D) * Math.cos(p * D), ny = Math.sin(t * D) * Math.sin(p * D), nz = Math.cos(t * D), light = .82 + .18 * Math.max(0, ce * ca * nx + ce * sa * ny + se * nz);
+    ctx.fillStyle = col(Math.min(1, u), light); ctx.strokeStyle = 'rgba(247,245,250,.45)'; ctx.lineWidth = 1;
+    ctx.beginPath(); q.forEach((a, i) => i ? ctx.lineTo(a[0], a[1]) : ctx.moveTo(a[0], a[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.globalAlpha = .35; ax.forEach(a => axis(...a)); ctx.globalAlpha = 1;
+  const v = A.g(th, ph), o = P(0, 0, 0), d = at(th, ph, 1.12), h = at(th, ph, rad(v));
+  ctx.strokeStyle = O; ctx.lineWidth = 5; ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(d[0], d[1]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#fff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(h[0], h[1], 11, 0, 7); ctx.fill(); ctx.stroke();
+  // Two cuts
+  const cut = (x0, f, title, l0, l90) => {
+    let s = ''; for (const r of [-10, 0]) s += `<circle cx="${x0}" cy="136" r="${105 * rad(r)}" fill="none" stroke="#C9B9D8" stroke-width="1.5"/>`;
+    s += `<path d="M${x0 - 112} 136H${x0 + 112}M${x0} 24V248" stroke="#C9B9D8" stroke-width="1.5"/><text x="${x0 + 3}" y="${136 - 105 * rad(0) - 3}" font-size="13">0 dBi</text>`;
+    const pts = [...Array(181)].map((_, i) => { const a = i * 2, r = 105 * rad(f(a)); return [x0 + r * Math.cos(a * D), 136 - r * Math.sin(a * D)]; });
+    return s + `<path d="${path(pts)}Z" fill="${V}" fill-opacity=".14" stroke="${V}" stroke-width="3"/><text x="${x0}" y="14" text-anchor="middle" font-weight="600">${title}</text><text x="${x0 + 116}" y="142" font-style="italic">${l0}</text><text x="${x0 + 6}" y="36" font-style="italic">${l90}</text>`;
+  };
+  $('s').innerHTML = cut(124, a => { const t = 90 - a; const w = ((t + 180) % 360 + 360) % 360 - 180; return A.g(Math.abs(w), w >= 0 ? 0 : 180); }, 'Vertical cut', 'x', 'z') + cut(390, a => A.g(90, a), 'Horizontal cut', 'x', 'y');
+  $('out').innerHTML = `Gain along the line: <b>${v < -40 ? 'none' : sgn(v) + ' dBi'}</b>`; const m = PAT.average(A.g);
+  $('say').textContent = `Average over all directions: ${Math.abs(m) < .06 ? '0.0' : sgn(m)} dB. ${A.note}`;
+  $('tt').textContent = th + '°'; $('pt').textContent = (ph < 0 ? '−' : '') + Math.abs(ph) + '°';
+}
+let last = null; const c = $('c');
+c.onpointerdown = e => { last = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+c.onpointermove = e => { if (!last) return; az -= (e.clientX - last[0]) * .008; el = Math.max(-1.4, Math.min(1.4, el + (e.clientY - last[1]) * .008)); last = [e.clientX, e.clientY]; draw(); };
+c.onpointerup = c.onpointercancel = () => last = null;
+for (const i of ['ant', 'theta', 'phi']) $(i).oninput = draw; draw();
+}
+</script></body></html>

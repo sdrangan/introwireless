@@ -38,7 +38,7 @@ coding. So:
   or ids**, because units get reordered. Numbers appear only in page titles,
   `nav_order` and the unit's display name.
 - `assets/`: shared by the decks. `nyu.css` holds the colors and fonts, `deck.css` the slide
-  layout, `deck.js` the equations, live figures and notes. `figure.css` and `figure.js` serve the small live figures. `llmgrader-question.js` is a copy from the
+  layout, `deck.js` the equations, live figures and notes. `figure.css` and `figure.js` serve the small live figures, and `patterns.js` holds the antenna patterns. `llmgrader-question.js` is a copy from the
   llmgrader repo; replace it, never edit it.
 - `introwireless/`: Python package for the labs.
 
