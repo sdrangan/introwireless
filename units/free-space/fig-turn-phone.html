@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turn the phone</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="figure-settings">
+{"about": "A phone turning on a table, seen from above, with 3GPP handset antennas on its edges. The gain toward the base station is that of the best antenna.",
+ "settings": {
+   "set": {"values": {"8": "one antenna, top edge", "84": "top and bottom edges", "1357": "four corners", "12345678": "all eight positions"}, "default": "8"},
+   "deg": {"min": 0, "max": 360, "unit": "degrees", "default": 0, "about": "how far the phone has turned from pointing at the base station"},
+   "play": {"values": {"0": "paused", "1": "turning"}, "default": "1"}}}
+</script>
+<link rel="stylesheet" href="../../assets/figure.css">
+</head><body>
+<svg id="s" viewBox="0 10 560 250" role="img" aria-label="Phone from above, its pattern, and the direction to the base station"></svg>
+<svg id="g" viewBox="0 0 560 150" role="img" aria-label="Gain toward the base station against how far the phone has turned"></svg>
+<form onsubmit="return false"><select id="set" aria-label="Antennas"><option value="8">One antenna, top edge</option><option value="84">Top and bottom edges</option><option value="1357">Four corners</option><option value="12345678">All eight positions</option></select><button id="play" type="button">Pause</button>
+<label for="deg" style="grid-column:1/-1">Phone turned by: <b id="dt"></b><input id="deg" type="range" min="0" max="360"></label></form>
+<script src="../../assets/figure.js"></script><script src="../../assets/patterns.js"></script><script>
+{
+const { $, path } = FIG, D = Math.PI / 180, V = '#57068C', O = '#B4570F', S = '#5E5468', cx = 165, cy = 135;
+// TR 38.901 Figure 7.3-2: positions on a 15 by 7 cm phone, as (along the length, across). Each points out from the center.
+const POS = { 1: [75, 35], 2: [0, 35], 3: [-75, 35], 4: [-75, 0], 5: [-75, -35], 6: [0, -35], 7: [75, -35], 8: [75, 0] };
+const sgn = v => (v < -.05 ? '−' : '') + Math.abs(v).toFixed(1), rad = g => 122 * (g + 20) / 25.3;
+if ([...$('set').options].some(o => o.value === FIG.q.get('set'))) $('set').value = FIG.q.get('set');
+let base = FIG.num('deg', 0, 0, 360), t0 = 0;
+const gain = (a, set) => { let b = [-99, 0]; for (const k of set) { const g = PAT.LIST.ue.g(90, a - Math.atan2(POS[k][1], POS[k][0]) / D); if (g > b[0] + 1e-9) b = [g, k]; } return b; };
+function draw(sec) {
+  const r = ((base + 30 * (sec - t0)) % 360 + 360) % 360; now = sec; $('deg').value = r;
+  const set = $('set').value, [g, k] = gain(-r, set), pts = [...Array(181)].map((_, i) => { const a = i * 2, q = rad(gain(a, set)[0]), w = (a + r) * D; return [cx + q * Math.cos(w), cy - q * Math.sin(w)]; });
+  let s = `<path d="${path(pts)}Z" fill="${V}" fill-opacity=".14" stroke="${V}" stroke-width="3"/><path d="M${cx} ${cy}H452" stroke="${O}" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+  s += `<g transform="translate(${cx} ${cy}) rotate(${-r})"><rect x="-56" y="-26" width="112" height="52" rx="8" fill="#fff" stroke="#2A0D45" stroke-width="3"/><path d="M42 -7v14" stroke="#2A0D45" stroke-width="3"/>` +
+    Object.entries(POS).map(([n, p]) => `<circle cx="${p[0] * .75}" cy="${-p[1] * .75}" r="${n == k ? 8 : 5}" fill="${n == k ? O : set.includes(n) ? V : '#D3C8DE'}"/>`).join('') + '</g>';
+  s += `<circle cx="${cx + rad(g)}" cy="${cy}" r="7" fill="#fff" stroke="${O}" stroke-width="4"/><path d="M480 170V96M464 170h32M468 96h24M470 108h20" stroke="#2A0D45" stroke-width="4"/><text x="480" y="196" text-anchor="middle" font-weight="600">Base station</text>`;
+  s += `<text x="480" y="38" text-anchor="middle" font-size="30" font-weight="600" fill="${O}">${sgn(g)} dBi</text><text x="480" y="62" text-anchor="middle">antenna ${k}</text>`;
+  $('s').innerHTML = s;
+  const X = a => 46 + a * 1.4, Y = v => 14 + (8 - v) * 4;
+  let h = ''; for (const v of [0, -10, -20]) h += `<path d="M46 ${Y(v)}H550" stroke="#D3C8DE" stroke-width="1.5"/><text x="40" y="${Y(v) + 6}" text-anchor="end" font-size="15">${v < 0 ? '−' + -v : v}</text>`;
+  for (const a of [0, 90, 180, 270, 360]) h += `<text x="${Math.min(538, X(a))}" y="146" text-anchor="middle" font-size="15">${a}°</text>`;
+  h += `<path d="${path([...Array(181)].map((_, i) => [X(2 * i), Y(gain(-2 * i, set)[0])]))}" fill="none" stroke="${V}" stroke-width="3.5"/><circle cx="${X(r)}" cy="${Y(g)}" r="7" fill="${O}"/><text x="4" y="13" font-size="15">dBi</text>`;
+  $('g').innerHTML = h; $('dt').textContent = Math.round(r) + '°';
+}
+let now = 0; const again = FIG.motion($('play'), draw);
+$('deg').oninput = e => { base = +e.target.value; t0 = now; again(); }; $('set').onchange = again;
+}
+</script></body></html>
