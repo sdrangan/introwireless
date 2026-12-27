@@ -1,0 +1,13 @@
+/* Course colors and fonts, in one place. Decks get them through deck.css;
+   figures link this file directly. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600&display=swap");
+:root{
+  color-scheme:light;
+  --bg:#F7F5FA; --ink:#2A0D45; --soft:#5E5468; --line:#DCD2E6;
+  --violet:#57068C; --deep:#330662; --bright:#8900E1;
+  --in:#57068C;   /* wave in, direct path */
+  --out:#B4570F;  /* wave out, reflection */
+  --sig:#138A80;  /* signal conductor */
+  --gnd:#5A6B85;  /* ground conductor */
+  --sans:"IBM Plex Sans",Arial,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}

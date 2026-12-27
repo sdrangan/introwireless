@@ -18,7 +18,7 @@ How a signal gets from one antenna to another with nothing in the way.
 
 ## Slides
 
-*Planned.*
+[Open the slides](../../../units/free-space/). *First section so far: RF signals.*
 
 ## Lab
 
