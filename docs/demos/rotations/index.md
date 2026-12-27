@@ -18,12 +18,12 @@ This demo goes with [Unit 1](../../units/free-space/).
 ## What you will do
 
 * Convert between Cartesian and spherical coordinates
-* Turn an object with yaw, pitch and roll, and see why the order matters
+* Turn an object with SciPy's `Rotation`, and see why the order matters
 * Move a direction between the global frame and the antenna's own frame
-* Find the best tilt for a base station
-* Predict the path gain at any orientation, and check it against Sionna
+* Tilt a base station in Sionna, and find the best tilt
+* Turn a phone, and lose the signal to polarization
 
-Only the last step needs Sionna. To run it on your computer, see
+Only the last two steps need Sionna. To run it on your computer, see
 [Antenna Patterns in Sionna](../antennas/#running-it).
 
 ## Yaw, pitch and roll
@@ -34,11 +34,13 @@ The purple face is the screen. A positive pitch points it **down**.
 
 ## Two rules to remember
 
-| To go from | to | use |
-|---|---|---|
-| local | global | <i>v</i> = <i>R v</i>′ |
-| global | local | <i>v</i>′ = <i>R</i><sup>T</sup> <i>v</i> |
+| To go from | to | formula | SciPy |
+|---|---|---|---|
+| local | global | <i>v</i> = <i>R v</i>′ | `R.apply(v)` |
+| global | local | <i>v</i>′ = <i>R</i><sup>T</sup> <i>v</i> | `R.inv().apply(v)` |
 
 ## Tilting a base station
 
-<img src="images/tilt.png" alt="Gain toward the phone against the tilt of the base station, with a peak at 13 degrees" width="520">
+In Sionna, set the `orientation` of each device. It works out the directions, the gains and the polarization.
+
+<img src="images/tilt.png" alt="Path gain against the tilt of the base station, with a peak near 13 degrees" width="520">
