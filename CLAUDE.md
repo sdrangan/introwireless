@@ -38,7 +38,7 @@ coding. So:
   or ids**, because units get reordered. Numbers appear only in page titles,
   `nav_order` and the unit's display name.
 - `assets/`: shared by the decks. `nyu.css` holds the colors and fonts, `deck.css` the slide
-  layout, `deck.js` the equations, live figures and notes. `llmgrader-question.js` is a copy from the
+  layout, `deck.js` the equations, live figures and notes. `figure.css` and `figure.js` serve the small live figures. `llmgrader-question.js` is a copy from the
   llmgrader repo; replace it, never edit it.
 - `introwireless/`: Python package for the labs.
 
@@ -58,7 +58,7 @@ Each slide is a `<section>` with:
 | `id` | Required. Lower case with hyphens. Never changed or reused once pushed. |
 | `data-kind` | Required: `concept`, `figure`, `question` or `solution`. |
 | `data-describe` | Required with a figure. What it shows and what to notice, for someone who cannot see it. |
-| `data-question` | `multipath/two-path-resolution`: the unit id, then the qtag in lower case with hyphens. On a question slide it goes on an empty `<div>`, which the portal's question fills. On a solution slide it goes on the `<section>`. |
+| `data-question` | `multipath/two-path-resolution`: the unit id, then the qtag in lower case with hyphens. On a question slide it goes on an empty `<div>`, which `llmgrader_fill_questions` fills. On a solution slide it goes on the `<section>`. |
 | `data-question-link` | On an empty `<div>` of a question slide: the link and QR code. |
 | `data-figure` | The figure file and the settings it opens with. The only place they are written. |
 | `<aside class="notes">` | The spoken explanation. |
@@ -74,15 +74,20 @@ Each slide is a `<section>` with:
   1/2. The subscript `p` marks a real passband signal.
 - `Z_ref` is the reference impedance for a, b and S. `Z_0` is only ever the characteristic
   impedance of a line.
+- A deck has an `outline` slide after the title, and a dark `section-<name>` slide opens each section.
 - One heading per slide, first. It states the point, except on a solution slide,
   where it does not give the answer.
 - Text and equations go in the HTML, not in JavaScript. Only the source reaches
   the tutor.
-- Never copy a question's text into a slide. Name it.
+- Never copy a question's text into a slide by hand. Name it, then run
+  `llmgrader_fill_questions <topic>` in `introwireless-soln`, which writes it in. Never
+  edit between its markers. Run it with `--check` before pushing.
 - Notes are public, and students' assistants read them. Put the common mistake on
   the solution slide, not the question slide.
 - Do not push a solution slide until the class has seen the question. Until then it
   waits in `introwireless-soln/held/`.
+- A small figure can sit beside text: an `<iframe>` in a `.two` slide, with `figure.css` and `figure.js`.
+- A very wide picture needs two drawings: `.flat`, and `.tall` for phones.
 - A figure is a standalone HTML file with a `figure-settings` block. Every setting
   works from the query string. Its scripts are files in this repo, never from
   another site.

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>A moving plane wave</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="figure-settings">
+{"about": "A plane wave moving right at the speed of light, slowed down six billion times, with the field at one point against time.",
+ "settings": {
+   "ghz": {"min": 1, "max": 10, "unit": "GHz", "default": 2.4, "about": "frequency"},
+   "play": {"values": {"0": "paused", "1": "moving"}, "default": "1"}}}
+</script>
+<link rel="stylesheet" href="../../assets/figure.css">
+</head><body>
+<svg id="s" viewBox="0 0 560 372" role="img" aria-label="Electric and magnetic fields along the direction of travel, moving right. Below, the electric field at one point against time."></svg>
+<form onsubmit="return false"><label for="f">Frequency: <b id="ft"></b><input id="f" type="range" min="1" max="10" step="0.1"></label><button id="play" type="button">Pause</button></form>
+<p id="say" aria-live="off"></p>
+<script src="../../assets/figure.js"></script><script>
+{
+const { $, path, arrow } = FIG, E = '#57068C', H = '#138A80', S = '#5E5468', C = 30; // cm per ns
+$('f').value = FIG.num('ghz', 2.4, 1, 10);
+const X = x => 50 + x * 15.5, y0 = 118, W = 30, SLOW = 6;   // 30 cm takes 6 s on screen
+function draw(sec) {
+  const f = +$('f').value, lam = C / f, ns = sec / SLOW, e = x => Math.cos(2 * Math.PI * (f * ns - x / lam)), n = 240;
+  let g = `<path d="M50 ${y0}H532" stroke="${S}" stroke-width="2"/>` + arrow(500, y0, 545, y0, S, 2);
+  const hp = [], ep = [];
+  for (let i = 0; i <= n; i++) { const x = W * i / n, v = e(x); ep.push([X(x), y0 - 78 * v]); hp.push([X(x) - 17 * v, y0 + 32 * v]); }
+  for (let x = 0; x <= W; x += 1.25) { const v = e(x); g += `<path d="M${X(x)} ${y0}l${-17 * v} ${32 * v}" stroke="${H}" stroke-width="1.6" opacity=".55"/><path d="M${X(x)} ${y0}v${-78 * v}" stroke="${E}" stroke-width="1.6" opacity=".55"/>`; }
+  g += `<path d="${path(hp)}" fill="none" stroke="${H}" stroke-width="3"/><path d="${path(ep)}" fill="none" stroke="${E}" stroke-width="4"/>`;
+  g += `<text x="14" y="40" fill="${E}" font-size="22" font-weight="600">E</text><text x="14" y="178" fill="${H}" font-size="22" font-weight="600">H</text><text x="538" y="${y0 + 26}" font-size="20" font-style="italic">x</text>`;
+  // One wavelength
+  g += `<path d="M50 214H${X(lam)}M50 207v14M${X(lam)} 207v14" stroke="${S}" stroke-width="2" fill="none"/><text x="${Math.min(420, X(lam) + 10)}" y="${lam > 24 ? 206 : 220}">λ = ${lam.toFixed(1)} cm</text>`;
+  // Field at x = 0 against time, last nanosecond at the right edge
+  const y1 = 304, T = t => 50 + (t - ns + 1) * 465, pts = [];
+  for (let i = 0; i <= n; i++) { const t = ns - 1 + i / n; pts.push([T(t), y1 - 40 * Math.cos(2 * Math.PI * f * t)]); }
+  g += `<path d="M50 ${y1}H532" stroke="${S}" stroke-width="2"/><path d="${path(pts)}" fill="none" stroke="${E}" stroke-width="3"/>`;
+  g += `<circle cx="515" cy="${y1 - 40 * e(0)}" r="7" fill="#B4570F"/><circle cx="50" cy="${y0 - 78 * e(0)}" r="7" fill="#B4570F"/>`;
+  g += `<text x="50" y="252" fill="#B4570F" font-weight="600">E at the dot, over the last nanosecond</text><text x="538" y="${y1 + 24}" font-size="20" font-style="italic">t</text>`;
+  g += `<text x="50" y="366">Period 1/f = ${(1 / f).toFixed(2)} ns</text>`;
+  $('s').innerHTML = g; $('ft').textContent = f.toFixed(1) + ' GHz';
+}
+$('say').textContent = 'Shown six billion times slower. The speed is the same at every frequency.';
+const again = FIG.motion($('play'), draw); $('f').oninput = again;
+}
+</script></body></html>

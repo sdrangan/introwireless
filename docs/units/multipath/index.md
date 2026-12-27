@@ -20,7 +20,7 @@ Why the receiver hears many copies of one signal, and what bandwidth does to the
 
 ## Slides
 
-[Open the slides](../../../units/multipath/). *Sample: four slides so far.*
+[Open the slides](../../../units/multipath/). *Sample: three slides so far.*
 
 ## Lab
 

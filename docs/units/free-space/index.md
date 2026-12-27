@@ -18,7 +18,7 @@ How a signal gets from one antenna to another with nothing in the way.
 
 ## Slides
 
-[Open the slides](../../../units/free-space/). *First section so far: RF signals.*
+[Open the slides](../../../units/free-space/). *Two sections so far: RF signals and EM waves.*
 
 ## Lab
 
