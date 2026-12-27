@@ -58,7 +58,7 @@ Each slide is a `<section>` with:
 | `id` | Required. Lower case with hyphens. Never changed or reused once pushed. |
 | `data-kind` | Required: `concept`, `figure`, `question` or `solution`. |
 | `data-describe` | Required with a figure. What it shows and what to notice, for someone who cannot see it. |
-| `data-question` | `multipath/two-path-resolution`: the unit id, then the qtag in lower case with hyphens. On a question slide it goes on an empty `<div>`, which the portal's question fills. On a solution slide it goes on the `<section>`. |
+| `data-question` | `multipath/two-path-resolution`: the unit id, then the qtag in lower case with hyphens. On a question slide it goes on an empty `<div>`, which `llmgrader_fill_questions` fills. On a solution slide it goes on the `<section>`. |
 | `data-question-link` | On an empty `<div>` of a question slide: the link and QR code. |
 | `data-figure` | The figure file and the settings it opens with. The only place they are written. |
 | `<aside class="notes">` | The spoken explanation. |
@@ -79,7 +79,9 @@ Each slide is a `<section>` with:
   where it does not give the answer.
 - Text and equations go in the HTML, not in JavaScript. Only the source reaches
   the tutor.
-- Never copy a question's text into a slide. Name it.
+- Never copy a question's text into a slide by hand. Name it, then run
+  `llmgrader_fill_questions <topic>` in `introwireless-soln`, which writes it in. Never
+  edit between its markers. Run it with `--check` before pushing.
 - Notes are public, and students' assistants read them. Put the common mistake on
   the solution slide, not the question slide.
 - Do not push a solution slide until the class has seen the question. Until then it

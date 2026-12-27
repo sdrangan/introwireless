@@ -97,13 +97,37 @@
 <section id="two-port-power-question" data-kind="question" data-describe="A source drives port 1 of a two-port with a 10 dBm incident wave, and port 2 is connected to a 50 ohm load.">
 <p class="kick">RF signals · Question</p>
 <h1>Question: power through a two-port</h1>
-<div class="question"><div data-question="free-space/two-port-power"></div><div data-question-link="free-space/two-port-power"></div></div>
+<div class="question"><div data-question="free-space/two-port-power"><!-- llmgrader:question free-space/two-port-power f95590755728 (generated: edit the unit XML) -->
+<div class="llmgrader-question-body">
+<img src="question-figures/free_space_images-two_port.png" alt="A source connected to port 1 of a two-port S, and a 50 ohm load connected to port 2. An arrow marks the 10 dBm wave a1 going into port 1.">
+<p>The two-port has \(Z_{\text{ref}} = 50\ \Omega\) at both ports, a \(50\ \Omega\) load, and
+\[ S = \begin{bmatrix} 0.3 &amp; -0.8j \\ -0.8j &amp; 0.3 \end{bmatrix} \]
+Incident power: 10 dBm. Find, in mW and dBm (you may leave logs in):</p>
+<ol type="a">
+    <li>The power reflected at port 1</li>
+    <li>The power supplied to the two-port</li>
+    <li>The power delivered to the load. What is \(a_2\), and why?</li>
+    <li>The power dissipated in the two-port</li>
+</ol>
+</div>
+<div class="llmgrader-question-points">a: 2 points, b: 2 points, c: 4 points, d: 2 points</div>
+<!-- /llmgrader:question --></div><div data-question-link="free-space/two-port-power"></div></div>
 <aside class="notes"><p>Allow about five minutes. The previous slide has every definition that is needed.</p></aside></section>
 
 <section id="mismatched-load-question" data-kind="question" data-describe="A two-port S with a load ZL at port 2. Waves a1 and b1 at port 1, and waves b2 and a2 between port 2 and the load.">
 <p class="kick">RF signals · Question</p>
 <h1>Question: mismatched load</h1>
-<div class="question"><div data-question="free-space/mismatched-load"></div><div data-question-link="free-space/mismatched-load"></div></div>
+<div class="question"><div data-question="free-space/mismatched-load"><!-- llmgrader:question free-space/mismatched-load a501196dab7f (generated: edit the unit XML) -->
+<div class="llmgrader-question-body">
+<img src="question-figures/free_space_images-mismatched_load.png" alt="A two-port S with a load ZL at port 2. At port 1, wave a1 goes in and b1 comes back. At port 2, wave b2 goes out to the load and a2 comes back.">
+<p>A two-port has a load \(Z_L\) at port 2. The load is not necessarily equal to the reference impedance \(Z_{\text{ref}}\), which is real.</p>
+<ol type="a">
+    <li>Find \(C_2\) such that \(a_2 = C_2\, b_2\), in terms of \(Z_L\) and \(Z_{\text{ref}}\).</li>
+    <li>Let \(S_{11} = S_{22} = 0\) and \(S_{12} = S_{21} = s\). Find \(C_1\) such that \(b_1 = C_1\, a_1\), in terms of \(C_2\) and \(s\).</li>
+</ol>
+</div>
+<div class="llmgrader-question-points">a: 5 points, b: 5 points</div>
+<!-- /llmgrader:question --></div><div data-question-link="free-space/mismatched-load"></div></div>
 <aside class="notes"><p>Allow about five minutes. Start from the definitions of a and b, and the voltage and current that the load forces at port 2.</p></aside></section>
 
 <section id="section-em-waves" class="dark divider" data-kind="concept" data-describe="A transmitter, a cable, an antenna, waves crossing a distance to a tilted antenna, and a receiver. Numbers mark where each section belongs: 1 on the cable, 2 on the waves, 3 on the antenna, 4 on the distance, 5 on the tilt. Number 2 is lit.">
@@ -176,7 +200,18 @@
 <section id="plane-wave-power-question" data-kind="question" data-describe="A 2.4 GHz plane wave of 1 nW per square meter passes through an area of 0.01 square meters.">
 <p class="kick">EM waves · Question</p>
 <h1>Question: power in a plane wave</h1>
-<div class="question"><div data-question="free-space/plane-wave-power"></div><div data-question-link="free-space/plane-wave-power"></div></div>
+<div class="question"><div data-question="free-space/plane-wave-power"><!-- llmgrader:question free-space/plane-wave-power 0c0084dc15d6 (generated: edit the unit XML) -->
+<div class="llmgrader-question-body">
+<img src="question-figures/free_space_images-plane_wave_area.png" alt="A plane wave of power density S travels right and passes through a flat area A that faces it.">
+<p>A plane wave at 2.4 GHz has power density \(S = 1\ \text{nW/m}^2\). Use \(c = 3\times 10^8\) m/s and \(\eta = 377\ \Omega\). You may leave roots and logs in your answers.</p>
+<ol type="a">
+    <li>Find the wavelength.</li>
+    <li>Find the <b>peak</b> value of the electric field.</li>
+    <li>Find the power, in dBm, through an area of \(0.01\ \text{m}^2\) that faces the wave.</li>
+</ol>
+</div>
+<div class="llmgrader-question-points">a: 2 points, b: 4 points, c: 4 points</div>
+<!-- /llmgrader:question --></div><div data-question-link="free-space/plane-wave-power"></div></div>
 <aside class="notes"><p>Allow about five minutes. The power density slide has both formulas. Watch for RMS and peak.</p></aside></section>
 
 </div></div>
