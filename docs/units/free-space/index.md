@@ -25,6 +25,11 @@ How a signal gets from one antenna to another with nothing in the way.
 
 [Open the slides](../../../units/free-space/). *Four sections so far: RF signals, EM waves, antennas and free-space path loss.*
 
+## Demos
+
+* [Antenna Patterns in Sionna](../../demos/antennas/): make an antenna, place a base station and a phone, and turn the phone.
+* [Spherical Coordinates and Rotations](../../demos/rotations/): find a direction as the antenna sees it, and tilt a base station.
+
 ## Lab
 
 *Planned.* Import an antenna pattern simulated in HFSS into Sionna and compute the received power along a path.

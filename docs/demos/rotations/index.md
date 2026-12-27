@@ -10,7 +10,10 @@ nav_order: 2
 Phones turn and base stations tilt. Find a direction as the antenna sees it, and look up the gain there.
 
 [Open in Google Colab](https://colab.research.google.com/github/sdrangan/introwireless/blob/main/demos/rotations/rotations.ipynb){: .btn .btn-purple }
-[View the notebook](https://github.com/sdrangan/introwireless/blob/main/demos/rotations/rotations.ipynb){: .btn }
+[Read the notebook](./notebook.html){: .btn }
+[Source on GitHub](https://github.com/sdrangan/introwireless/blob/main/demos/rotations/rotations.ipynb){: .btn }
+
+This demo goes with [Unit 1](../../units/free-space/).
 
 ## What you will do
 
