@@ -3,4 +3,9 @@
      repo: a unit, title or description that no slide or docs page gives.
      Read on every sync.  Schema: llmgrader_materials.xsd in llmgrader. -->
 <materials>
+  <!-- An id is the folder's name in demos/ or labs/.  A unit is a <name> from
+       llmgrader_config.xml.  Every new demo or lab needs an entry here, or the
+       next release to the portal stops. -->
+  <item id="antennas" unit="Unit 1: Free Space Propagation"/>
+  <item id="rotations" unit="Unit 1: Free Space Propagation"/>
 </materials>
