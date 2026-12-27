@@ -7,4 +7,8 @@ has_children: true
 
 # Demos
 
-*Planned.* Short worked examples shown in class, with code you can run.
+Short worked examples shown in class, with code you can run.
+
+* [Antenna patterns in Sionna](./antennas/)
+
+More are planned.
