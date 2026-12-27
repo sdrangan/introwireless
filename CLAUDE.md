@@ -74,6 +74,7 @@ Each slide is a `<section>` with:
   1/2. The subscript `p` marks a real passband signal.
 - `Z_ref` is the reference impedance for a, b and S. `Z_0` is only ever the characteristic
   impedance of a line.
+- A deck has an `outline` slide after the title, and a dark `section-<name>` slide opens each section.
 - One heading per slide, first. It states the point, except on a solution slide,
   where it does not give the answer.
 - Text and equations go in the HTML, not in JavaScript. Only the source reaches
