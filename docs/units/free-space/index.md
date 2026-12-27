@@ -23,7 +23,7 @@ How a signal gets from one antenna to another with nothing in the way.
 
 ## Slides
 
-[Open the slides](../../../units/free-space/). *Four sections so far: RF signals, EM waves, antennas and free-space path loss.*
+[Open the slides](../../../units/free-space/).
 
 ## Demos
 
