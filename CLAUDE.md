@@ -38,7 +38,7 @@ coding. So:
   or ids**, because units get reordered. Numbers appear only in page titles,
   `nav_order` and the unit's display name.
 - `assets/`: shared by the decks. `nyu.css` holds the colors and fonts, `deck.css` the slide
-  layout, `deck.js` the equations, live figures and notes. `llmgrader-question.js` is a copy from the
+  layout, `deck.js` the equations, live figures and notes. `figure.css` and `figure.js` serve the small live figures. `llmgrader-question.js` is a copy from the
   llmgrader repo; replace it, never edit it.
 - `introwireless/`: Python package for the labs.
 
@@ -83,6 +83,8 @@ Each slide is a `<section>` with:
   the solution slide, not the question slide.
 - Do not push a solution slide until the class has seen the question. Until then it
   waits in `introwireless-soln/held/`.
+- A small figure can sit beside text: an `<iframe>` in a `.two` slide, with `figure.css` and `figure.js`.
+- A very wide picture needs two drawings: `.flat`, and `.tall` for phones.
 - A figure is a standalone HTML file with a `figure-settings` block. Every setting
   works from the query string. Its scripts are files in this repo, never from
   another site.

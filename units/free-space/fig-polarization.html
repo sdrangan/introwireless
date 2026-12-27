@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Polarization</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="figure-settings">
+{"about": "The electric field seen with the wave coming toward you, and the share of its power that a linear receive antenna picks up.",
+ "settings": {
+   "mix": {"min": 0, "max": 90, "unit": "degrees", "default": 90, "about": "0 is all horizontal, 90 is all vertical"},
+   "phase": {"min": -180, "max": 180, "unit": "degrees", "default": 0, "about": "phase of the vertical part after the horizontal part"},
+   "rx": {"min": 0, "max": 180, "unit": "degrees", "default": 90, "about": "receive antenna angle from horizontal"},
+   "play": {"values": {"0": "paused", "1": "moving"}, "default": "1"}}}
+</script>
+<link rel="stylesheet" href="../../assets/figure.css">
+</head><body>
+<svg id="s" viewBox="0 0 560 300" role="img" aria-label="Path of the electric field seen head on, the receive antenna direction, and a bar with the share of power received."></svg>
+<form onsubmit="return false">
+<select id="pre" aria-label="Polarization"><option value="">Choose a wave</option><option value="90,0">Vertical</option><option value="0,0">Horizontal</option><option value="45,0">Slanted 45°</option><option value="45,-90">Circular, right hand</option><option value="45,90">Circular, left hand</option></select><button id="play" type="button">Pause</button>
+<label for="mix">H to V mix: <b id="mt"></b><input id="mix" type="range" min="0" max="90"></label>
+<label for="phase">V phase: <b id="pt"></b><input id="phase" type="range" min="-180" max="180" step="5"></label>
+<label for="rx" style="grid-column:1/-1">Receive antenna angle: <b id="rt"></b><input id="rx" type="range" min="0" max="180"></label></form>
+<script src="../../assets/figure.js"></script><script>
+{
+const { $, path, arrow } = FIG, D = Math.PI / 180, V = '#57068C', O = '#B4570F', S = '#5E5468', cx = 160, cy = 150, R = 112;
+$('mix').value = FIG.num('mix', 90, 0, 90); $('phase').value = FIG.num('phase', 0, -180, 180); $('rx').value = FIG.num('rx', 90, 0, 180);
+function draw(sec) {
+  const a = +$('mix').value * D, d = +$('phase').value * D, r = +$('rx').value * D;
+  const at = p => [cx + R * Math.cos(a) * Math.cos(p), cy - R * Math.sin(a) * Math.cos(p + d)];
+  // Share of power along the antenna: |E . p|^2 / |E|^2
+  const re = Math.cos(a) * Math.cos(r) + Math.sin(a) * Math.sin(r) * Math.cos(d), im = Math.sin(a) * Math.sin(r) * Math.sin(d), g = re * re + im * im;
+  let s = `<path d="M${cx - 135} ${cy}H${cx + 135}M${cx} ${cy - 135}V${cy + 135}" stroke="#C9B9D8" stroke-width="2"/><text x="${cx + 138}" y="${cy + 6}">H</text><text x="${cx - 6}" y="12">V</text>`;
+  s += `<path d="M${cx - 128 * Math.cos(r)} ${cy + 128 * Math.sin(r)}L${cx + 128 * Math.cos(r)} ${cy - 128 * Math.sin(r)}" stroke="${O}" stroke-width="11" stroke-linecap="round" opacity=".35"/>`;
+  s += `<path d="${path([...Array(91)].map((_, i) => at(i * 4 * D)))}" fill="none" stroke="${V}" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+  const p = at(2 * Math.PI * sec / 3 + .4); s += arrow(cx, cy, p[0], p[1], V, 5);
+  const db = 10 * Math.log10(g), h = 200 * g;
+  s += `<rect x="400" y="50" width="56" height="200" fill="#fff" stroke="${S}" stroke-width="2"/><rect x="400" y="${250 - h}" width="56" height="${h}" fill="${O}"/><text x="428" y="32" text-anchor="middle" fill="${O}" font-weight="600">Power received</text>`;
+  s += `<text x="470" y="146" font-size="22" font-weight="600" fill="#2A0D45">${Math.round(100 * g)}%</text><text x="470" y="172">${g < 1e-4 ? 'none' : (db > -.05 ? 0 : db.toFixed(1).replace('-', '−')) + ' dB'}</text>`;
+  s += `<text x="428" y="284" text-anchor="middle"><tspan fill="${V}" font-weight="600">E</tspan> and <tspan fill="${O}" font-weight="600">antenna</tspan></text>`;
+  $('s').innerHTML = s; $('mt').textContent = $('mix').value + '°'; $('pt').textContent = $('phase').value.replace('-', '−') + '°'; $('rt').textContent = $('rx').value + '°';
+}
+const again = FIG.motion($('play'), draw);
+for (const i of ['mix', 'phase', 'rx']) $(i).oninput = () => { if (i !== 'rx') $('pre').value = ''; again(); };
+$('pre').onchange = e => { if (!e.target.value) return; [$('mix').value, $('phase').value] = e.target.value.split(','); again(); };
+}
+</script></body></html>

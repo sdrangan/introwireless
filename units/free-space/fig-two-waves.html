@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Two plane waves</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/json" id="figure-settings">
+{"about": "Power of two plane waves added together, at 2.4 GHz, on a map 50 cm wide and along a line.",
+ "settings": {
+   "angle": {"min": 0, "max": 180, "unit": "degrees", "default": 180, "about": "angle between the two directions of travel"},
+   "amp": {"min": 0, "max": 1, "default": 0.7, "about": "amplitude of wave 2, with wave 1 equal to 1"},
+   "cm": {"min": 0, "max": 50, "unit": "cm", "default": 10, "about": "receiver position on the line"}}}
+</script>
+<link rel="stylesheet" href="../../assets/figure.css">
+</head><body>
+<canvas id="m" width="560" height="200" role="img" aria-label="Map of power. Bands of high and low power cross the line that the receiver moves along."></canvas>
+<svg id="s" viewBox="0 0 560 170" role="img" aria-label="Power in dB along the line."></svg>
+<form onsubmit="return false">
+<label for="angle">Angle between waves: <b id="at"></b><input id="angle" type="range" min="0" max="180"></label>
+<label for="amp">Amplitude of wave 2: <b id="bt"></b><input id="amp" type="range" min="0" max="1" step="0.05"></label>
+<label for="cm" style="grid-column:1/-1">Receiver position: <b id="ct"></b><input id="cm" type="range" min="0" max="50" step="0.1"></label></form>
+<p id="say" aria-live="polite"></p>
+<script src="../../assets/figure.js"></script><script>
+{
+const { $, path } = FIG, LAM = 12.5, K = 2 * Math.PI / LAM, W = 50, S = '#5E5468', O = '#B4570F', pxcm = 560 / W;
+$('angle').value = FIG.num('angle', 180, 0, 180); $('amp').value = FIG.num('amp', .7, 0, 1); $('cm').value = FIG.num('cm', 10, 0, 50);
+const ctx = $('m').getContext('2d'), img = ctx.createImageData(560, 200);
+// Wave 1 travels along +x. Wave 2 travels at angle th. y is up, in cm, from the line.
+const pow = (x, y, th, A) => { const d = K * (x - x * Math.cos(th) - y * Math.sin(th)); return 1 + A * A + 2 * A * Math.cos(d); };
+const dB = p => 10 * Math.log10(Math.max(p, 1e-3)), Y = d => 20 + (6 - Math.max(-20, d)) * 4.6, sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+function draw() {
+  const th = $('angle').value * Math.PI / 180, A = +$('amp').value, cm = +$('cm').value;
+  for (let j = 0, k = 0; j < 200; j++) for (let i = 0; i < 560; i++, k += 4) {
+    const u = Math.min(1, Math.max(0, (dB(pow(i / pxcm, (100 - j) / pxcm, th, A)) + 20) / 26));
+    img.data[k] = 247 - 160 * u; img.data[k + 1] = 245 - 239 * u; img.data[k + 2] = 250 - 110 * u; img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  ctx.strokeStyle = O; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.moveTo(0, 100); ctx.lineTo(560, 100); ctx.stroke(); ctx.setLineDash([]);
+  const arr = (x, y, a, n) => { ctx.save(); ctx.translate(x, y); ctx.fillStyle = 'rgba(247,245,250,.92)'; ctx.beginPath(); ctx.arc(0, 0, 32, 0, 7); ctx.fill(); ctx.rotate(-a); ctx.strokeStyle = ctx.fillStyle = '#2A0D45'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(14, 0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(12, -8); ctx.lineTo(12, 8); ctx.fill(); ctx.restore(); ctx.fillStyle = '#2A0D45'; ctx.font = '600 15px "IBM Plex Sans",Arial'; ctx.fillText(n, x - 4 - 17 * Math.sin(a), y + 5 - 17 * Math.cos(a)); };
+  arr(38, 38, 0, '1'); if (A > 0) arr(522, 162, th, '2');
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = O; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cm * pxcm, 100, 8, 0, 7); ctx.fill(); ctx.stroke();
+  let g = '', lab = ''; for (const v of [0, -10, -20]) g += `<path d="M0 ${Y(v)}H560" stroke="#D3C8DE" stroke-width="1.5"/>`, lab += `<text x="4" y="${Y(v) - 4}" stroke="#F7F5FA" stroke-width="5" paint-order="stroke">${v < 0 ? '−' + -v : v} dB</text>`;
+  const p = dB(pow(cm, 0, th, A));
+  g += `<path d="${path([...Array(561)].map((_, i) => [i, Y(dB(pow(i / pxcm, 0, th, A)))]))}" fill="none" stroke="#57068C" stroke-width="3.5"/><circle cx="${cm * pxcm}" cy="${Y(p)}" r="7" fill="${O}"/>`;
+  g += `<path d="M${560 - LAM * pxcm - 6} 156h${LAM * pxcm}m0 -6v12m${-LAM * pxcm} -12v12" stroke="${S}" stroke-width="2" fill="none"/><text x="${560 - LAM * pxcm - 16}" y="162" text-anchor="end">λ = 12.5 cm</text>`;
+  $('s').innerHTML = g + lab;
+  $('at').textContent = $('angle').value + '°'; $('bt').textContent = A.toFixed(2); $('ct').textContent = `${cm.toFixed(1)} cm, ${p <= -29.9 ? 'null' : sgn(p) + ' dB'}`;
+  const sp = LAM / (1 - Math.cos(th));
+  $('say').textContent = A === 0 ? 'One wave alone: the same power everywhere.' : sp > 100 ? 'Almost the same direction: the pattern barely changes along the line.' : `Peaks ${sp.toFixed(1)} cm apart along the line. Power relative to wave 1 alone.`;
+}
+for (const i of ['angle', 'amp', 'cm']) $(i).oninput = draw; draw();
+}
+</script></body></html>
