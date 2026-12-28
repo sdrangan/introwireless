@@ -28,7 +28,7 @@ This demo goes with the [antennas section](../../../units/free-space/#/section-a
 **In a browser.** Google Colab needs a Google account and nothing else. No GPU is needed.
 
 **On your computer.** See
-[Running the demos on your computer](../../getting_started/#running-the-demos-on-your-computer).
+[Running the demos on your computer](../../getting_started/setup.html#running-the-demos-on-your-computer).
 
 The whole notebook takes less than a minute.
 
