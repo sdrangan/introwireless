@@ -21,6 +21,7 @@ This demo goes with [Unit 3](../../units/multipath/).
 * Cut a plate of any size into tiles, and add their reflections with their phases
 * Find the area where one answer turns into the other
 * Explain the ripples with Fresnel zones
+* Find the rms delay spread and angular spread of the reflection
 * Compare with a ray tracer, Sionna RT
 
 Only the last step needs Sionna. To run it on your computer, see
@@ -48,3 +49,12 @@ A plate of the right size beats an infinite one, by about 5 dB.
 <img src="images/fresnel_zones.png" alt="Left: rings on the plate that add to the total and take away from it, in turn. The best plate just covers the first ring. Right: the total in the complex plane, which starts in a straight line and spirals in to the mirror's value." width="760">
 
 The first Fresnel zone adds to the signal, and the second takes some of it away.
+
+## One path, or many?
+
+A large plate acts as a mirror and four weak edges.
+
+<img src="images/spreads.png" alt="Left: the rms delay spread is near zero for a small plate, and grows past the crossover area to about 50 picoseconds. Right: the rms angular spread rises past the crossover area and levels off at 0.6 degrees. Both follow the model of a mirror and four edges." width="760">
+
+The edges get weaker as the plate grows, but also later and further to the side. So the spreads do not return to zero. They stay
+tiny: tens of picoseconds, and less than a degree.
