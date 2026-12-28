@@ -11,5 +11,6 @@ Short worked examples shown in class, with code you can run.
 
 * [Antenna patterns in Sionna](./antennas/)
 * [Spherical coordinates and rotations](./rotations/)
+* [Reflection from a metal plate](./reflection/)
 
 More are planned.

@@ -22,6 +22,10 @@ Why the receiver hears many copies of one signal, and what bandwidth does to the
 
 [Open the slides](../../../units/multipath/). *Sample: three slides so far.*
 
+## Demos
+
+* [Reflection from a Metal Plate](../../demos/reflection/): grow a plate from a radar target into a mirror, and see the Fresnel zones.
+
 ## Lab
 
 *Planned.* Build a channel sounder, first in Sionna with ray-traced channels, then on the Pluto.
