@@ -8,5 +8,5 @@ has_toc: false
 
 # Getting Started
 
-* [Set-Up](./setup.md): what you need. For now, that is a browser.
+* [Set-Up](./setup.md): what you need, from a browser for the slides to Python and Git for the labs.
 * [How to Use This Class](./usage.md): the slides, the questions, your own AI assistant and the demos.
