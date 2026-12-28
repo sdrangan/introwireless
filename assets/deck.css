@@ -18,6 +18,8 @@ html,body,.reveal-viewport{height:100%;margin:0;background:var(--bg)}
 .reveal svg.pic{display:block;width:100%;height:auto;font-family:var(--sans);font-size:20px;fill:var(--ink)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:18px}.three h2{font-size:32px;margin:0;color:var(--violet)}.three p{font-size:22px;margin:0 0 8px}.reveal .three svg.pic{font-size:25px}
 .wide{grid-template-columns:1.25fr 1fr}
+/* Where the numbers on a slide come from. */
+.reveal p.src{font-size:16px;line-height:1.35;color:var(--soft);margin:12px 0 0}.narrow .reveal p.src{font-size:19px}
 /* A live figure takes the whole slide. */
 .reveal iframe{width:100%;height:548px;border:0;display:block;max-width:none;max-height:none;margin:0}
 /* Or it sits beside the text, in a .two slide. */

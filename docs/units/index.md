@@ -7,6 +7,8 @@ has_children: true
 
 # Units
 
+Start with the [course introduction](intro/): how the class works, and what is new in wireless.
+
 | Unit | Topic | |
 |---|---|---|
 | 1 | [Free Space Propagation](free-space/) | How a signal gets from one antenna to another with nothing in the way. |
