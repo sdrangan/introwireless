@@ -21,7 +21,7 @@ This demo goes with [Unit 3](../../units/multipath/).
 * Cut a plate of any size into tiles, and add their reflections with their phases
 * Find the area where one answer turns into the other
 * Explain the ripples with Fresnel zones
-* Find the rms delay spread and angular spread of the reflection
+* Find how far the reflection spreads in delay and in angle
 * Compare with a ray tracer, Sionna RT
 
 Only the last step needs Sionna. To run it on your computer, see
@@ -54,7 +54,8 @@ The first Fresnel zone adds to the signal, and the second takes some of it away.
 
 A large plate acts as a mirror and four weak edges.
 
-<img src="images/spreads.png" alt="Left: the rms delay spread is near zero for a small plate, and grows past the crossover area to about 50 picoseconds. Right: the rms angular spread rises past the crossover area and levels off at 0.6 degrees. Both follow the model of a mirror and four edges." width="760">
+<img src="images/windows.png" alt="Left: the delay window against the area of the plate. The 99% window grows to about 180 picoseconds at 40 times the crossover area, then drops to zero. Right: the angular window grows to about 6 degrees and drops at the same area. Windows of 95% and 99.9% drop earlier and later." width="760">
 
-The edges get weaker as the plate grows, but also later and further to the side. So the spreads do not return to zero. They stay
-tiny: tens of picoseconds, and less than a degree.
+The window holds a given share of the power. As the plate grows, the edges move out, so the window grows. But they also get weaker, and
+once they hold less than 1% of the power, the 99% window drops to zero. At 28 GHz and 5 m, it is never more than about 180 ps, or
+6 degrees to each side.
