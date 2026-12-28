@@ -1,0 +1,6 @@
+# To run the demos on your own computer. See docs/getting_started/.
+numpy
+scipy
+matplotlib
+sionna-rt
+jupyterlab
