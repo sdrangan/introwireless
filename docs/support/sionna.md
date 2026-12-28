@@ -7,5 +7,7 @@ nav_order: 1
 
 # Sionna and Python
 
-*Planned.* Until this page is written, follow the
+To run the demos, see [Getting Started](../getting_started/).
+
+*Planned:* setup for the labs. Until this page is written, follow the
 [Sionna installation guide](https://nvlabs.github.io/sionna/installation.html).

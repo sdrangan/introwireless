@@ -27,16 +27,8 @@ This demo goes with the [antennas section](../../../units/free-space/#/section-a
 
 **In a browser.** Google Colab needs a Google account and nothing else. No GPU is needed.
 
-**On your computer.** Use Python 3.10 or later:
-
-```bash
-pip install sionna-rt jupyterlab
-jupyter lab antenna_patterns.ipynb
-```
-
-Without an NVIDIA GPU, Sionna RT also needs the LLVM library. If the import fails with a message about
-LLVM, follow the [Dr.Jit instructions](https://drjit.readthedocs.io/en/latest/what.html#backends), or use
-Colab.
+**On your computer.** See
+[Running the demos on your computer](../../getting_started/#running-the-demos-on-your-computer).
 
 The whole notebook takes less than a minute.
 
