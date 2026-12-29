@@ -80,8 +80,9 @@ You need an [API key](../../getting_started/setup.md#api-key-for-the-questions),
 **To improve your score,** change your work, repeat steps 1 and 2 of this page, and press **Grade** again. The link
 stays the same, because the portal reads your latest push.
 
-**To get feedback on one part before you finish the others,** choose its number in the **Part** menu. Choose **All**
-again for the grade that you submit.
+**To get feedback on one part before you finish the others,** check it with `--part 1`, push it, and choose its number
+in the **Part** menu. The portal then asks only for that part's files. Choose **All** again for the grade that you
+submit.
 
 ## 5. Submit on Gradescope (NYU students)
 

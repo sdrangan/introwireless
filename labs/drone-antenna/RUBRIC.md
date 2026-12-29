@@ -10,18 +10,16 @@
 2. Do the work there. These files must be at these paths, capitals included:
    - `README.md` (`readme`): The numbers, tables and explanations that each part asks for
    - `lab.py` or `lab.ipynb` (`code`): All of the code
-   - `results_final/patterns.png` (`patterns`): Directivity in V and in H
-   - `results_final/flight.png` (`flight`): The path, the distance, the orientation, and the angles
-   - `results_final/link_up.png` (`link-up`): Net loss against time, and what changes it
-   - `results_final/link_track.png` (`link-track`): Net loss against time, and what changes it
+   - `results_final/patterns.png` (`patterns`): Directivity in V and in H (part 1)
+   - `results_final/flight.png` (`flight`): The path, the distance, the orientation, and the angles (part 2)
+   - `results_final/link_up.png` (`link-up`): Net loss against time, and what changes it (part 3)
+   - `results_final/link_track.png` (`link-track`): Net loss against time, and what changes it (part 4)
 3. Your code writes its files to `results/`, which Git ignores. `llmgrader_lab check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
 4. `llmgrader_lab copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
 5. Commit and push. Then `llmgrader_lab check labs/drone-antenna --submit` says whether all is there, and prints the link to your folder.
-6. Paste the link to your folder on GitHub into the part's page on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), and press Grade.
+6. Paste the link to your folder on GitHub into the lab's page on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), and press Grade.
 
-**You can do one part at a time.** Add its number or name to a command:
-
-- `--part 1`, or `--part drone-antenna`: Drone antenna
+**You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. On the portal, the link is the same for all of them: choose one part in the Part menu for early feedback, and All for the final grade.
 
 Get the commands with `pip install llmgrader-lab`. They expect the course repository to be cloned beside yours.
 
@@ -50,24 +48,24 @@ A notebook is graded without its saved outputs, so save its plots as the files l
 
 These run on your computer, from `checks.py`. They are evidence for the grader, and give no points by themselves. `[check: name]` in the rubric is one of them.
 
-- `part1-grid`: The tables are 91 by 180
-- `part1-angles`: The angles are in radians and cover the sphere
-- `part1-average-one`: The directivity has an average of 1 over the sphere
-- `part1-points-down`: The antenna points down
-- `part1-h-and-v`: V and H fit together
-- `part2-one-per-time`: There is one distance and one direction for each time
-- `part2-distance`: The distances match the positions
-- `part2-in-range`: The angles are in radians
-- `part2-to-the-ground`: The angles point from the drone to the ground station
-- `part3-one-per-time`: There is one loss and one gain for each time
-- `part3-friis`: Isotropic antennas match the Friis formula
-- `part3-points-up`: The ground antenna points up
-- `part3-v-and-h`: V and H are two different results
-- `part3-sionna-and-gains`: Sionna's loss matches your own gains
-- `part4-one-per-time`: There is one loss and one gain for each time
-- `part4-on-target`: The ground antenna points at the drone
-- `part4-v-and-h`: V and H are two different results
-- `part4-sionna-and-gains`: Sionna's loss matches your own gains
+- `part1-grid`: The tables are 91 by 180 (part 1)
+- `part1-angles`: The angles are in radians and cover the sphere (part 1)
+- `part1-average-one`: The directivity has an average of 1 over the sphere (part 1)
+- `part1-points-down`: The antenna points down (part 1)
+- `part1-h-and-v`: V and H fit together (part 1)
+- `part2-one-per-time`: There is one distance and one direction for each time (part 2)
+- `part2-distance`: The distances match the positions (part 2)
+- `part2-in-range`: The angles are in radians (part 2)
+- `part2-to-the-ground`: The angles point from the drone to the ground station (part 2)
+- `part3-one-per-time`: There is one loss and one gain for each time (part 3)
+- `part3-friis`: Isotropic antennas match the Friis formula (part 3)
+- `part3-points-up`: The ground antenna points up (part 3)
+- `part3-v-and-h`: V and H are two different results (part 3)
+- `part3-sionna-and-gains`: Sionna's loss matches your own gains (part 3)
+- `part4-one-per-time`: There is one loss and one gain for each time (part 4)
+- `part4-on-target`: The ground antenna points at the drone (part 4)
+- `part4-v-and-h`: V and H are two different results (part 4)
+- `part4-sionna-and-gains`: Sionna's loss matches your own gains (part 4)
 
 ### Rubric
 

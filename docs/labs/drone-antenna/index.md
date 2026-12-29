@@ -71,10 +71,10 @@ You need Python on your computer, and no GPU. The program takes less than a minu
 4. **Write one part at a time** in `lab.py`, and check it as often as you like:
 
    ```bash
-   llmgrader_lab check labs/drone-antenna
+   llmgrader_lab check labs/drone-antenna --part 1
    ```
 
-   The checks of the parts that you have not written yet fail, and the others still count.
+   This shows only Part 1's checks. Leave out `--part 1` to check the whole lab.
 
 5. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part.
 
