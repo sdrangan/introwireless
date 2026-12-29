@@ -24,8 +24,9 @@ computer.
 
 2. **Create the repository.** Select **+ → New repository**, and then:
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
-   * Choose **Public** or **Private**. With a public one, you submit a link. The grader cannot read a private one, so
-     you upload the lab's folder instead.
+   * Choose **Public** or **Private**. Both work. For a private one, you
+     [make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that the portal can
+     read it.
    * Turn on **Add README**.
    * Under **Add .gitignore**, choose **Python**.
 

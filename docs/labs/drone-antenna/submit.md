@@ -9,8 +9,8 @@ nav_order: 3
 
 You submit your lab's folder once, and the portal grades all four parts. There are two ways:
 
-* **A link to GitHub.** We recommend it. Your repository must be public.
-* **An upload from your computer,** as a folder or a zip file. Use it if your repository is private.
+* **A link to GitHub.** We recommend it. Your repository can be public or private.
+* **An upload from your computer,** as a folder or a zip file.
 
 Run the commands on this page from the top of `introwireless-work`.
 
@@ -64,8 +64,7 @@ git push
 llmgrader_lab check labs/drone-antenna --submit
 ```
 
-The last command looks for missing files, work that is not pushed, and a private repository. When all is well, it
-prints your link:
+The last command looks for missing files and work that is not pushed. When all is well, it prints your link:
 
 ```
 https://github.com/<your-username>/introwireless-work/tree/main/labs/drone-antenna
@@ -88,13 +87,19 @@ You need an [API key](../../getting_started/setup.md#api-key-for-the-questions),
 3. In the **Unit** menu, choose **Lab 1: A Drone Antenna**. In the **Question** menu, choose **Drone antenna**.
 4. Leave **Part** at **All**.
 5. Next to **Submit from**, choose how you submit:
-   * **GitHub link:** paste your link into the answer box.
+   * **GitHub link:** for a public repository. Paste your link into the answer box.
+   * **Private GitHub:** for a private one. The first time, [make a token on GitHub, and save it in the
+     portal](https://sdrangan.github.io/llmgrader/docs/student/private.html). Then paste your link.
    * **Folder:** choose `labs/drone-antenna` in your `introwireless-work`. The page lists the files that it will send,
      and sends no others.
    * **Zip file:** choose a zip of that folder.
 6. Press **Grade**. If a file is missing, the portal says which one before it grades. Choose **Cancel**, fix it, and
    try again.
 7. Read the feedback. It gives the points for each part, and says what is missing.
+
+{: .warning }
+> A token is like a password. Save it only in the portal's Preferences. Never put it in a file of your repository, and
+> never give it to an AI assistant.
 
 **To improve your score,** change your work, repeat steps 1 to 3 of this page, and press **Grade** again. The link
 stays the same, because the portal reads your latest push. If you upload, choose the folder or the zip again.
@@ -119,7 +124,7 @@ Gradescope does not grade the lab again. It reads the score from the file.
 |---|---|
 | `llmgrader_lab` is not found | Activate your [virtual environment](../../getting_started/setup.md#your-computer) |
 | `changed since the last run`, or `out of date` | Repeat steps 1 to 3 of this page |
-| `is private, or does not exist` | On GitHub, open the repository's **Settings**, and make it public under **Danger Zone**. Or upload the folder |
+| `is private, or does not exist` | On GitHub, open the repository's **Settings**, and see if it is private. If so, choose **Private GitHub**, or upload the folder |
 | `GitHub has commits that you do not` | Run `git pull`, then `git push` |
 
 [Doing a Lab](https://sdrangan.github.io/llmgrader/docs/student/lab.html#if-something-goes-wrong) lists more.
