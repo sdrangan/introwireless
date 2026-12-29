@@ -7,14 +7,15 @@ nav_order: 1
 
 # Set-Up
 
-There is nothing to download or install. For now the course is slides, questions and demos, and all
-of them run in a browser.
+You can start with a browser. The labs also need Python and Git on your computer, so set those up
+before the first lab.
 
 | To use | You need |
 |---|---|
 | Slides | A browser |
 | Questions | A browser, and an [API key](#api-key-for-the-questions) to have your answers graded |
-| Demos | A Google account, for Google Colab. You do not need a GPU. |
+| Demos | A Google account, for Google Colab, or [your computer](#your-computer) |
+| Labs and projects | [A GitHub repository](#github) and [your computer](#your-computer) |
 | Submitting assignments | [Gradescope](#gradescope-nyu-students), for NYU students only |
 
 ## API key for the questions
@@ -29,18 +30,42 @@ for what you use, and the cost is typically low.
 If you are taking the class at NYU, you also need access to the course on
 [Gradescope](https://www.gradescope.com/), to submit assignments.
 
-## Running the demos on your computer
+## GitHub
 
-This is optional. You need [Git](https://git-scm.com/) and Python 3.10 or later.
+You do the labs and projects in a repository of your own on GitHub. To submit a lab, you give the
+grader a link to its folder.
 
-1. Clone the repository:
+1. **Create an account** at [github.com](https://github.com/), if you do not have one.
+
+2. **Create a repository** for your work. Select **+ → New repository**, and then:
+   * Give it any name, such as `wireless-work`.
+   * Make it **Public**. The grader cannot read a private repository.
+   * Turn on **Add README**.
+   * Under **Add .gitignore**, choose **Python**.
+
+3. **Give each lab or project its own folder**, such as `labs/uav-antenna`. You can keep them all in one
+   repository, or use a separate repository for each. Either is fine.
+
+{: .note }
+> Anyone can read a public repository. Never put an API key, a password or personal information in it.
+> Deleting the file later does not remove it from the history.
+
+## Your computer
+
+You need [Git](https://git-scm.com/) and Python 3.10 or later. You do not need a GPU. The steps use a
+terminal: PowerShell on Windows, or Terminal on a Mac.
+
+1. **Make a folder for the class,** and clone two repositories into it: the class's, and your own.
 
    ```bash
+   mkdir wireless
+   cd wireless
    git clone https://github.com/sdrangan/introwireless.git
-   cd introwireless
+   git clone https://github.com/<your-username>/wireless-work.git
    ```
 
-2. Create a virtual environment:
+2. **Create a virtual environment** next to them. It keeps the packages for this class apart from
+   everything else.
 
    ```bash
    python -m venv .venv
@@ -48,7 +73,7 @@ This is optional. You need [Git](https://git-scm.com/) and Python 3.10 or later.
 
    On some Macs and Linux computers, the command is `python3`.
 
-3. Activate it. Do this again each time you open a new terminal.
+3. **Activate it.** Do this again each time you open a new terminal.
 
    On Mac or Linux:
 
@@ -62,22 +87,70 @@ This is optional. You need [Git](https://git-scm.com/) and Python 3.10 or later.
    .venv\Scripts\Activate.ps1
    ```
 
-4. Install the packages:
+   If Windows says that running scripts is disabled, run
+   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, and try again.
+
+4. **Install the packages:**
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r introwireless/requirements.txt
    ```
 
-5. Start Jupyter, and open a notebook in the `demos` folder:
+5. **Test it:**
 
    ```bash
-   jupyter lab
+   python -c "import sionna.rt; print('Ready')"
    ```
 
-Without an NVIDIA GPU, Sionna RT also needs the LLVM library. If the import fails with a message about
-LLVM, follow the [Dr.Jit instructions](https://drjit.readthedocs.io/en/latest/what.html#backends), or use
-Colab.
+   Without an NVIDIA GPU, Sionna RT also needs the LLVM library. If you see a message about LLVM, follow
+   the [Dr.Jit instructions](https://drjit.readthedocs.io/en/latest/what.html#backends).
 
-## Labs
+You should now have:
 
-*Planned.* Instructions for the [labs](../labs/) will be added here.
+```
+wireless/
+├── .venv/            # the packages
+├── introwireless/    # the class: read it, and do not edit it
+└── wireless-work/    # your work
+```
+
+**To run a demo,** start Jupyter with `jupyter lab`, and open a notebook in `introwireless/demos`.
+
+**To get new material,** run `git pull` in `introwireless`. That is why you work in your own repository:
+your changes and ours never collide.
+
+## Doing a lab
+
+*Planned.* The labs are not ready yet. This is how they will work.
+
+1. **Copy the starting files** into your repository:
+
+   ```bash
+   cd wireless-work
+   llmgrader_lab start ../introwireless/labs/uav-antenna
+   ```
+
+2. **Do the lab** in `labs/uav-antenna`. The lab's page shows what your plots should look like.
+
+3. **Commit and push.** The grader sees only what is on GitHub. Do this often, not just at the end.
+
+   ```bash
+   git add labs/uav-antenna
+   git commit -m "Antenna patterns"
+   git push
+   ```
+
+   The first time, Git asks you to sign in to GitHub.
+
+4. **Check it:**
+
+   ```bash
+   llmgrader_lab check labs/uav-antenna
+   ```
+
+   This looks for missing files and work that is not pushed. When all is well, it prints a link.
+
+5. **Get feedback from your own AI,** if you like. The rubric is in the lab's folder. Its score is only an
+   estimate.
+
+6. **Paste the link** into the [portal](https://llmgrader-e6o7.onrender.com/c/introwireless).
