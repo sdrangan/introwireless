@@ -19,10 +19,11 @@
 5. `llmgrader_lab check labs/drone-antenna --submit` says whether all is there, and how to submit it.
 6. Submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), in the way that you choose there:
    - **GitHub link:** commit and push to a **public GitHub repository of your own**, and paste the link to the folder there.
+   - **Private GitHub:** commit and push to a **private GitHub repository of your own**, and paste the link to the folder there. The portal needs a token for that repository, which you save once in File > Preferences: see [Private Repositories](https://sdrangan.github.io/llmgrader/docs/student/private.html). Never put the token in a file, or give it to an AI assistant.
    - **Folder:** choose this folder. Only the files that the portal needs are sent.
    - **Zip file:** make a zip of this folder, and choose it.
 
-Then press Grade. **After any change, submit it again:** choose the folder or the zip again, or push.
+Then press Grade. **After any change, submit it again:** choose the folder or the zip again, or push, and press Grade again.
 
 **You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. On the portal, choose one part in the Part menu for early feedback, and All for the final grade.
 

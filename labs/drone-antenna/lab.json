@@ -5,6 +5,7 @@
   "portal_url": "https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna",
   "sources": [
     "github",
+    "private-github",
     "folder",
     "zip"
   ],
