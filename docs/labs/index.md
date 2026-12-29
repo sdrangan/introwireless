@@ -10,9 +10,10 @@ has_children: true
 You write the code in simulation first. In the labs that use the Pluto, the same
 code then runs on the radio.
 
-All labs are *planned*:
+* [Lab 1: A Drone Antenna](./drone-antenna/), for [Unit 1](../units/free-space/): Import an antenna pattern simulated in HFSS into Sionna, and find where the link to a drone fails, and why.
 
-* [Unit 1: Free Space Propagation](../units/free-space/): Import an antenna pattern simulated in HFSS into Sionna and compute the received power along a path.
+*Planned:*
+
 * [Unit 2: Upconversion and TX-RX Filtering](../units/txrx/): Build a simple transmitter with a pulse-shaping filter on the Pluto and measure its PSD.
 * [Unit 3: Multipath Channels](../units/multipath/): Build a channel sounder, first in Sionna with ray-traced channels, then on the Pluto.
 * [Unit 4: Synchronization and Matched Filtering](../units/sync/): Build a Wi-Fi preamble detector.

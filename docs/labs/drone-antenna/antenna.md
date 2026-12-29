@@ -1,0 +1,69 @@
+---
+title: The Antenna
+parent: "Lab 1: A Drone Antenna"
+grand_parent: Labs
+nav_order: 1
+---
+
+# Part 1: The Antenna Pattern
+
+An electromagnetic simulator such as HFSS solves for the field around an antenna, with the drone's body
+included. It saves the field in each direction to a file. You turn that file into an antenna that Sionna can use.
+
+## The data
+
+The file `uav_patch_bottom.csv.gz` has one row for each direction, in steps of 2 degrees. Each row has two
+complex numbers:
+
+| In the file | In the lab | Meaning |
+|---|---|---|
+| `TotV` | <i>E</i><sub>θ</sub> | The V part of the field, along the direction of increasing θ |
+| `TotH` | <i>E</i><sub>φ</sub> | The H part, along the direction of increasing φ |
+
+They are complex because the two parts are not in phase. That matters in Part 3, for polarization.
+
+{: .warning }
+> Look at the angles before you use them. In this file an elevation of +90 is **straight down**. In the course,
+> θ is the inclination from straight up, so straight down is θ = 180°.
+
+The last azimuth, 360°, is the same direction as the first. Leave it out, or it counts twice.
+
+## Directivity
+
+The file gives the field up to a scale factor, so its size alone means nothing. Directivity fixes that. It
+compares the radiation intensity <i>U</i> in each direction with the average over the sphere:
+
+<p style="text-align:center"><i>D</i>(θ, φ) = <i>U</i>(θ, φ) / <i>U</i><sub>avg</sub>, &nbsp;&nbsp; <i>U</i> ∝ |<i>E</i><sub>θ</sub>|² + |<i>E</i><sub>φ</sub>|²</p>
+
+The average is over **solid angle**. The directions in the table are not spread evenly on the sphere: all 180
+points of the last row are the same point. How much should each one count? The
+[slides](../../../units/free-space/) have the integral.
+
+Scale the fields, not only the power. Keep `C_theta` and `C_phi` so that
+&#124;<i>C</i><sub>θ</sub>&#124;² + &#124;<i>C</i><sub>φ</sub>&#124;² is the directivity. Then one line gives Sionna your antenna:
+
+```python
+register_grid_antenna("drone", C_theta, C_phi)
+```
+
+Sionna asks for directions between the points of the table, so this function interpolates. It is in `drone.py`.
+
+**Test yourself.** What is the average of a directivity over the sphere?
+
+## What you should get
+
+<img src="images/patterns.png" alt="Two color maps of directivity in dBi, for V and H, against azimuth and inclination. Both are below -20 dBi near the top, which is straight up, and reach about 7 dBi near the bottom, which is straight down. In each, the strongest directions form two bands half a turn apart, and the bands of V fall between those of H." style="width: 900px; max-width: 100%">
+
+* The bottom edge is straight down, and both patterns are strong there.
+* Near the bottom, V is strong where H is weak. The last row is a single direction, and as φ goes around, the
+  directions that we call V and H turn.
+* Near the horizon, θ = 90°, the pattern has ripples, where the drone's body scatters the field.
+
+## In the README
+
+* The peak directivity, and how far its direction is from straight down
+* The directivity straight down
+* The average directivity around the horizon
+* Where the ground station should **not** be, as seen from the drone, and why
+
+Next: [the flight and the link](./flight.md).

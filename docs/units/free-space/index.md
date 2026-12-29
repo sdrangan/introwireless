@@ -32,4 +32,4 @@ How a signal gets from one antenna to another with nothing in the way.
 
 ## Lab
 
-*Planned.* Import an antenna pattern simulated in HFSS into Sionna and compute the received power along a path.
+[Lab 1: A Drone Antenna](../../labs/drone-antenna/): import an antenna pattern simulated in HFSS into Sionna, and find where the link to a drone fails, and why.

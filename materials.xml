@@ -8,5 +8,6 @@
        next release to the portal stops. -->
   <item id="antennas" unit="Unit 1: Free Space Propagation"/>
   <item id="rotations" unit="Unit 1: Free Space Propagation"/>
+  <item id="drone-antenna" unit="Lab 1: A Drone Antenna"/>
   <item id="reflection" unit="Unit 3: Multipath Channels"/>
 </materials>
