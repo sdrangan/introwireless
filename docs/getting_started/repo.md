@@ -15,7 +15,8 @@ computer:
 | `introwireless` | The class: slides, demos, and the starting files of each lab | Read it, and do not edit it |
 | `introwireless-work` | Your labs and projects | Write in it, and push it to GitHub |
 
-To submit a lab, you give the grader a link to its folder in your repository. You upload no files.
+To submit a lab, you give the grader a link to its folder in your repository. You can also upload the folder from your
+computer.
 
 ## Create your repository on GitHub
 
@@ -23,7 +24,8 @@ To submit a lab, you give the grader a link to its folder in your repository. Yo
 
 2. **Create the repository.** Select **+ → New repository**, and then:
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
-   * Make it **Public**. The grader cannot read a private repository.
+   * Choose **Public** or **Private**. With a public one, you submit a link. The grader cannot read a private one, so
+     you upload the lab's folder instead.
    * Turn on **Add README**.
    * Under **Add .gitignore**, choose **Python**.
 

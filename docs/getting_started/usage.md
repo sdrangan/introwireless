@@ -77,5 +77,5 @@ To run them on your own computer, see
 ## Do the labs
 
 In the [labs](../labs/) you write the code yourself, first in simulation and then, for some
-labs, on a software radio. You work in [your own repository](./repo.md), and submit a
-link to it on the portal.
+labs, on a software radio. You work in [your own repository](./repo.md), and submit
+them on the portal.

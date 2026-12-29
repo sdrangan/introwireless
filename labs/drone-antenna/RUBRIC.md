@@ -6,7 +6,7 @@
 
 ## How to do this lab, and submit it
 
-1. Copy this folder into a **public GitHub repository of your own**. In that repository, `llmgrader_lab start ../introwireless/labs/drone-antenna` does it.
+1. `llmgrader_lab start ../introwireless/labs/drone-antenna` copies this folder into yours. Copying it by hand is fine too.
 2. Do the work there. These files must be at these paths, capitals included:
    - `README.md` (`readme`): The numbers, tables and explanations that each part asks for
    - `lab.py` or `lab.ipynb` (`code`): All of the code
@@ -14,14 +14,19 @@
    - `results_final/flight.png` (`flight`): The path, the distance, the orientation, and the angles (part 2)
    - `results_final/link_up.png` (`link-up`): Net loss against time, and what changes it (part 3)
    - `results_final/link_track.png` (`link-track`): Net loss against time, and what changes it (part 4)
-3. Your code writes its files to `results/`, which Git ignores. `llmgrader_lab check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
+3. Your code writes its files to `results/`. `llmgrader_lab check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
 4. `llmgrader_lab copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
-5. Commit and push. Then `llmgrader_lab check labs/drone-antenna --submit` says whether all is there, and prints the link to your folder.
-6. Paste the link to your folder on GitHub into the lab's page on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), and press Grade.
+5. `llmgrader_lab check labs/drone-antenna --submit` says whether all is there, and how to submit it.
+6. Submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), in the way that you choose there:
+   - **GitHub link:** commit and push to a **public GitHub repository of your own**, and paste the link to the folder there.
+   - **Folder:** choose this folder. Only the files that the portal needs are sent.
+   - **Zip file:** make a zip of this folder, and choose it.
 
-**You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. On the portal, the link is the same for all of them: choose one part in the Part menu for early feedback, and All for the final grade.
+Then press Grade. **After any change, submit it again:** choose the folder or the zip again, or push.
 
-Get the commands with `pip install llmgrader-lab`. They expect the course repository to be cloned beside yours.
+**You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. On the portal, choose one part in the Part menu for early feedback, and All for the final grade.
+
+Get the commands with `pip install llmgrader-lab`. They expect the course repository to be beside your folder.
 
 A notebook is graded without its saved outputs, so save its plots as the files listed.
 
@@ -35,7 +40,7 @@ A notebook is graded without its saved outputs, so save its plots as the files l
     <li><b>The ground antenna points up:</b> the net loss along the flight, against isotropic antennas</li>
     <li><b>The ground antenna tracks the drone:</b> the same, and what to change next</li>
 </ol>
-<p>Paste one link, to the lab's folder in your GitHub repository. To get feedback before you finish, choose one part in the menu.</p>
+<p>Submit the lab's folder once for all four parts: as a link to GitHub, or from your computer. To get feedback before you finish, choose one part in the menu.</p>
 
 ### Points
 

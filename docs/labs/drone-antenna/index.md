@@ -40,7 +40,7 @@ on that.
 | 4. Tracking ground antenna | The same, with a ground antenna that follows the drone | [The flight and the link](./flight.md#part-4-the-ground-antenna-tracks-the-drone) |
 
 Each part is worth 10 points. The lab is one question on the
-[portal](https://llmgrader-e6o7.onrender.com/c/introwireless), so you submit one link. These pages say what to do,
+[portal](https://llmgrader-e6o7.onrender.com/c/introwireless), so you submit once. These pages say what to do,
 and [Check and Submit](./submit.md) shows how to submit it.
 
 ## Before you start

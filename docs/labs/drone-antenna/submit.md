@@ -7,7 +7,11 @@ nav_order: 3
 
 # Check and Submit
 
-You submit one link, to your lab's folder on GitHub. The portal reads the files there and grades all four parts.
+You submit your lab's folder once, and the portal grades all four parts. There are two ways:
+
+* **A link to GitHub.** We recommend it. Your repository must be public.
+* **An upload from your computer,** as a folder or a zip file. Use it if your repository is private.
+
 Run the commands on this page from the top of `introwireless-work`.
 
 ## 1. Check your code
@@ -26,17 +30,14 @@ So look at these yourself:
 * `RUBRIC.md` says what earns points. You can ask your own AI to compare your work with it. That score is only an
   estimate.
 
-## 2. Keep the run, and push it
+## 2. Keep the run
 
 ```bash
 llmgrader_lab copy_results labs/drone-antenna
-git add labs/drone-antenna
-git commit -m "Drone antenna lab"
-git push
 ```
 
-The first command copies your plots and the results of the checks from `results/` to `results_final/`. Your folder
-on GitHub should then have:
+This copies your plots and the results of the checks from `results/` to `results_final/`, which is graded. Your folder
+should then have:
 
 ```
 labs/drone-antenna/
@@ -52,18 +53,31 @@ labs/drone-antenna/
 
 The other files that you started with can stay there.
 
-## 3. Get the link
+## 3. Get ready to submit
+
+**With GitHub,** commit and push. Then check that everything is there:
 
 ```bash
+git add labs/drone-antenna
+git commit -m "Drone antenna lab"
+git push
 llmgrader_lab check labs/drone-antenna --submit
 ```
 
-This looks for missing files, work that is not pushed, and a private repository. When all is well, it prints your
-link:
+The last command looks for missing files, work that is not pushed, and a private repository. When all is well, it
+prints your link:
 
 ```
 https://github.com/<your-username>/introwireless-work/tree/main/labs/drone-antenna
 ```
+
+**With an upload,** check only the files:
+
+```bash
+llmgrader_lab check labs/drone-antenna --submit --upload
+```
+
+Push your work to GitHub all the same. It is your backup, and the portal does not keep the files that you upload.
 
 ## 4. Grade it in the portal
 
@@ -73,15 +87,20 @@ You need an [API key](../../getting_started/setup.md#api-key-for-the-questions),
 2. Select **File → Switch View → Grade**.
 3. In the **Unit** menu, choose **Lab 1: A Drone Antenna**. In the **Question** menu, choose **Drone antenna**.
 4. Leave **Part** at **All**.
-5. Paste your link into the answer box, and press **Grade**. If a file is missing, the portal says which one before
-   it grades. Choose **Cancel**, push the file, and try again.
-6. Read the feedback. It gives the points for each part, and says what is missing.
+5. Next to **Submit from**, choose how you submit:
+   * **GitHub link:** paste your link into the answer box.
+   * **Folder:** choose `labs/drone-antenna` in your `introwireless-work`. The page lists the files that it will send,
+     and sends no others.
+   * **Zip file:** choose a zip of that folder.
+6. Press **Grade**. If a file is missing, the portal says which one before it grades. Choose **Cancel**, fix it, and
+   try again.
+7. Read the feedback. It gives the points for each part, and says what is missing.
 
-**To improve your score,** change your work, repeat steps 1 and 2 of this page, and press **Grade** again. The link
-stays the same, because the portal reads your latest push.
+**To improve your score,** change your work, repeat steps 1 to 3 of this page, and press **Grade** again. The link
+stays the same, because the portal reads your latest push. If you upload, choose the folder or the zip again.
 
-**To get feedback on one part before you finish the others,** check it with `--part 1`, push it, and choose its number
-in the **Part** menu. The portal then asks only for that part's files. Choose **All** again for the grade that you
+**To get feedback on one part before you finish the others,** check it with `--part 1`, and choose its number in the
+**Part** menu when you submit. The portal then asks only for that part's files. Choose **All** again for the grade that you
 submit.
 
 ## 5. Submit on Gradescope (NYU students)
@@ -99,8 +118,8 @@ Gradescope does not grade the lab again. It reads the score from the file.
 | What you see | What to do |
 |---|---|
 | `llmgrader_lab` is not found | Activate your [virtual environment](../../getting_started/setup.md#your-computer) |
-| `changed since the last run`, or `out of date` | Repeat steps 1 and 2 of this page |
-| `is private, or does not exist` | On GitHub, open the repository's **Settings**, and make it public under **Danger Zone** |
+| `changed since the last run`, or `out of date` | Repeat steps 1 to 3 of this page |
+| `is private, or does not exist` | On GitHub, open the repository's **Settings**, and make it public under **Danger Zone**. Or upload the folder |
 | `GitHub has commits that you do not` | Run `git pull`, then `git push` |
 
 [Doing a Lab](https://sdrangan.github.io/llmgrader/docs/student/lab.html#if-something-goes-wrong) lists more.

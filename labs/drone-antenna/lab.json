@@ -3,6 +3,11 @@
   "lab": "drone-antenna",
   "title": "Lab 1: A Drone Antenna",
   "portal_url": "https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna",
+  "sources": [
+    "github",
+    "folder",
+    "zip"
+  ],
   "parts": [
     {
       "id": "drone-antenna",

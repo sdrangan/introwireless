@@ -32,7 +32,7 @@ If you are taking the class at NYU, you also need access to the course on
 
 ## GitHub
 
-You do the labs and projects in a public GitHub repository of your own.
+You do the labs and projects in a GitHub repository of your own.
 [Your Repository](./repo.md) shows how to create it, and where each lab goes. Do that first, so that you
 have the two repositories side by side in a folder named `wireless`.
 
