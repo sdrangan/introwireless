@@ -4,8 +4,8 @@ Course material for Introduction to Wireless Communications (ECE-GY 6023, spring
 2027). This repo is **public** and published whole at
 `https://sdrangan.github.io/introwireless`. A push reaches students.
 
-Solutions, rubrics, question XML and slides not yet shown in class belong in the
-private `introwireless-soln`. Never commit them here.
+Full solutions, rubrics and question XML belong in the private `introwireless-soln`.
+Never commit them here. Solution slides are public.
 
 ## Who the students are
 
@@ -84,8 +84,8 @@ Each slide is a `<section>` with:
   edit between its markers. Run it with `--check` before pushing.
 - Notes are public, and students' assistants read them. Put the common mistake on
   the solution slide, not the question slide.
-- Do not push a solution slide until the class has seen the question. Until then it
-  waits in `introwireless-soln/held/`.
+- A solution slide follows its question slide, and is published with it. Nothing is held back:
+  the slides are reused from year to year.
 - A small figure can sit beside text: an `<iframe>` in a `.two` slide, with `figure.css` and `figure.js`.
 - A very wide picture needs two drawings: `.flat`, and `.tall` for phones.
 - A figure is a standalone HTML file with a `figure-settings` block. Every setting

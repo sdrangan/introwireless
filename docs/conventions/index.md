@@ -32,6 +32,9 @@ everywhere: slides, demos, labs and questions.
 | Radiation intensity <i>U</i> | W/sr. <i>U</i> = <i>r</i>²<i>S</i> | |
 | Directivity <i>D</i> | Compared with an isotropic antenna, in dBi | |
 | Gain <i>G</i> | Directivity times efficiency | Mismatch and polarization are separate |
+| Polarization V, H | V is the part of <b>E</b> along +θ̂, and H the part along +φ̂ | θ̂ points **down** on the horizon. Some books use −θ̂: same gain, opposite sign |
+| <i>D</i><sub>V</sub>, <i>D</i><sub>H</sub> | Each part compared with the **total** radiated power, so <i>D</i> = <i>D</i><sub>V</sub> + <i>D</i><sub>H</sub> | |
+| Complex field pattern <i>C</i><sub>V</sub>, <i>C</i><sub>H</sub> | The far field without its distance factor, scaled so that &#124;<i>C</i><sub>V</sub>&#124;² = <i>D</i><sub>V</sub> | Sionna and the labs write <i>C</i><sub>θ</sub>, <i>C</i><sub>φ</sub>. Sionna **conjugates** the receive pattern, which matters for circular polarization |
 | Distance, antenna size | <i>r</i> and <i>d</i> on the slides | The antenna demo uses <i>d</i> for distance |
 | Path loss <i>L</i> | A positive number of dB, which we subtract | Sionna gives the path gain, which is −<i>L</i> plus the antenna gains |
 
