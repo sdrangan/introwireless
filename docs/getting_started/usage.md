@@ -76,5 +76,5 @@ To run them on your own computer, see
 
 ## Do the labs
 
-*Planned.* In the [labs](../labs/) you write the code yourself, first in simulation and then, for some
+In the [labs](../labs/) you write the code yourself, first in simulation and then, for some
 labs, on a software radio.

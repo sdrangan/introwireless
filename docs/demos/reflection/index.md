@@ -25,7 +25,7 @@ This demo goes with [Unit 3](../../units/multipath/).
 * Compare with a ray tracer, Sionna RT
 
 Only the last step needs Sionna. To run it on your computer, see
-[Set-Up](../../getting_started/setup.html#running-the-demos-on-your-computer).
+[Set-Up](../../getting_started/setup.html#your-computer).
 
 ## Two answers, and the switch between them
 

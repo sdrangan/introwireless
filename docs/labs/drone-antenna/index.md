@@ -42,6 +42,8 @@ on that.
 Each part is a question of its own on the
 [portal](https://llmgrader-e6o7.onrender.com/c/introwireless). You can get feedback on one before you start the next.
 
+*Planned:* the questions are not on the portal yet. You can start the lab and run its checks now.
+
 ## Before you start
 
 * Slides: [Unit 1](../../../units/free-space/)

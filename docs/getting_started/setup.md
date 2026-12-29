@@ -43,7 +43,7 @@ grader a link to its folder.
    * Turn on **Add README**.
    * Under **Add .gitignore**, choose **Python**.
 
-3. **Give each lab or project its own folder**, such as `labs/uav-antenna`. You can keep them all in one
+3. **Give each lab or project its own folder**, such as `labs/drone-antenna`. You can keep them all in one
    repository, or use a separate repository for each. Either is fine.
 
 {: .note }
@@ -121,34 +121,37 @@ your changes and ours never collide.
 
 ## Doing a lab
 
-*Planned.* The labs are not ready yet. This is how they will work.
+The example is [Lab 1](../labs/drone-antenna/). The other labs work the same way.
 
 1. **Copy the starting files** into your repository:
 
    ```bash
    cd wireless-work
-   llmgrader_lab start ../introwireless/labs/uav-antenna
+   llmgrader_lab start ../introwireless/labs/drone-antenna
    ```
 
-2. **Do the lab** in `labs/uav-antenna`. The lab's page shows what your plots should look like.
+2. **Do the lab** in `labs/drone-antenna`, one part at a time. The
+   [lab's page](../labs/drone-antenna/) shows what your plots should look like.
 
-3. **Commit and push.** The grader sees only what is on GitHub. Do this often, not just at the end.
+3. **Check it** as often as you like. This runs your code, and says what to fix:
 
    ```bash
-   git add labs/uav-antenna
-   git commit -m "Antenna patterns"
+   llmgrader_lab check labs/drone-antenna --part 1
+   ```
+
+4. **Keep a run, and push it.** The first command copies your results to `results_final`, which is what you
+   submit. The grader sees only what is on GitHub.
+
+   ```bash
+   llmgrader_lab copy_results labs/drone-antenna --part 1
+   git add labs/drone-antenna
+   git commit -m "Antenna pattern"
    git push
+   llmgrader_lab check labs/drone-antenna --part 1 --submit
    ```
 
-   The first time, Git asks you to sign in to GitHub.
-
-4. **Check it:**
-
-   ```bash
-   llmgrader_lab check labs/uav-antenna
-   ```
-
-   This looks for missing files and work that is not pushed. When all is well, it prints a link.
+   The first time, Git asks you to sign in to GitHub. The last command looks for missing files and work that
+   is not pushed. When all is well, it prints a link.
 
 5. **Get feedback from your own AI,** if you like. The rubric is in the lab's folder. Its score is only an
    estimate.
