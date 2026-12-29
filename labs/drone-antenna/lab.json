@@ -2,11 +2,11 @@
   "format": 2,
   "lab": "drone-antenna",
   "title": "Lab 1: A Drone Antenna",
-  "portal_url": "https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/antenna-pattern",
+  "portal_url": "https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna",
   "parts": [
     {
-      "id": "antenna-pattern",
-      "title": "Antenna pattern",
+      "id": "drone-antenna",
+      "title": "Drone antenna",
       "files": [
         {
           "id": "readme",
@@ -23,144 +23,16 @@
           "id": "patterns",
           "path": "results_final/patterns.png",
           "description": "Directivity in V and in H"
-        }
-      ],
-      "checks": {
-        "src": "checks.py",
-        "function": "pattern",
-        "time_limit": 600,
-        "items": [
-          {
-            "id": "grid",
-            "description": "The tables are 91 by 180"
-          },
-          {
-            "id": "angles",
-            "description": "The angles are in radians and cover the sphere"
-          },
-          {
-            "id": "average-one",
-            "description": "The directivity has an average of 1 over the sphere"
-          },
-          {
-            "id": "points-down",
-            "description": "The antenna points down"
-          },
-          {
-            "id": "h-and-v",
-            "description": "V and H fit together"
-          }
-        ]
-      }
-    },
-    {
-      "id": "flight-path",
-      "title": "Flight path",
-      "files": [
-        {
-          "id": "readme",
-          "path": "README.md",
-          "description": "The numbers, tables and explanations that each part asks for"
-        },
-        {
-          "id": "code",
-          "path": "lab.py",
-          "alt": "lab.ipynb",
-          "description": "All of the code"
         },
         {
           "id": "flight",
           "path": "results_final/flight.png",
           "description": "The path, the distance, the orientation, and the angles"
-        }
-      ],
-      "checks": {
-        "src": "checks.py",
-        "function": "flight",
-        "time_limit": 600,
-        "items": [
-          {
-            "id": "one-per-time",
-            "description": "There is one distance and one direction for each time"
-          },
-          {
-            "id": "distance",
-            "description": "The distances match the positions"
-          },
-          {
-            "id": "in-range",
-            "description": "The angles are in radians"
-          },
-          {
-            "id": "to-the-ground",
-            "description": "The angles point from the drone to the ground station"
-          }
-        ]
-      }
-    },
-    {
-      "id": "fixed-ground-antenna",
-      "title": "Fixed ground antenna",
-      "files": [
-        {
-          "id": "readme",
-          "path": "README.md",
-          "description": "The numbers, tables and explanations that each part asks for"
-        },
-        {
-          "id": "code",
-          "path": "lab.py",
-          "alt": "lab.ipynb",
-          "description": "All of the code"
         },
         {
           "id": "link-up",
           "path": "results_final/link_up.png",
           "description": "Net loss against time, and what changes it"
-        }
-      ],
-      "checks": {
-        "src": "checks.py",
-        "function": "link_up",
-        "time_limit": 600,
-        "items": [
-          {
-            "id": "one-per-time",
-            "description": "There is one loss and one gain for each time"
-          },
-          {
-            "id": "friis",
-            "description": "Isotropic antennas match the Friis formula"
-          },
-          {
-            "id": "points-up",
-            "description": "The ground antenna points up"
-          },
-          {
-            "id": "v-and-h",
-            "description": "V and H are two different results"
-          },
-          {
-            "id": "sionna-and-gains",
-            "description": "Sionna's loss matches your own gains"
-          }
-        ]
-      }
-    },
-    {
-      "id": "tracking-ground-antenna",
-      "title": "Tracking ground antenna",
-      "files": [
-        {
-          "id": "readme",
-          "path": "README.md",
-          "description": "The numbers, tables and explanations that each part asks for"
-        },
-        {
-          "id": "code",
-          "path": "lab.py",
-          "alt": "lab.ipynb",
-          "description": "All of the code"
         },
         {
           "id": "link-track",
@@ -170,23 +42,79 @@
       ],
       "checks": {
         "src": "checks.py",
-        "function": "link_track",
+        "function": "lab",
         "time_limit": 600,
         "items": [
           {
-            "id": "one-per-time",
+            "id": "part1-grid",
+            "description": "The tables are 91 by 180"
+          },
+          {
+            "id": "part1-angles",
+            "description": "The angles are in radians and cover the sphere"
+          },
+          {
+            "id": "part1-average-one",
+            "description": "The directivity has an average of 1 over the sphere"
+          },
+          {
+            "id": "part1-points-down",
+            "description": "The antenna points down"
+          },
+          {
+            "id": "part1-h-and-v",
+            "description": "V and H fit together"
+          },
+          {
+            "id": "part2-one-per-time",
+            "description": "There is one distance and one direction for each time"
+          },
+          {
+            "id": "part2-distance",
+            "description": "The distances match the positions"
+          },
+          {
+            "id": "part2-in-range",
+            "description": "The angles are in radians"
+          },
+          {
+            "id": "part2-to-the-ground",
+            "description": "The angles point from the drone to the ground station"
+          },
+          {
+            "id": "part3-one-per-time",
             "description": "There is one loss and one gain for each time"
           },
           {
-            "id": "on-target",
-            "description": "The ground antenna points at the drone"
+            "id": "part3-friis",
+            "description": "Isotropic antennas match the Friis formula"
           },
           {
-            "id": "v-and-h",
+            "id": "part3-points-up",
+            "description": "The ground antenna points up"
+          },
+          {
+            "id": "part3-v-and-h",
             "description": "V and H are two different results"
           },
           {
-            "id": "sionna-and-gains",
+            "id": "part3-sionna-and-gains",
+            "description": "Sionna's loss matches your own gains"
+          },
+          {
+            "id": "part4-one-per-time",
+            "description": "There is one loss and one gain for each time"
+          },
+          {
+            "id": "part4-on-target",
+            "description": "The ground antenna points at the drone"
+          },
+          {
+            "id": "part4-v-and-h",
+            "description": "V and H are two different results"
+          },
+          {
+            "id": "part4-sionna-and-gains",
             "description": "Sionna's loss matches your own gains"
           }
         ]

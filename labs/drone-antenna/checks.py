@@ -1,11 +1,35 @@
 """The lab's checks. llmgrader_lab runs them on your code:
 
-    llmgrader_lab check labs/drone-antenna --part 1
+    llmgrader_lab check labs/drone-antenna
 
-They look at the variables that lab.py leaves, so keep the names in the questions.
+They look at the variables that lab.py leaves, so keep the names in the instructions. The checks of a
+part that you have not written yet fail, and the others still count.
 A check is a first look, and not a grade.
 """
 import numpy as np
+
+
+class Part:
+    """The checks of one part. Their names in the lab start with part1-, part2-, and so on"""
+    def __init__(self, checks, number, ids, v):
+        self.checks, self.number, self.left, self.v = checks, number, list(ids), v
+
+    def that(self, id, ok, note=""):
+        self.left.remove(id)
+        return self.checks.that(f"part{self.number}-{id}", ok, note)
+
+
+def lab(checks):
+    """Run lab.py once, and check each part with what it left"""
+    v = checks.run("lab.py")
+    for number, (function, ids) in enumerate(PARTS, 1):
+        part, why = Part(checks, number, ids, v), "fix the part's first failed check"
+        try:
+            function(part)
+        except Exception as e:              # such as a variable that is not there yet
+            why = str(e)
+        for id in list(part.left):
+            part.that(id, False, why)
 
 
 def shapes(checks, id, v, want):
@@ -26,7 +50,7 @@ def shapes(checks, id, v, want):
 
 def pattern(checks):
     """Part 1: theta, phi, C_theta and C_phi"""
-    v = checks.run("lab.py")
+    v = checks.v
     if not shapes(checks, "grid", v, dict(theta=(91,), phi=(180,), C_theta=(91, 180), C_phi=(91, 180))):
         return
     theta, phi = np.asarray(v["theta"]), np.asarray(v["phi"])
@@ -55,7 +79,7 @@ def pattern(checks):
 
 def flight(checks):
     """Part 2: dist, theta_d and phi_d"""
-    v = checks.run("lab.py")
+    v = checks.v
     pos, R = np.asarray(v["pos"]), v["R_drone"]
     n = len(pos)
     if not shapes(checks, "one-per-time", v, dict(dist=(n,), theta_d=(n,), phi_d=(n,))):
@@ -98,7 +122,7 @@ def _link(checks, v, loss, gain):
 
 def link_up(checks):
     """Part 3: loss_iso, loss_up, gain_drone and gain_up"""
-    v = checks.run("lab.py")
+    v = checks.v
     pos = np.asarray(v["pos"])
     n = len(pos)
     if not shapes(checks, "one-per-time", v, dict(loss_iso=(n,), loss_up=(n, 2), gain_drone=(n,), gain_up=(n,))):
@@ -117,7 +141,7 @@ def link_up(checks):
 
 def link_track(checks):
     """Part 4: loss_track and gain_track"""
-    v = checks.run("lab.py")
+    v = checks.v
     n = len(np.asarray(v["pos"]))
     if not shapes(checks, "one-per-time", v, dict(loss_track=(n, 2), gain_track=(n,))):
         return
@@ -126,3 +150,11 @@ def link_track(checks):
                 "an antenna that tracks the drone keeps its largest gain all the time. Yours goes from "
                 f"{gain.min():.1f} to {gain.max():.1f} dBi")
     _link(checks, v, "loss_track", "gain_track")
+
+
+PARTS = [
+    (pattern, ["grid", "angles", "average-one", "points-down", "h-and-v"]),
+    (flight, ["one-per-time", "distance", "in-range", "to-the-ground"]),
+    (link_up, ["one-per-time", "friis", "points-up", "v-and-h", "sionna-and-gains"]),
+    (link_track, ["one-per-time", "on-target", "v-and-h", "sionna-and-gains"]),
+]

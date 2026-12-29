@@ -43,6 +43,18 @@ station **as the drone sees it**, as θ and φ in the drone's frame. The
 The gray line is the drone's own horizon. Below it, the ground station is **above** the drone's horizon, although
 it is on the ground. Find the times when this happens, and look at what the drone is doing.
 
+### What to do in Part 2
+
+1. Find the distance `dist` between the drone and the ground station at each time.
+2. Find the direction from the drone to the ground station in the drone's own frame, `theta_d` and `phi_d`, in
+   radians. Use SciPy for the rotation.
+3. Plot the path from above. Against time, plot the distance; the drone's yaw, pitch and roll; and `theta_d` and
+   `phi_d`. Save the plots as `results/flight.png`.
+4. In the README, give:
+   * The smallest distance, and when it happens
+   * The largest angle between the ground station and the drone's own straight down, 180° − θ, and when it happens
+   * The drone's pitch and roll at that time
+
 ## Part 3: The ground antenna points up
 
 Now put both antennas in Sionna, in an empty scene at 28 GHz. The drone transmits. The ground station receives
@@ -69,8 +81,23 @@ Part 2. What remains is the polarization loss. If you add the powers of V and H,
 
 <img src="images/link_up.png" alt="Two plots against time. Above, the net loss: the isotropic curve stays between 97 and 110 dB, below the limit of 115 dB. V and H are better than isotropic near 20 seconds, and far beyond the limit at the start, in the turn and at the end. Below, the gains of the two antennas peak near 7 dBi at 20 seconds and fall to about -13 dBi at the end, and polarization costs between 0 and 13 dB." style="width: 760px; max-width: 100%">
 
-Better antennas gave a worse link for much of the flight. Your README should say when, and which antenna is to blame
-at the worst time. "The drone is far away" is not enough: the isotropic curve has the same distance.
+Better antennas gave a worse link for much of the flight. "The drone is far away" is not enough to explain it: the
+isotropic curve has the same distance.
+
+### What to do in Part 3
+
+1. Find the net loss along the flight with isotropic antennas at both ends, `loss_iso`, and with the real antennas,
+   `loss_up`. Give `loss_up` two columns: a V ground antenna, and an H one.
+2. Find the gain of each antenna toward the other, in dBi: `gain_drone` and `gain_up`.
+3. Plot the net loss against time for isotropic, V and H, with a line at the limit. Below it, plot for V what changes
+   the loss: both gains, and the polarization loss. Save the plots as `results/link_up.png`.
+4. In the README, make a table for isotropic, V and H: the largest net loss, when it happens, and the percent of the
+   time that the loss is above the limit.
+5. In the README, take the worst time for V:
+   * Give the isotropic loss, both gains and the polarization loss at that time
+   * Say which antenna costs the most, compared with an isotropic one
+6. In the README, say when real antennas are better than isotropic ones, and when they are worse. Say where the drone
+   is at those times.
 
 ## Part 4: The ground antenna tracks the drone
 
@@ -83,10 +110,17 @@ gains as well.
 
 <img src="images/link_track.png" alt="The same two plots with tracking. The gain of the ground antenna is a flat line at 8 dBi. The net loss for V is now below the limit for nearly all of the flight, and just beyond it near the end. H still fails near the start, in the turn and near the end." style="width: 760px; max-width: 100%">
 
-The link is much better, and it still fails. In the README:
+The link is much better, and it still fails.
 
-1. Compare the two ground antennas in a table
-2. Say what costs the most now, at the worst time for V and at the worst time for H
-3. Recommend **one** more change, and use your numbers to say how many dB it would save
+### What to do in Part 4
 
-A number makes the difference between a recommendation and a guess.
+1. Find the net loss in V and H, `loss_track`, and the gain of the ground antenna, `gain_track`.
+2. Make the same two plots as in Part 3. Save them as `results/link_track.png`.
+3. In the README, make a table that compares Part 3 with this part, for V and H: the largest net loss, when it
+   happens, and the percent of the time above the limit.
+4. In the README, give the isotropic loss, both gains and the polarization loss at the worst time for V. Say what
+   costs the most now, and what the drone is doing at that time. Do the same for the worst time for H.
+5. In the README, recommend **one** more change to the system, and use your numbers to say how many dB it would save
+   at the worst time.
+
+Next: [Check and Submit](./submit.md)

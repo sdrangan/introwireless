@@ -36,7 +36,8 @@ limit = 115.                              # the link works if the net loss is be
 register_grid_antenna("drone", C_theta, C_phi)
 
 # TODO:  Print the peak directivity and its direction, the directivity straight down, and the
-#   average directivity on the horizon, in dBi
+#   average directivity around the horizon, in dBi. Then average the directivity around the circle at
+#   each inclination, and print the smallest theta where that average is 0 dBi or more
 
 # TODO:  Plot |C_theta|^2 (V) and |C_phi|^2 (H) in dBi, against theta and phi
 pattern_file = "results/patterns.png"
@@ -62,7 +63,7 @@ def local_angles(R, v):
 # theta_d, phi_d = local_angles(...)
 
 # TODO:  Print the smallest distance, the largest angle between the ground station and the drone's
-#   own straight down, and when each happens
+#   own straight down, and when each happens. Print the drone's pitch and roll at the largest angle
 
 # TODO:  Plot the path from above, and against time: the distance, the drone's yaw, pitch and
 #   roll, and the angles theta_d and phi_d

@@ -2,7 +2,7 @@
 title: How to Use This Class
 parent: Getting Started
 grand_parent: Introduction to Wireless
-nav_order: 2
+nav_order: 3
 ---
 
 # How to Use This Class
@@ -11,7 +11,7 @@ nav_order: 2
 * [Answer the questions](#answer-the-questions) on the portal
 * [Study with your own AI](#study-with-your-own-ai), connected to the class
 * [Run the demos](#run-the-demos)
-* [Do the labs](#do-the-labs) (*planned*)
+* [Do the labs](#do-the-labs)
 
 ## View the slides
 
@@ -77,4 +77,5 @@ To run them on your own computer, see
 ## Do the labs
 
 In the [labs](../labs/) you write the code yourself, first in simulation and then, for some
-labs, on a software radio.
+labs, on a software radio. You work in [your own repository](./repo.md), and submit a
+link to it on the portal.

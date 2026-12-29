@@ -59,11 +59,17 @@ Sionna asks for directions between the points of the table, so this function int
   directions that we call V and H turn.
 * Near the horizon, θ = 90°, the pattern has ripples, where the drone's body scatters the field.
 
-## In the README
+## What to do
 
-* The peak directivity, and how far its direction is from straight down
-* The directivity straight down
-* The average directivity around the horizon
-* Where the ground station should **not** be, as seen from the drone, and why
+1. Read the file into tables of 91 inclinations by 180 azimuths. Keep the angles in `theta` and `phi`, in radians.
+2. Scale the fields to directivity, and keep them in `C_theta` (V) and `C_phi` (H).
+3. Plot the directivity in V, &#124;<i>C</i><sub>θ</sub>&#124;², and in H, &#124;<i>C</i><sub>φ</sub>&#124;², in dBi against
+   θ and φ. Save the plot as `results/patterns.png`.
+4. In the README, give:
+   * The peak directivity, and how far its direction is from straight down
+   * The directivity straight down
+   * The average directivity around the horizon
+   * The smallest θ where the average directivity around the circle is 0 dBi or more. If the ground station is
+     higher than this in the drone's frame, the antenna is worse on average than an isotropic one
 
 Next: [the flight and the link](./flight.md).

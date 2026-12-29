@@ -39,8 +39,9 @@ on that.
 | 3. Fixed ground antenna | The loss along the flight, against isotropic antennas | [The flight and the link](./flight.md#part-3-the-ground-antenna-points-up) |
 | 4. Tracking ground antenna | The same, with a ground antenna that follows the drone | [The flight and the link](./flight.md#part-4-the-ground-antenna-tracks-the-drone) |
 
-Each part is a question of its own on the
-[portal](https://llmgrader-e6o7.onrender.com/c/introwireless). You can get feedback on one before you start the next.
+Each part is worth 10 points. The lab is one question on the
+[portal](https://llmgrader-e6o7.onrender.com/c/introwireless), so you submit one link. These pages say what to do,
+and [Check and Submit](./submit.md) shows how to submit it.
 
 ## Before you start
 
@@ -53,24 +54,29 @@ You need Python on your computer, and no GPU. The program takes less than a minu
 
 ## Doing the lab
 
-You work in your own public GitHub repository. [Doing a Lab](https://sdrangan.github.io/llmgrader/docs/student/lab.html)
-explains the steps. In short, in your repository:
+1. **Set up your repository,** if you have not yet. [Your Repository](../../getting_started/repo.md) shows how to put
+   your own `introwireless-work` next to `introwireless`.
 
-```bash
-llmgrader_lab start ../introwireless/labs/drone-antenna
-```
+2. **Go to the top of `introwireless-work`,** with your virtual environment active.
 
-Write one part in `lab.py`, and check it as often as you like:
+3. **Copy the starting files:**
 
-```bash
-llmgrader_lab check labs/drone-antenna --part 1
-```
+   ```bash
+   llmgrader_lab start ../introwireless/labs/drone-antenna
+   ```
 
-When you want to keep a run, copy it, then commit and push:
+   They are now in `introwireless-work/labs/drone-antenna`, listed below. If the command does not find the lab, run
+   `git pull` in `introwireless` first.
 
-```bash
-llmgrader_lab copy_results labs/drone-antenna --part 1
-```
+4. **Write one part at a time** in `lab.py`, and check it as often as you like:
+
+   ```bash
+   llmgrader_lab check labs/drone-antenna
+   ```
+
+   The checks of the parts that you have not written yet fail, and the others still count.
+
+5. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part.
 
 | File | What it is |
 |---|---|
@@ -78,7 +84,7 @@ llmgrader_lab copy_results labs/drone-antenna --part 1
 | `drone.py` | Given: the interpolated antenna for Sionna, and the flight. Use it as it is |
 | `uav_patch_bottom.csv.gz`, `DATA.md` | The antenna data, and what its columns mean |
 | `RUBRIC.md` | What earns points |
-| `README.md` | You write it: the numbers and explanations that each part asks for |
+| `README.md` | You write it: the numbers and tables that each part asks for, in a section for each part |
 
 {: .note }
 > The checks look at your numbers. The grader also reads your code, looks at your plots and reads your README, and
