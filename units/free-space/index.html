@@ -243,6 +243,20 @@ Incident power: 10 dBm. Find, in mW and dBm (you may leave logs in):</p>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/plane-wave-power"></div></div>
 <aside class="notes"><p>Allow about five minutes. The power density slide has both formulas. Watch for RMS and peak.</p></aside></section>
 
+<section id="plane-wave-power-solution" data-kind="solution" data-question="free-space/plane-wave-power" data-describe="Worked solution in text and equations: the wavelength, the RMS and peak fields, and the power in dBm.">
+<p class="kick">EM waves · Solution</p>
+<h1>Solution: power in a plane wave</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/plane-wave-power b074671355cf (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(\lambda = c/f = 0.125\) m, or 12.5 cm</li>
+    <li><b>b.</b> RMS: \(|E| = \sqrt{\eta S} \approx 0.61\) mV/m<ul><li>Peak: \(\sqrt2\,|E| = \sqrt{2\eta S} \approx 0.87\) mV/m</li></ul></li>
+    <li><b>c.</b> \(P = SA = 10^{-11}\) W \(= 10^{-8}\) mW, or \(-80\) dBm</li>
+    <li><b>Common mistake:</b> stopping at the RMS field in (b)</li>
+</ul>
+<aside class="notes"><p>The formula S equals E squared over eta uses the RMS field, as everywhere in this course. The peak is root 2 larger.</p><p>In part c, change watts to milliwatts before taking the log. Without that step the answer is minus 110, which is dBW and not dBm.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
+
 <section id="section-antennas" class="dark divider" data-kind="concept" data-describe="A transmitter, a cable, an antenna, waves crossing a distance to a tilted antenna, and a receiver. Numbers mark where each section belongs: 1 on the cable, 2 on the waves, 3 on the antenna, 4 on the distance, 5 on the tilt. Number 3 is lit.">
 <p class="kick">Section 3 of 5</p>
 <h1>Antennas</h1>
@@ -314,6 +328,20 @@ Incident power: 10 dBm. Find, in mW and dBm (you may leave logs in):</p>
 <div class="llmgrader-question-points">a: 3 points, b: 3 points, c: 4 points</div>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/power-reaching-a-person"></div></div>
 <aside class="notes"><p>Allow about five minutes. The last three slides have every formula that is needed.</p></aside></section>
+
+<section id="power-reaching-a-person-solution" data-kind="solution" data-question="free-space/power-reaching-a-person" data-describe="Worked solution in text and equations: the solution for the base station and the person, part by part.">
+<p class="kick">Antennas · Solution</p>
+<h1>Solution: power reaching a person</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/power-reaching-a-person 1900d3b11b01 (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(U = \dfrac{0.25}{4\pi} \approx 0.020\) W/sr</li>
+    <li><b>b.</b> \(S = \dfrac{U}{(800)^2} \approx 3.1\times 10^{-8}\) W/m²</li>
+    <li><b>c.</b> \(P = S\,(1.7)(0.4) \approx 2.1\times 10^{-8}\) W \(= -46.8\) dBm</li>
+    <li><b>Common mistake:</b> W in place of mW gives &minus;76.8</li>
+</ul>
+<aside class="notes"><p>Intensity belongs to the antenna and density to the place. The step between them is only a division by r squared.</p><p>The area is flat, not part of a sphere, but at 800 m the difference is far too small to matter.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
 
 <section id="gain-efficiency" data-kind="concept" data-describe="Power P in enters an antenna. Part leaves as radiated power, epsilon times P in, and the rest becomes heat.">
 <p class="kick">Antennas · Gain</p>
@@ -411,6 +439,20 @@ for t in turn:
 <!-- /llmgrader:question --></div><div data-question-link="free-space/ideal-beam"></div></div>
 <aside class="notes"><p>Allow about seven minutes. Start with the solid angle of the beam. The rest follows from it.</p></aside></section>
 
+<section id="ideal-beam-solution" data-kind="solution" data-question="free-space/ideal-beam" data-describe="Worked solution in text and equations: the solid angle, the directivity and the effective area.">
+<p class="kick">Antennas · Solution</p>
+<h1>Solution: an ideal beam</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/ideal-beam 424ce524bc9c (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(\Omega = \dfrac{\pi}{3}\displaystyle\int_{\pi/4}^{3\pi/4}\!\sin\theta\,d\theta = \dfrac{\sqrt2\,\pi}{3} \approx 1.48\) sr</li>
+    <li><b>b.</b> \(D = 4\pi/\Omega = 6\sqrt2 \approx 8.5\), or 9.3 dBi</li>
+    <li><b>c.</b> \(A_e = \lambda^2/\Omega = 0.01/1.48\) m² \(\approx 68\) cm²</li>
+    <li><b>Common mistake:</b> leaving out \(\sin\theta\) gives 1.64 sr</li>
+</ul>
+<aside class="notes"><p>Everything follows from the solid angle. For a lossless ideal beam, the effective area is simply the wavelength squared over the solid angle.</p><p>Without the sine, the beam would be a flat rectangle, pi over 3 by pi over 2. Here the error is only 11 percent, because the beam is near the horizon. Near the poles it would be large.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
+
 <section id="section-friis" class="dark divider" data-kind="concept" data-describe="A transmitter, a cable, an antenna, waves crossing a distance to a tilted antenna, and a receiver. Numbers mark where each section belongs: 1 on the cable, 2 on the waves, 3 on the antenna, 4 on the distance, 5 on the tilt. Number 4 is lit.">
 <p class="kick">Section 4 of 5</p>
 <h1>Free-space path loss</h1>
@@ -491,6 +533,21 @@ for t in turn:
 <div class="llmgrader-question-points">a: 3 points, b: 2 points, c: 2 points, d: 3 points</div>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/one-link-two-frequencies"></div></div>
 <aside class="notes"><p>Allow about seven minutes. The slide on path loss in dB is enough for the first three parts. The last part needs the slide on frequency.</p></aside></section>
+
+<section id="two-frequencies-solution" data-kind="solution" data-question="free-space/one-link-two-frequencies" data-describe="Worked solution in text and equations: the solution at both frequencies, part by part.">
+<p class="kick">Path loss · Solution</p>
+<h1>Solution: one link, two frequencies</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/one-link-two-frequencies 8e0ba8ee6096 (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(L = 20\log_{10}(8000\pi) \approx 88.0\) dB</li>
+    <li><b>b.</b> \(P_r = 30 + 17 + 0 - 88.0 = -41.0\) dBm</li>
+    <li><b>c.</b> 20 dB more loss: \(-61.0\) dBm</li>
+    <li><b>d.</b> Same area: \(G_t = 37\) dBi, so \(-41.0\) dBm again</li>
+    <li><b>Common mistake:</b> \(10\log_{10}\) for path loss gives half the dB</li>
+</ul>
+<aside class="notes"><p>Parts c and d are the same link with two different rules for the antenna. Keep the gain, and you lose 20 dB. Keep the area at one end, and you lose nothing.</p><p>Four pi r over lambda is a ratio of distances. Path loss is its square, so it takes 20 log.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
 
 <section id="section-frames" class="dark divider" data-kind="concept" data-describe="A transmitter, a cable, an antenna, waves crossing a distance to a tilted antenna, and a receiver. Numbers mark where each section belongs: 1 on the cable, 2 on the waves, 3 on the antenna, 4 on the distance, 5 on the tilt. Number 5 is lit.">
 <p class="kick">Section 5 of 5</p>
@@ -614,6 +671,20 @@ for a in roll:
 <div class="llmgrader-question-points">a: 4 points, b: 3 points, c: 3 points</div>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/a-turned-antenna"></div></div>
 <aside class="notes"><p>Allow about eight minutes. Part a uses the slide on distance and phase. Parts b and c use this section. A sketch is enough for both. No matrices are needed.</p></aside></section>
+
+<section id="turned-antenna-solution" data-kind="solution" data-question="free-space/a-turned-antenna" data-describe="Worked solution in text and equations: the phasor, the loss from a roll, and the gain after a pitch.">
+<p class="kick">Frames · Solution</p>
+<h1>Solution: a turned antenna</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/a-turned-antenna 0d4d41872ffb (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(\mathbf{k} = -20\pi\,\hat{\mathbf{x}}\), so \(\mathbf{E} = \hat{\mathbf{z}}\,E_0\,e^{+j20\pi x}\)</li>
+    <li><b>b.</b> \(\cos^2 60^\circ = \frac14\): a loss of 6 dB</li>
+    <li><b>c.</b> \(\theta' = 60^\circ\), so \(G \approx 8 - 2.6 = 5.4\) dBi</li>
+    <li><b>Common mistake:</b> a minus sign in (a) is a wave toward \(+x\)</li>
+</ul>
+<aside class="notes"><p>In part a the exponent is plus, because the wave travels toward minus x. As you move toward plus x, you meet the wave earlier, so the phase is ahead.</p><p>In part c, the antenna points below the horizon, so the wave on the horizon is above its boresight. The angle from its own z axis is 60 degrees, not 120.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
 
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
