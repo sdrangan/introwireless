@@ -120,6 +120,13 @@ Incident power: 10 dBm. Find, in mW and dBm (you may leave logs in):</p>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/two-port-power"></div></div>
 <aside class="notes"><p>Allow about five minutes. The previous slide has every definition that is needed.</p></aside></section>
 
+<section id="two-port-power-solution" data-kind="solution" data-question="free-space/two-port-power" data-describe="Worked solution in text and equations: the four powers in mW and dBm.">
+<p class="kick">RF signals · Solution</p>
+<h1>Solution: power through a two-port</h1>
+<div class="cols"><ul><li><b>Incident:</b> 10 dBm = 10 mW</li><li><b>Load</b> \(=Z_{\text{ref}}\), so \(a_2=0\)</li><li><b>a.</b> \((0.3)^2(10)=0.9\) mW = &minus;0.5 dBm</li><li><b>b.</b> \(10-0.9=9.1\) mW = 9.6 dBm</li></ul>
+<ul><li><b>c.</b> \((0.8)^2(10)=6.4\) mW = 8.1 dBm</li><li><b>d.</b> \(9.1-6.4=2.7\) mW = 4.3 dBm</li><li><b>Common mistake:</b> subtracting in dBm</li></ul></div>
+<aside class="notes"><p>Subtract powers in mW. The difference of two dBm values is a ratio of powers: 9.6 minus 8.1 is 1.5 dB, which says the load gets 70 percent of the supplied power. It is not the power lost.</p><p>S21 multiplies the incident wave, not the supplied power. The reflection is already counted in S.</p></aside></section>
+
 <section id="mismatched-load-question" data-kind="question" data-describe="A two-port S with a load ZL at port 2. Waves a1 and b1 at port 1, and waves b2 and a2 between port 2 and the load.">
 <p class="kick">RF signals · Question</p>
 <h1>Question: mismatched load</h1>
@@ -136,6 +143,13 @@ Incident power: 10 dBm. Find, in mW and dBm (you may leave logs in):</p>
 <div class="llmgrader-question-points">a: 4 points, b: 3 points, c: 3 points</div>
 <!-- /llmgrader:question --></div><div data-question-link="free-space/mismatched-load"></div></div>
 <aside class="notes"><p>Allow about five minutes. Start from the definitions of a and b, and the voltage and current that the load forces at port 2.</p></aside></section>
+
+<section id="mismatched-load-solution" data-kind="solution" data-question="free-space/mismatched-load" data-describe="Worked solution in text and equations: the load's reflection coefficient, then the input reflection.">
+<p class="kick">RF signals · Solution</p>
+<h1>Solution: mismatched load</h1>
+<div class="cols"><ul><li><b>a.</b> Load sets \(V_2=-Z_L I_2\)<ul><li>\(a_2\propto V_2+Z_{\text{ref}}I_2=-(Z_L-Z_{\text{ref}})I_2\)</li><li>\(b_2\propto V_2-Z_{\text{ref}}I_2=-(Z_L+Z_{\text{ref}})I_2\)</li><li>\(C_2=\dfrac{Z_L-Z_{\text{ref}}}{Z_L+Z_{\text{ref}}}\)</li></ul></li></ul>
+<ul><li><b>b.</b> \(b_2=s\,a_1\) and \(b_1=s\,a_2\)<ul><li>\(b_1=s\,C_2\,b_2=s^2C_2\,a_1\)</li><li>\(C_1=s^2C_2\)</li></ul></li><li><b>Common mistake:</b> counting \(s\) once</li></ul></div>
+<aside class="notes"><p>C2 is the reflection coefficient of the load. It is zero when ZL equals Zref, which is the case on the power slide.</p><p>The wave crosses the two-port, reflects from the load, and crosses again, so s appears twice. The input reflects even though S11 is zero: S11 describes the network with a load of Zref, not with any load.</p></aside></section>
 
 <section id="section-em-waves" class="dark divider" data-kind="concept" data-describe="A transmitter, a cable, an antenna, waves crossing a distance to a tilted antenna, and a receiver. Numbers mark where each section belongs: 1 on the cable, 2 on the waves, 3 on the antenna, 4 on the distance, 5 on the tilt. Number 2 is lit.">
 <p class="kick">Section 2 of 5</p>
@@ -545,6 +559,44 @@ for a in roll:
     gain.append(path_gain_db())</pre><ul><li><b>Set the orientation.</b> Sionna does the rest:<ul><li>Directions, gains, polarization</li></ul></li><li><b>Order:</b> yaw, pitch, roll, in radians</li><li><b>Run it:</b> <a href="../../docs/demos/rotations/">demo page and notebook</a></li></ul>
 </div></div>
 <aside class="notes"><p>Open the rotations notebook. Parts 1 to 3 are the last few slides in code, so go quickly.</p><p>Part 4 tilts the base station. Point out that nothing is rotated by hand. We set the orientation, and Sionna turns the pattern and the field. Then look_at finds the yaw and the pitch by itself.</p><p>There is one check by hand, at a tilt of 40 degrees. It agrees to 0.09 dB, and the difference is polarization, which the hand calculation left out.</p><p>Part 5 is this plot. Ask what happens at 90 degrees before you run it.</p></aside></section>
+
+<section id="three-turns-question" data-kind="question" data-describe="Three views of a receive antenna turned by an angle delta. Yaw, from above: the boresight turns away from the transmitter to the side. Pitch, from the side: the boresight turns down. Roll, from the transmitter: the antenna turns about its boresight.">
+<p class="kick">Frames · Question</p>
+<h1>Question: three ways to turn</h1>
+<div class="question"><div data-question="free-space/three-ways-to-turn"><!-- llmgrader:question free-space/three-ways-to-turn 75a34b5e8875 (generated: edit the unit XML) -->
+<div class="llmgrader-question-body">
+<img src="question-figures/free_space_images-three_turns.png" alt="Three views of a receive antenna turned by an angle delta. Yaw, seen from above: the boresight turns from x toward y. Pitch, seen from the side: the boresight turns down from x. Roll, seen from the transmitter: the boresight stays along x, and the antenna's z prime axis turns away from z.">
+<p>A V-polarized transmitter is far away in the \(+x\) direction. A receive antenna is at the origin, with its boresight along \(+x\). In its own frame it receives only V, with directivity \(D(\theta',\varphi') = D_0\cos^4\varphi'\) for \(|\varphi'| \le 90^\circ\) and every \(\theta'\), and zero elsewhere.</p>
+<ol type="a">
+    <li>Find \(D_0\). You may use \(\int_{-\pi/2}^{\pi/2}\cos^4\varphi\,d\varphi = 3\pi/8\).</li>
+    <li>Turn it by \(\delta\), with \(|\delta| &lt; 90^\circ\), in only (i) yaw, (ii) pitch, (iii) roll. For each, find the received power divided by the power with no turn.</li>
+    <li>Give the three changes in dB for \(\delta = 60^\circ\).</li>
+</ol>
+</div>
+<div class="llmgrader-question-points">a: 2 points, b: 6 points, c: 2 points</div>
+<!-- /llmgrader:question --></div><div data-question-link="free-space/three-ways-to-turn"></div></div>
+<aside class="notes"><p>Allow about ten minutes. For each turn, find the direction to the transmitter in the antenna's frame, then use the formula for rotating a pattern. The turns are one at a time, so each needs only one matrix.</p></aside></section>
+
+<section id="three-turns-solution" data-kind="solution" data-question="free-space/three-ways-to-turn" data-describe="A table with one row for each turn: the direction in the antenna's frame, the 2 by 2 rotation, the rotated pattern, the power ratio, and its value in dB at 60 degrees.">
+<p class="kick">Frames · Solution</p>
+<h1>Solution: three ways to turn</h1>
+<div class="llmgrader-solution"><!-- llmgrader:solution free-space/three-ways-to-turn 9886182f4026 (generated: edit the unit XML) -->
+<ul>
+    <li><b>a.</b> \(D_0\cdot\frac{3\pi}{8}\cdot 2 = 4\pi\), so \(D_0 = 16/3\), or 7.3 dBi</li>
+    <li><b>b.</b> \(\mathbf C = T^T R\,T'\,\mathbf C'\), with \(\mathbf C' = [\sqrt{D_0}\cos^2\varphi',\,0]^T\) and ratio \(|C_V|^2/D_0\)</li>
+</ul>
+<table class="pair">
+    <tr><th>Turn</th><th>\(\theta',\ \varphi'\)</th><th>\(T^T R\,T'\)</th><th>\(\mathbf C^T/\sqrt{D_0}\)</th><th>Ratio</th><th>c. 60°</th></tr>
+    <tr><td>Yaw</td><td>\(90^\circ,\ -\delta\)</td><td>\(I\)</td><td>\([\cos^2\delta,\ 0]\)</td><td>\(\cos^4\delta\)</td><td>−12 dB</td></tr>
+    <tr><td>Pitch</td><td>\(90^\circ-\delta,\ 0\)</td><td>\(I\)</td><td>\([1,\ 0]\)</td><td>\(1\)</td><td>0 dB</td></tr>
+    <tr><td>Roll</td><td>\(90^\circ,\ 0\)</td><td>\(\begin{bmatrix}\cos\delta&amp;-\sin\delta\\\sin\delta&amp;\cos\delta\end{bmatrix}\)</td><td>\([\cos\delta,\ \sin\delta]\)</td><td>\(\cos^2\delta\)</td><td>−6 dB</td></tr>
+</table>
+<ul>
+    <li><b>Common mistake:</b> no loss for roll. The gain is the same, but part of it is H</li>
+</ul>
+<aside class="notes"><p>Ask two questions for each turn. Which direction does the antenna see the transmitter from? And which way does its field point?</p><p>Yaw changes the first and not the second. Roll changes the second and not the first. Pitch moves the direction in theta, but this pattern is the same for every theta, so nothing happens. A real antenna would lose something there too.</p><p>The yaw answer depends on the shape of this pattern. The roll answer is cosine squared for any V antenna.</p><p>In a roll the total gain toward the transmitter has not changed. Part of it is now H, and the transmitter sends no H.</p></aside>
+<!-- /llmgrader:solution --></div>
+</section>
 
 <section id="turned-antenna-question" data-kind="question" data-describe="A vertical wave travels toward minus x and reaches an antenna at the origin that faces plus x.">
 <p class="kick">Frames · Question</p>

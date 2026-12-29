@@ -28,6 +28,14 @@
 <p style="margin-top:20px">Colored sticks are the true paths. The dark curve is what the receiver sees. The axis is excess delay in ns.</p>
 <aside class="notes"><p>Nothing about the room changes across these three plots, only the bandwidth. A narrower signal has a wider pulse in time, so nearby arrivals overlap.</p><p>This is why the lab starts at 400 MHz in Sionna and then drops to 20 MHz. The Pluto will show the right-hand picture. The rule 1/B is approximate: with a good SNR and a model of the pulse you can do somewhat better.</p><p>The pulse here is a raised cosine with roll-off 0.5, and B is its half-amplitude bandwidth.</p></aside></section>
 
+<section id="two-plane-waves" data-kind="figure" data-figure="fig-two-waves.html?angle=180&amp=0.7&cm=10" data-describe="A map of the power of two plane waves at 2.4 GHz, with a plot of the power along a line. Sliders change the angle between the waves, the amplitude of the second, and the receiver position. For opposite directions the peaks are half a wavelength apart. When the amplitudes are equal the nulls are complete.">
+<p class="kick">Multipath · Fading</p>
+<h1>Adding plane waves</h1>
+<div class="two"><iframe title="Two plane waves"></iframe><div>
+<ul><li><b>Any far field:</b> a sum of plane waves<ul><li>Each: frequency, direction, polarization</li><li>And a gain and a phase</li></ul></li><li><b>Fields add</b>, powers do not</li><li><b>Amplitudes</b> \(1\) and \(A\):<ul><li>In step: \(20\log_{10}(1+A)\)</li><li>Opposite: \(20\log_{10}(1-A)\)</li></ul></li><li><b>Opposite directions:</b> peaks \(\lambda/2\) apart</li><li><b>Later:</b> this is why signals fade</li></ul>
+</div></div>
+<aside class="notes"><p>Move the receiver slider. A few centimeters take you from a peak to a null. Then set the second amplitude to 1, and the nulls become complete.</p><p>Where does the power go? Nowhere. It is less in the nulls and more in the peaks, and the average over the map is the sum of the two powers.</p><p>Now shrink the angle. The bands spread out. Waves from nearly the same direction give a slow pattern.</p><p>The sum of plane waves is a Fourier transform in space. For one frequency, k has a fixed length, 2 pi over lambda, so only its direction is free. Very close to an antenna, within about a wavelength, there are extra fields that this sum leaves out.</p></aside></section>
+
 <section id="fading-live" data-kind="figure" data-figure="fig-fading.html?scene=room&bw=20" data-describe="Interactive room with a draggable receiver, a bandwidth slider, the impulse response, and first-tap gain against receiver movement. At 20 MHz the gain swings by many dB over a few centimeters. At 400 MHz it is much steadier.">
 <p class="kick">Multipath · Fading</p>
 <h1>Fading is paths you can't separate</h1>
