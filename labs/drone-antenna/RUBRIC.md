@@ -83,7 +83,7 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 1 point: only one polarization is shown, or only their sum, or more than one label is missing.
   - 0 points: the patterns do not look like the reference, or the file is missing.
   - Not judged: colors, color limits, which way an axis goes if it is labeled, and polar plots or cuts in place of maps, if they show V and H all the way from up to down.
-  - A wrong scale factor or an upside-down antenna in the code loses its points there, and not here again.
+  - This comes before the points above: a wrong scale factor or an upside-down antenna in the code loses its points there. Take nothing off here if the plot shows what that code computes.
 
 - **The README gives the directivity numbers, and says that the antenna is weak near the horizon and above** (+2 points)
 
@@ -141,7 +141,7 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 1 point: one is missing or wrong, or labels are missing.
   - 0 points: two or more are missing or wrong, or the file is missing.
   - Not judged: colors, a 3D path in place of one from above, yaw or φ shown with a jump of 360 degrees, or the angle from straight down in place of θ.
-  - Angles that are wrong because of the code lost points there, and not here again.
+  - This comes before the points above: angles that the code computes wrong lose their points there. Take nothing off here if the plot shows what that code computes.
 
 - **The README gives the closest point and the largest angle, and explains the largest angle by the drone's tilt** (+3 points)
 
@@ -197,7 +197,7 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 1 point: one curve is missing or wrong, or the limit or some labels are missing.
   - 0 points: more is missing or wrong, V and H are the same curve, or the file is missing.
   - Not judged: colors, which way the loss axis goes, and the polarization loss as a positive or a negative number.
-  - Curves that are wrong because of the code lost points there, and not here again.
+  - This comes before the points above: a loss or a gain that the code computes wrong loses its points there. Take nothing off here if the plot shows what that code computes. But V and H as the same curve earns 0 points here, whatever the reason.
 
 - **The README has the table: largest net loss, its time, and the percent of the time above the limit** (+2 points)
 
@@ -205,6 +205,7 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 2 points: all three numbers for isotropic, V and H, and they agree with [student file: link-up].
   - 1 point: one row or one column is missing, or does not agree with the plot.
   - 0 points: more is missing, or there is no table or list.
+  - If the plot is wrong or is another plot, it lost its points there. Then compare the numbers with what the code computes, and take nothing off here for the plot.
 
 - **The README breaks down the worst time into its four numbers, names the ground antenna, and says when real antennas help** (+2 points)
 
@@ -259,13 +260,14 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 1 point: one curve is missing or wrong, or the limit or some labels are missing.
   - 0 points: more is missing or wrong, it is the plot of part 3, or the file is missing.
   - Not judged: colors, which way the loss axis goes, and the polarization loss as a positive or a negative number.
-  - Curves that are wrong because of the code lost points there, and not here again.
+  - This comes before the points above: a loss or a gain that the code computes wrong loses its points there. Take nothing off here if the plot shows what that code computes. The plot of part 3 earns 0 points here.
 
 - **The README compares the two ground antennas: largest net loss, its time, and time above the limit, in V and H** (+1 point)
 
   Judge [student file: readme]. The numbers are in [document: ref-results].
-  - 1 point: all numbers are there, and those for tracking agree with [student file: link-track].
-  - 0 points: some are missing or do not agree. One wrong number among them still earns the point.
+  - 1 point: all numbers are there, and those for tracking agree with [student file: link-track], with at most one that does not.
+  - 0 points: a number is missing, or two or more do not agree.
+  - If the plot is wrong or is another plot, it lost its points there. Then compare the numbers with what the code computes, and take nothing off here for the plot.
 
 - **The README breaks down the worst times: the drone's antenna and its tilt for V, and polarization for H** (+2 points)
 
@@ -279,7 +281,7 @@ These run on your computer, from `checks.py`. They are evidence for the grader, 
   - 2 points: the change acts on a cause that the numbers show, such as the drone's antenna, its tilt or polarization, and the benefit is a number of dB that follows from them.
   - 1 point: the change acts on such a cause, but its benefit has no number, or a number that does not follow.
   - 0 points: no change, or one that does not act on a cause, such as pointing the ground antenna better.
-  - More transmit power earns 1 point: it helps by the dB added, but acts on no cause.
+  - More transmit power, or a larger ground antenna, earns 1 point if it says how many dB it adds, and 0 points if not. It adds dB, but acts on no cause.
   - Any sensible change is fine. It does not have to be one from [document: ref-results], and it does not have to be simulated.
 
 ## The instructor's files
