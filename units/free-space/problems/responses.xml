@@ -7,7 +7,7 @@
   <question qtag="Two-port power">   <!-- optional -->
     <response_file>two-port-power.md</response_file>
   </question>
-  <question qtag="Mismatched load">
+  <question qtag="Mismatched load">   <!-- optional -->
     <response_file>mismatched-load.md</response_file>
   </question>
   <question qtag="Plane wave power">   <!-- optional -->
@@ -22,6 +22,9 @@
   <question qtag="Power in a beam">
     <response_file>power-in-a-beam.md</response_file>
   </question>
+  <question qtag="Pattern from fields">
+    <response_file>pattern-from-fields.md</response_file>
+  </question>
   <question qtag="One link, two frequencies">   <!-- optional -->
     <response_file>one-link-two-frequencies.md</response_file>
   </question>
@@ -30,5 +33,8 @@
   </question>
   <question qtag="A turned antenna">   <!-- optional -->
     <response_file>a-turned-antenna.md</response_file>
+  </question>
+  <question qtag="Complex gain of a link">
+    <response_file>complex-gain-of-a-link.md</response_file>
   </question>
 </responses>

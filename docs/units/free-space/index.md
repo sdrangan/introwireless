@@ -33,10 +33,11 @@ How a signal gets from one antenna to another with nothing in the way.
 ## Problems
 
 The problems are on the [portal](https://llmgrader-e6o7.onrender.com/c/introwireless), under **Unit 1: Free Space
-Propagation**. These two are required:
+Propagation**. These three are required:
 
-* **Mismatched load**
 * **Power in a beam**
+* **Pattern from fields**
+* **Complex gain of a link**
 
 The others are practice. Answer on the page, or
 [in files on your computer](../../getting_started/usage.md#answer-in-your-own-editor).
