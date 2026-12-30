@@ -14,7 +14,7 @@ You submit your lab's folder once, and the portal grades all four parts. There a
 
 The grader and the cost are the same. Use one way for the whole lab, because the two do not share their grades.
 
-Either way, we recommend that you keep your work on GitHub. Your repository can be public or private.
+Either way, we recommend that you keep your work on GitHub, in a private repository.
 
 Run the commands on this page from the top of `introwireless-work`, with your
 [virtual environment](../../getting_started/setup.md#your-computer) active.
@@ -82,14 +82,22 @@ You need an [API key](../../getting_started/setup.md#api-key-for-the-questions),
 
 ### From the terminal
 
-[Set your key](../../getting_started/setup.md#use-your-key-in-the-terminal) once. Then:
+[Save your key](../../getting_started/setup.md#use-your-key-in-the-terminal) once. Then:
 
 ```bash
 llmgrader_work grade labs/drone-antenna
 ```
 
 It asks you first, because each grade is paid with your key. The files come from the folder on your computer, so you
-need no link and no token. The feedback is printed, and is also in `feedback.html`.
+need no link and no token. The feedback is printed, and is also in `grades/feedback.html`.
+
+The next grade replaces this one. To keep it as the one that counts:
+
+```bash
+llmgrader_work copy_grades labs/drone-antenna
+```
+
+This is free, and copies it to `grades_final/`. Push that folder too, if your repository is private.
 
 ### On the portal's page
 
@@ -126,8 +134,8 @@ at the end, for the grade that you submit.
 A grade is not a submission. The due date is on Gradescope.
 
 1. **Get the zip file,** in the same way that you had the lab graded:
-   * **From the terminal:** run `llmgrader_work submit labs/drone-antenna`. It shows your score, and writes
-     `submission.zip` in the lab's folder. It does not send it to Gradescope.
+   * **From the terminal:** run `llmgrader_work submit labs/drone-antenna`. It uses the grades in
+     `grades_final/`, shows your score, and writes `grades_final/submission.zip` in the lab's folder. It does not send it to Gradescope.
    * **On the portal's page:** select **File → Switch View → Dashboard**, check your points for the lab, and press
      **Download Submission**.
 2. **Upload that file** to the lab's assignment on [Gradescope](https://www.gradescope.com/).
@@ -151,7 +159,8 @@ Each time you ask for a grade, you pay for one.
 | `llmgrader_work` is not found | Activate your [virtual environment](../../getting_started/setup.md#your-computer). If it is active, run `pip install --upgrade llmgrader-lab` |
 | `llmgrader_lab` is not found | That is the old name. Use `llmgrader_work` |
 | `has no responses.xml` | Run `git pull` in `introwireless`. Then, in `introwireless-work`, run `llmgrader_work start ../introwireless/labs/drone-antenna` again. It keeps your work |
-| `OPENAI_API_KEY is not set` | [Set your key](../../getting_started/setup.md#use-your-key-in-the-terminal), and open a new terminal |
+| `with no key of yours` | [Save your key](../../getting_started/setup.md#use-your-key-in-the-terminal) |
+| `copy_grades` or `set_key` is an `invalid choice` | Run `pip install --upgrade llmgrader-lab` |
 | `changed since the last run`, or `out of date` | Repeat steps 1 to 3 of this page |
 | `is private, or does not exist` | On GitHub, open the repository's **Settings**, and see if it is private. If so, choose **Private GitHub**, or send the folder |
 

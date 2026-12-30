@@ -7,13 +7,13 @@ nav_order: 2
 
 # Your Repository
 
-You do the labs and projects in a GitHub repository of your own. It sits next to the class's repository on your
+You do the questions, labs and projects in a GitHub repository of your own. It sits next to the class's repository on your
 computer:
 
 | Repository | What it is | You |
 |---|---|---|
 | `introwireless` | The class: slides, demos, and the starting files of each lab | Read it, and do not edit it |
-| `introwireless-work` | Your labs and projects | Write in it, and push it to GitHub |
+| `introwireless-work` | Your answers, labs and projects | Write in it, and push it to GitHub |
 
 To submit a lab, you send its folder from your computer, or give the grader a link to it on GitHub.
 
@@ -21,24 +21,28 @@ To submit a lab, you send its folder from your computer, or give the grader a li
 
 1. **Create an account** at [github.com](https://github.com/), if you do not have one.
 
-2. **Create the repository.** Select **+ → New repository**, and then:
+2. **Copy the class's template.** Open
+   [introwireless-work-template](https://github.com/sdrangan/introwireless-work-template), and select
+   **Use this template → Create a new repository**. Then:
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
-   * Choose **Private** or **Public**. Both work for the labs. If you give the portal a link to a private one, you
-     [make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that it can read the
-     repository.
-   * Turn on **Add README**.
-   * Under **Add .gitignore**, choose **Python**.
+   * Choose **Private**, since your answers and grades will be in it.
 
-{: .note }
-> Anyone can read a public repository. Never put an API key, a password or personal information in it.
-> Deleting the file later does not remove it from the history.
+The template has a few files that tell an AI agent, such as Claude Code, about this class. You can use it with any editor.
 
 {: .warning }
-> Do not push your written answers to questions to a public repository. Your classmates could read them there. Keep them
-> in a private one, or only on your computer: written answers need no Git.
+> **Do not fork the template.** A fork of a public repository cannot be private, and your classmates could read your answers there.
 
-**For a project that is graded from its link,** the repository has to be public. If your `introwireless-work` is private,
-make a public repository just for the project.
+{: .note }
+> Never put an API key or a password in a repository, not even in a private one. Deleting the file later does not remove it from
+> the history.
+
+**If you already have an `introwireless-work`,** you can keep it. Make it private in its **Settings** on GitHub.
+
+**If you give the portal a link to a lab** in your private repository, you
+[make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that it can read the repository. From the
+terminal you need no token.
+
+**For a project that is graded from its link,** the repository has to be public. Make a public repository just for the project.
 
 ## Clone both repositories
 
@@ -66,6 +70,8 @@ wireless/
 │   └── labs/
 │       └── drone-antenna/    # the starting files of Lab 1
 └── introwireless-work/       # yours
+    ├── units/
+    │   └── free-space/problems/   # your answers for Unit 1
     ├── labs/
     │   └── drone-antenna/    # your Lab 1
     └── projects/

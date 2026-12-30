@@ -10,6 +10,7 @@ nav_order: 3
 * [View the slides](#view-the-slides)
 * [Answer the questions](#answer-the-questions) on the portal
   or [in your own editor](#answer-in-your-own-editor)
+* [Do a unit with Claude](#do-a-unit-with-claude)
 * [Study with your own AI](#study-with-your-own-ai), connected to the class
 * [Run the demos](#run-the-demos)
 * [Do the labs](#do-the-labs)
@@ -57,22 +58,48 @@ are the same. You need [your computer set up](./setup.md#your-computer), and
 
    Without a name, it grades everything that you have answered. It asks before each paid grade.
 
-4. **Submit the required questions** (NYU students):
+4. **Keep the grade that you want to count:**
+
+   ```bash
+   llmgrader_work copy_grades units/free-space/problems power-in-a-beam
+   ```
+
+   This copies it to the folder `grades_final`. The next time that you have the question graded, only the one in `grades` is replaced.
+
+5. **Submit the required questions** (NYU students):
 
    ```bash
    llmgrader_work submit units/free-space/problems
    ```
 
-   This writes `submission.zip` in that folder. Upload it to [Gradescope](https://www.gradescope.com/).
+   This writes `grades_final/submission.zip` in that folder. Upload it to [Gradescope](https://www.gradescope.com/).
 
 Have all of a unit's required questions graded in the same place, on the page or from your files. The two do not share
 their grades.
 
 {: .warning }
-> Do not push your answers to a public repository, where your classmates could read them. You need no Git for them.
+> Do not push your answers or grades to a public repository, where your classmates could read them. You need no Git for them.
 
 [Answering in Your Own Editor](https://sdrangan.github.io/llmgrader/docs/student/local.html) has more, such as how to
 add an image.
+
+## Do a unit with Claude
+
+You can do all of that by talking to [Claude Code](https://claude.com/claude-code), on your computer or in the cloud. Open
+[your own repository](./repo.md), and say, for example:
+
+* *I would like to start the unit 1 problems.*
+* *Which is the first required problem?*
+* *I am stuck. How do I start?*
+* *Before we grade it, what do you think of my answer?*
+* *OK, grade it. Keep that grade.*
+* *We are done. Make the submission.*
+
+The portal still gives the grades, and each one is paid for with your key. What Claude says about your answer is only its own
+view. You upload the zip to Gradescope yourself.
+
+[Doing a Unit with Claude](https://sdrangan.github.io/llmgrader/docs/student/claude.html) has the details, and
+[how to save your key in the cloud](https://sdrangan.github.io/llmgrader/docs/student/claude.html#in-the-cloud).
 
 ## Study with your own AI
 

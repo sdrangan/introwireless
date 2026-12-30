@@ -29,16 +29,19 @@ for what you use, and the cost is typically low.
 
 On the portal's page, you save your key in the browser. To have
 [your answers](./usage.md#answer-in-your-own-editor) or [a lab](../labs/drone-antenna/submit.md#from-the-terminal)
-graded from the terminal, put the key in an environment variable:
-`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, for the company that you use.
+graded from the terminal, save the key once on your computer. After you
+[install the packages](#your-computer), run:
 
-| | For this terminal only | To keep it |
-|---|---|---|
-| Windows, in PowerShell | `$env:OPENAI_API_KEY = "..."` | **Settings → Edit environment variables for your account** |
-| Mac or Linux | `export OPENAI_API_KEY="..."` | Add that line to `~/.zshrc` or `~/.bashrc` |
+```bash
+llmgrader_work set_key
+```
 
-After the second, open a new terminal. If you use VS Code, restart it. Never put a key in a file of your repository, or in a chat
-with an AI assistant.
+Paste the key, and press Enter. It stays hidden while you do. It is saved in your home folder, outside your repositories, and is there the next time.
+
+Never put a key in a file of your repository, or in a chat with an AI assistant. If you work with
+[Claude Code](./usage.md#do-a-unit-with-claude), ask it to run `set_key`: a window opens for you to paste the key.
+
+If you already set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, that works too. A saved key comes first.
 
 ## Gradescope (NYU students)
 
@@ -47,7 +50,7 @@ If you are taking the class at NYU, you also need access to the course on
 
 ## GitHub
 
-You do the labs and projects in a GitHub repository of your own, public or private.
+You do the labs and projects in a private GitHub repository of your own.
 [Your Repository](./repo.md) shows how to create it, and where each lab goes. Do that first, so that you
 have the two repositories side by side in a folder named `wireless`.
 
