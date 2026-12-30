@@ -9,6 +9,7 @@ nav_order: 3
 
 * [View the slides](#view-the-slides)
 * [Answer the questions](#answer-the-questions) on the portal
+  or [in your own editor](#answer-in-your-own-editor)
 * [Study with your own AI](#study-with-your-own-ai), connected to the class
 * [Run the demos](#run-the-demos)
 * [Do the labs](#do-the-labs)
@@ -32,6 +33,46 @@ You need an [API key](./setup.md#api-key-for-the-questions). See
 [How to Answer and Grade Questions](https://sdrangan.github.io/llmgrader/docs/student/grade.html). NYU
 students then
 [submit the required questions on Gradescope](https://sdrangan.github.io/llmgrader/docs/student/dashboard.html).
+
+### Answer in your own editor
+
+You can also write your answers in files on your computer, and have them graded from the terminal. The grader and the cost
+are the same. You need [your computer set up](./setup.md#your-computer), and
+[your key in the terminal](./setup.md#use-your-key-in-the-terminal).
+
+1. **Start the unit,** from the top of your own folder, `introwireless-work`:
+
+   ```bash
+   llmgrader_work start ../introwireless/units/free-space/problems
+   ```
+
+2. **Write your answers.** In `units/free-space/problems`, open `questions.html` to read the questions. There is a file
+   for each answer, such as `power-in-a-beam.md`.
+
+3. **Have one graded,** by its name:
+
+   ```bash
+   llmgrader_work grade units/free-space/problems power-in-a-beam
+   ```
+
+   Without a name, it grades everything that you have answered. It asks before each paid grade.
+
+4. **Submit the required questions** (NYU students):
+
+   ```bash
+   llmgrader_work submit units/free-space/problems
+   ```
+
+   This writes `submission.zip` in that folder. Upload it to [Gradescope](https://www.gradescope.com/).
+
+Have all of a unit's required questions graded in the same place, on the page or from your files. The two do not share
+their grades.
+
+{: .warning }
+> Do not push your answers to a public repository, where your classmates could read them. You need no Git for them.
+
+[Answering in Your Own Editor](https://sdrangan.github.io/llmgrader/docs/student/local.html) has more, such as how to
+add an image.
 
 ## Study with your own AI
 
@@ -77,5 +118,5 @@ To run them on your own computer, see
 ## Do the labs
 
 In the [labs](../labs/) you write the code yourself, first in simulation and then, for some
-labs, on a software radio. You work in [your own repository](./repo.md), and submit
-them on the portal.
+labs, on a software radio. You work in [your own repository](./repo.md), and have them
+graded from the terminal or on the portal.

@@ -15,8 +15,7 @@ computer:
 | `introwireless` | The class: slides, demos, and the starting files of each lab | Read it, and do not edit it |
 | `introwireless-work` | Your labs and projects | Write in it, and push it to GitHub |
 
-To submit a lab, you give the grader a link to its folder in your repository. You can also upload the folder from your
-computer.
+To submit a lab, you send its folder from your computer, or give the grader a link to it on GitHub.
 
 ## Create your repository on GitHub
 
@@ -24,15 +23,22 @@ computer.
 
 2. **Create the repository.** Select **+ → New repository**, and then:
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
-   * Choose **Public** or **Private**. Both work. For a private one, you
-     [make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that the portal can
-     read it.
+   * Choose **Private** or **Public**. Both work for the labs. If you give the portal a link to a private one, you
+     [make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that it can read the
+     repository.
    * Turn on **Add README**.
    * Under **Add .gitignore**, choose **Python**.
 
 {: .note }
 > Anyone can read a public repository. Never put an API key, a password or personal information in it.
 > Deleting the file later does not remove it from the history.
+
+{: .warning }
+> Do not push your written answers to questions to a public repository. Your classmates could read them there. Keep them
+> in a private one, or only on your computer: written answers need no Git.
+
+**For a project that is graded from its link,** the repository has to be public. If your `introwireless-work` is private,
+make a public repository just for the project.
 
 ## Clone both repositories
 
@@ -50,7 +56,8 @@ If you have not installed Python and the packages yet, do [that part of the set-
 
 ## Where the labs and projects go
 
-Each lab has a folder in `labs/`, with the same name in both repositories. Each project has a folder in `projects/`.
+Each lab has a folder in `labs/`, with the same name in both repositories. A project can have a folder in
+`projects/`, or a repository of its own.
 
 ```
 wireless/
@@ -65,7 +72,7 @@ wireless/
         └── my-project/       # a project
 ```
 
-You do not make the lab folders yourself. For each lab, `llmgrader_lab start` makes the folder in your repository
+You do not make the lab folders yourself. For each lab, `llmgrader_work start` makes the folder in your repository
 and copies the starting files into it.
 
 ## Start a lab
@@ -86,7 +93,7 @@ and copies the starting files into it.
 3. **Copy the starting files.** For Lab 1:
 
    ```bash
-   llmgrader_lab start ../introwireless/labs/drone-antenna
+   llmgrader_work start ../introwireless/labs/drone-antenna
    ```
 
    The files are now in `introwireless-work/labs/drone-antenna`. Run all the lab commands from the top of your

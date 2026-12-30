@@ -25,6 +25,21 @@ An AI model from OpenAI or Anthropic grades your answers, and you need a key fro
 [how to get a key](https://sdrangan.github.io/llmgrader/docs/student/openai.html). You pay the company
 for what you use, and the cost is typically low.
 
+### Use your key in the terminal
+
+On the portal's page, you save your key in the browser. To have
+[your answers](./usage.md#answer-in-your-own-editor) or [a lab](../labs/drone-antenna/submit.md#from-the-terminal)
+graded from the terminal, put the key in an environment variable:
+`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, for the company that you use.
+
+| | For this terminal only | To keep it |
+|---|---|---|
+| Windows, in PowerShell | `$env:OPENAI_API_KEY = "..."` | **Settings → Edit environment variables for your account** |
+| Mac or Linux | `export OPENAI_API_KEY="..."` | Add that line to `~/.zshrc` or `~/.bashrc` |
+
+After the second, open a new terminal. If you use VS Code, restart it. Never put a key in a file of your repository, or in a chat
+with an AI assistant.
+
 ## Gradescope (NYU students)
 
 If you are taking the class at NYU, you also need access to the course on
@@ -32,7 +47,7 @@ If you are taking the class at NYU, you also need access to the course on
 
 ## GitHub
 
-You do the labs and projects in a GitHub repository of your own.
+You do the labs and projects in a GitHub repository of your own, public or private.
 [Your Repository](./repo.md) shows how to create it, and where each lab goes. Do that first, so that you
 have the two repositories side by side in a folder named `wireless`.
 

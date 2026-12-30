@@ -1,6 +1,6 @@
-"""The lab's checks. llmgrader_lab runs them on your code:
+"""The lab's checks. llmgrader_work runs them on your code:
 
-    llmgrader_lab check labs/drone-antenna
+    llmgrader_work check labs/drone-antenna
 
 They look at the variables that lab.py leaves, so keep the names in the instructions. The checks of a
 part that you have not written yet fail, and the others still count.

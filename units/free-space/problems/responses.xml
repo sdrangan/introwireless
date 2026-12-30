@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Which file, folder or link answers each question. Your tool fills in the rest:
+  https://sdrangan.github.io/llmgrader/docs/student/local.html
+-->
+<responses portal="https://llmgrader-e6o7.onrender.com" course="introwireless" unit="Unit 1: Free Space Propagation">
+  <question qtag="Two-port power">   <!-- optional -->
+    <response_file>two-port-power.md</response_file>
+  </question>
+  <question qtag="Mismatched load">
+    <response_file>mismatched-load.md</response_file>
+  </question>
+  <question qtag="Plane wave power">   <!-- optional -->
+    <response_file>plane-wave-power.md</response_file>
+  </question>
+  <question qtag="Power reaching a person">   <!-- optional -->
+    <response_file>power-reaching-a-person.md</response_file>
+  </question>
+  <question qtag="Ideal beam">   <!-- optional -->
+    <response_file>ideal-beam.md</response_file>
+  </question>
+  <question qtag="Power in a beam">
+    <response_file>power-in-a-beam.md</response_file>
+  </question>
+  <question qtag="One link, two frequencies">   <!-- optional -->
+    <response_file>one-link-two-frequencies.md</response_file>
+  </question>
+  <question qtag="Three ways to turn">   <!-- optional -->
+    <response_file>three-ways-to-turn.md</response_file>
+  </question>
+  <question qtag="A turned antenna">   <!-- optional -->
+    <response_file>a-turned-antenna.md</response_file>
+  </question>
+</responses>

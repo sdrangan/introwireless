@@ -6,7 +6,7 @@
 
 ## How to do this lab, and submit it
 
-1. `llmgrader_lab start ../introwireless/labs/drone-antenna` copies this folder into yours. Copying it by hand is fine too.
+1. In a folder of your own, beside your copy of the course repository, `llmgrader_work start ../introwireless/labs/drone-antenna` copies this folder into yours. Copying it by hand is fine too.
 2. Do the work there. These files must be at these paths, capitals included:
    - `README.md` (`readme`): The numbers, tables and explanations that each part asks for
    - `lab.py` or `lab.ipynb` (`code`): All of the code
@@ -14,20 +14,18 @@
    - `results_final/flight.png` (`flight`): The path, the distance, the orientation, and the angles (part 2)
    - `results_final/link_up.png` (`link-up`): Net loss against time, and what changes it (part 3)
    - `results_final/link_track.png` (`link-track`): Net loss against time, and what changes it (part 4)
-3. Your code writes its files to `results/`. `llmgrader_lab check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
-4. `llmgrader_lab copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
-5. `llmgrader_lab check labs/drone-antenna --submit` says whether all is there, and how to submit it.
-6. Submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna), in the way that you choose there:
-   - **GitHub link:** commit and push to a **public GitHub repository of your own**, and paste the link to the folder there.
-   - **Private GitHub:** commit and push to a **private GitHub repository of your own**, and paste the link to the folder there. The portal needs a token for that repository, which you save once in File > Preferences: see [Private Repositories](https://sdrangan.github.io/llmgrader/docs/student/private.html). Never put the token in a file, or give it to an AI assistant.
-   - **Folder:** choose this folder. Only the files that the portal needs are sent.
-   - **Zip file:** make a zip of this folder, and choose it.
+3. Your code writes its files to `results/`. `llmgrader_work check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
+4. `llmgrader_work copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
+5. `llmgrader_work grade labs/drone-antenna` has the portal grade it, and shows the feedback. It uses your own API key, and asks before it does.
+6. `llmgrader_work submit labs/drone-antenna` writes the zip that you upload to Gradescope.
 
-Then press Grade. **After any change, submit it again:** choose the folder or the zip again, or push, and press Grade again.
+Get the commands with `pip install llmgrader-lab`. You can also ask your AI agent: "Grade this and give me the feedback."
 
-**You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. On the portal, choose one part in the Part menu for early feedback, and All for the final grade.
+For a private repository, the portal needs a token: see [Private Repositories](https://sdrangan.github.io/llmgrader/docs/student/private.html). Never put it in a file, or give it to an AI assistant.
 
-Get the commands with `pip install llmgrader-lab`. They expect the course repository to be beside your folder.
+**Or submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna):** paste the link to the folder on GitHub, or paste the link to the private folder on GitHub, or choose this folder, or choose a zip of this folder, and press Grade. Do that again after any change.
+
+**You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. Have all of them graded together at the end.
 
 A notebook is graded without its saved outputs, so save its plots as the files listed.
 

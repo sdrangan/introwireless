@@ -62,16 +62,17 @@ You need Python on your computer, and no GPU. The program takes less than a minu
 3. **Copy the starting files:**
 
    ```bash
-   llmgrader_lab start ../introwireless/labs/drone-antenna
+   llmgrader_work start ../introwireless/labs/drone-antenna
    ```
 
    They are now in `introwireless-work/labs/drone-antenna`, listed below. If the command does not find the lab, run
-   `git pull` in `introwireless` first.
+   `git pull` in `introwireless` first. If `llmgrader_work` is not found, see
+   [If something goes wrong](./submit.md#if-something-goes-wrong).
 
 4. **Write one part at a time** in `lab.py`, and check it as often as you like:
 
    ```bash
-   llmgrader_lab check labs/drone-antenna --part 1
+   llmgrader_work check labs/drone-antenna --part 1
    ```
 
    This shows only Part 1's checks. Leave out `--part 1` to check the whole lab.
@@ -84,6 +85,8 @@ You need Python on your computer, and no GPU. The program takes less than a minu
 | `drone.py` | Given: the interpolated antenna for Sionna, and the flight. Use it as it is |
 | `uav_patch_bottom.csv.gz`, `DATA.md` | The antenna data, and what its columns mean |
 | `RUBRIC.md` | What earns points |
+| `questions.html` | The question, to read in your browser |
+| `responses.xml` | Tells the grader that this folder is your answer. You do not need to change it |
 | `README.md` | You write it: the numbers and tables that each part asks for, in a section for each part |
 
 {: .note }

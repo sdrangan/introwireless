@@ -30,6 +30,17 @@ How a signal gets from one antenna to another with nothing in the way.
 * [Antenna Patterns in Sionna](../../demos/antennas/): make an antenna, place a base station and a phone, and turn the phone.
 * [Spherical Coordinates and Rotations](../../demos/rotations/): find a direction as the antenna sees it, and tilt a base station.
 
+## Problems
+
+The problems are on the [portal](https://llmgrader-e6o7.onrender.com/c/introwireless), under **Unit 1: Free Space
+Propagation**. These two are required:
+
+* **Mismatched load**
+* **Power in a beam**
+
+The others are practice. Answer on the page, or
+[in files on your computer](../../getting_started/usage.md#answer-in-your-own-editor).
+
 ## Lab
 
 [Lab 1: A Drone Antenna](../../labs/drone-antenna/): import an antenna pattern simulated in HFSS into Sionna, and find where the link to a drone fails, and why.

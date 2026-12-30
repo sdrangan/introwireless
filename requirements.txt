@@ -4,5 +4,5 @@ scipy
 matplotlib
 sionna-rt
 jupyterlab
-# To start a lab, and check it before you submit
-llmgrader-lab>=0.5
+# To start a lab, check it, and have it graded
+llmgrader-lab>=0.6
