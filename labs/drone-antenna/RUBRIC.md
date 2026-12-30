@@ -5,29 +5,31 @@
 
 ## How to do this lab, and submit it
 
-1. In a folder of your own, beside your copy of the course repository, `llmgrader_work start ../introwireless/labs/drone-antenna` copies this folder into yours. Copying it by hand is fine too.
+1. In your work repo, beside your copy of the course repo, `llmgrader_work start ../introwireless/labs/drone-antenna` copies this folder into yours. Copying it by hand is fine too.
 2. Do the work there. These files must be at these paths, capitals included:
    - `README.md` (`readme`): The numbers, tables and explanations that each part asks for
-   - `lab.py` or `lab.ipynb` (`code`): All of the code
+   - `antenna.py` (`antenna-code`): The class Antenna (parts 1, 3, 4)
+   - `flightpath.py` (`path-code`): The class FlightPath, and the function local_angles (parts 2, 3, 4)
+   - `link.py` (`link-code`): The class LinkUp, and the functions net_loss and show_link (parts 3, 4)
+   - `tracking.py` (`track-code`): The class LinkTrack (part 4)
    - `results_final/patterns.png` (`patterns`): Directivity in V and in H (part 1)
    - `results_final/flight.png` (`flight`): The path, the distance, the orientation, and the angles (part 2)
    - `results_final/link_up.png` (`link-up`): Net loss against time, and what changes it (part 3)
    - `results_final/link_track.png` (`link-track`): Net loss against time, and what changes it (part 4)
-3. Your code writes its files to `results/`. `llmgrader_work check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
-4. `llmgrader_work copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
-5. `llmgrader_work grade labs/drone-antenna` has the portal grade it, and shows the feedback. It uses your own API key, and asks before it does.
-6. `llmgrader_work copy_grades labs/drone-antenna` keeps that grade as the one that counts. The next grade does not replace it.
-7. `llmgrader_work submit labs/drone-antenna` writes the zip that you upload to Gradescope.
+3. In the lab's folder, `python lab_build.py` runs the lab in steps, and says how each one went. Add `--list` to see the steps, or `--through STEP` to stop after one.
+4. Your code writes its files to `results/`. `llmgrader_work check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
+5. `llmgrader_work copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
+6. `llmgrader_work grade labs/drone-antenna` has the portal grade it, and shows the feedback. It uses your own API key, and asks before it does.
+7. `llmgrader_work copy_grades labs/drone-antenna` keeps that grade as the one that counts. The next grade does not replace it.
+8. `llmgrader_work submit labs/drone-antenna` writes the zip that you upload to Gradescope.
 
-Get the commands with `pip install llmgrader-lab`. You can also ask your AI agent: "Grade this and give me the feedback."
+Get the commands with `pip install "llmgrader-lab>=0.10"`. You can also ask your AI agent: "Grade this and give me the feedback."
 
 For a private repository, the portal needs a token: see [Private Repositories](https://sdrangan.github.io/llmgrader/docs/student/private.html). Never put it in a file, or give it to an AI assistant.
 
 **Or submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna):** paste the link to the private folder on GitHub, or paste the link to the folder on GitHub, or choose this folder, or choose a zip of this folder, and press Grade. Do that again after any change.
 
 **You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. Have all of them graded together at the end.
-
-A notebook is graded without its saved outputs, so save its plots as the files listed.
 
 ## Drone antenna
 
@@ -50,7 +52,7 @@ A notebook is graded without its saved outputs, so save its plots as the files l
 
 ### Checks
 
-These run on your computer, from `checks.py`. They are evidence for the grader, and give no points by themselves.
+These run on your computer, from `lab_build.py`. They are evidence for the grader, and give no points by themselves.
 
 - `part1-grid`: The tables are 91 by 180 (part 1)
 - `part1-angles`: The angles are in radians and cover the sphere (part 1)

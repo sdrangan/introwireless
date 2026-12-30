@@ -50,7 +50,10 @@ and [Check and Submit](./submit.md) shows how to submit it.
   [Spherical Coordinates and Rotations](../../demos/rotations/). The lab uses the same code.
 * [Conventions](../../conventions/): angles, orientation, and the sign of a loss
 
-You need Python on your computer, and no GPU. The program takes less than a minute.
+You need Python on your computer, and no GPU. The whole lab runs in less than a minute.
+
+The lab runs in steps, which need version 0.10 or later of LLM Grader's tool. To update it, run
+`pip install --upgrade llmgrader-lab`.
 
 ## Doing the lab
 
@@ -69,19 +72,46 @@ You need Python on your computer, and no GPU. The program takes less than a minu
    `git pull` in `introwireless` first. If `llmgrader_work` is not found, see
    [If something goes wrong](./submit.md#if-something-goes-wrong).
 
-4. **Write one part at a time** in `lab.py`, and check it as often as you like:
+4. **Go to the lab's folder, and look at the steps:**
 
    ```bash
-   llmgrader_work check labs/drone-antenna --part 1
+   cd labs/drone-antenna
+   python lab_build.py --list
    ```
 
-   This shows only Part 1's checks. Leave out `--part 1` to check the whole lab.
+   You do the lines marked `YOU`. The lab runs the others: your code, and a check of what it found.
 
-5. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part.
+5. **Write a piece, and run the lab up to there,** as often as you like:
+
+   ```bash
+   python lab_build.py --through pattern_check
+   ```
+
+   Each step says `[ok]`, `[FIX]` or `[TODO]`, and `Next` says what to do now. A step that needs something you have not
+   written yet waits for it. Without `--through`, all of the steps run.
+
+6. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part.
+
+You can do the parts in another way too: read all of the files first, or try a few lines in a notebook and move them
+into the files when they work. What you submit is the four files that you wrote.
+
+**To look at a variable after a run,** use `load` in Python, in the lab's folder:
+
+```python
+from llmgrader_lab.steps import load
+load("pattern")["C_theta"].shape
+```
+
+[Do a Lab in Steps](https://sdrangan.github.io/llmgrader/docs/student/labsteps.html) has more, such as how to use a
+debugger.
 
 | File | What it is |
 |---|---|
-| `lab.py` | The starting file. You write the parts marked `TODO` |
+| `antenna.py` | Part 1. In this file and the next three, you write the parts marked `TODO` |
+| `flightpath.py` | Part 2 |
+| `link.py` | Part 3. Part 4 uses its simulation and its plot again |
+| `tracking.py` | Part 4 |
+| `lab_build.py`, `checks.py` | Given: the steps, and the checks between them. Do not change them |
 | `drone.py` | Given: the interpolated antenna for Sionna, and the flight. Use it as it is |
 | `uav_patch_bottom.csv.gz`, `DATA.md` | The antenna data, and what its columns mean |
 | `RUBRIC.md` | The points for each part, and the commands |

@@ -40,10 +40,11 @@ points of the last row are the same point. How much should each one count? The
 [slides](../../../units/free-space/) have the integral.
 
 Scale the fields, not only the power. Keep `C_theta` and `C_phi` so that
-&#124;<i>C</i><sub>θ</sub>&#124;² + &#124;<i>C</i><sub>φ</sub>&#124;² is the directivity. Then one line gives Sionna your antenna:
+&#124;<i>C</i><sub>θ</sub>&#124;² + &#124;<i>C</i><sub>φ</sub>&#124;² is the directivity. Then one line, which is given in `antenna.py`,
+gives Sionna your antenna:
 
 ```python
-register_grid_antenna("drone", C_theta, C_phi)
+register_grid_antenna("drone", self.C_theta, self.C_phi)
 ```
 
 Sionna asks for directions between the points of the table, so this function interpolates. It is in `drone.py`.
@@ -61,15 +62,20 @@ Sionna asks for directions between the points of the table, so this function int
 
 ## What to do
 
+Write your code in `antenna.py`: steps 1 and 2 in `pattern()`, and step 3 in `show()`. In a class, a variable that
+other steps use starts with `self.`, such as `self.C_theta`.
+
 1. Read the file into tables of 91 inclinations by 180 azimuths. Keep the angles in `theta` and `phi`, in radians.
 2. Scale the fields to directivity, and keep them in `C_theta` (V) and `C_phi` (H).
 3. Plot the directivity in V, &#124;<i>C</i><sub>θ</sub>&#124;², and in H, &#124;<i>C</i><sub>φ</sub>&#124;², in dBi against
-   θ and φ. Save the plot as `results/patterns.png`.
-4. In the README, give:
+   θ and φ. Return the figure, and the lab saves it as `results/patterns.png`.
+4. Print the numbers below in `show()`, and give them in the README:
    * The peak directivity, and how far its direction is from straight down
    * The directivity straight down
    * The average directivity around the horizon
    * The smallest θ where the average directivity around the circle is 0 dBi or more. If the ground station is
      higher than this in the drone's frame, the antenna is worse on average than an isotropic one
+
+Test it with `python lab_build.py --through show_pattern`.
 
 Next: [the flight and the link](./flight.md).
