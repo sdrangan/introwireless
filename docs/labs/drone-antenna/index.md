@@ -84,7 +84,7 @@ You need Python on your computer, and no GPU. The program takes less than a minu
 | `lab.py` | The starting file. You write the parts marked `TODO` |
 | `drone.py` | Given: the interpolated antenna for Sionna, and the flight. Use it as it is |
 | `uav_patch_bottom.csv.gz`, `DATA.md` | The antenna data, and what its columns mean |
-| `RUBRIC.md` | What earns points |
+| `RUBRIC.md` | The points for each part, and the commands |
 | `questions.html` | The question, to read in your browser |
 | `responses.xml` | Tells the grader that this folder is your answer. You do not need to change it |
 | `README.md` | You write it: the numbers and tables that each part asks for, in a section for each part |

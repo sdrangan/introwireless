@@ -32,8 +32,7 @@ So look at these yourself:
 
 * Open the four plots. Each axis has a label, and each curve has a name.
 * `README.md` has a section for each part, with the numbers and tables that the part asks for.
-* `RUBRIC.md` says what earns points. You can ask your own AI to compare your work with it. That score is only an
-  estimate.
+* `RUBRIC.md` has the points for each part. After you are graded, the feedback shows what you earned and what is missing.
 
 ## 2. Keep the run
 
