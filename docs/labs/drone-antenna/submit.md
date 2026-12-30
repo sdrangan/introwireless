@@ -106,10 +106,11 @@ This is free, and copies it to `grades_final/`. Push that folder too, if your re
 3. In the **Unit** menu, choose **Lab 1: A Drone Antenna**. In the **Question** menu, choose **Drone antenna**.
 4. Leave **Part** at **All**.
 5. Next to **Submit from**, choose how you submit:
-   * **GitHub link:** for a public repository. Open your lab's folder on GitHub, and paste its address into the answer
-     box. It looks like `https://github.com/<your-username>/introwireless-work/tree/main/labs/drone-antenna`.
-   * **Private GitHub:** for a private one. The first time, [make a token on GitHub, and save it in the
-     portal](https://sdrangan.github.io/llmgrader/docs/student/private.html). Then paste the address of the folder.
+   * **Private GitHub:** for a private repository, such as your `introwireless-work`. The first time, [make a token on
+     GitHub, and save it in the portal](https://sdrangan.github.io/llmgrader/docs/student/private.html). Then open your
+     lab's folder on GitHub, and paste its address into the answer box. It looks like
+     `https://github.com/<your-username>/introwireless-work/tree/main/labs/drone-antenna`.
+   * **GitHub link:** for a public repository. Paste the address of the folder in the same way.
    * **Folder:** choose `labs/drone-antenna` in your `introwireless-work`. The page lists the files that it will send,
      and sends no others.
    * **Zip file:** choose a zip of that folder.

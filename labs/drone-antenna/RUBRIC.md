@@ -23,7 +23,7 @@ Get the commands with `pip install llmgrader-lab`. You can also ask your AI agen
 
 For a private repository, the portal needs a token: see [Private Repositories](https://sdrangan.github.io/llmgrader/docs/student/private.html). Never put it in a file, or give it to an AI assistant.
 
-**Or submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna):** paste the link to the folder on GitHub, or paste the link to the private folder on GitHub, or choose this folder, or choose a zip of this folder, and press Grade. Do that again after any change.
+**Or submit it on [the portal](https://llmgrader-e6o7.onrender.com/c/introwireless/q/drone-antenna/drone-antenna):** paste the link to the private folder on GitHub, or paste the link to the folder on GitHub, or choose this folder, or choose a zip of this folder, and press Grade. Do that again after any change.
 
 **You can check one part at a time.** Add `--part 1` to a command. The parts are 1, 2, 3, 4. Have all of them graded together at the end.
 
