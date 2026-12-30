@@ -1,0 +1,114 @@
+---
+title: Questions and Labs
+parent: Getting Started
+grand_parent: Introduction to Wireless
+nav_order: 4
+---
+
+# Questions and Labs
+
+An AI model grades your answers, and says what is missing. You can revise and try again as often as you like. There are
+four ways to work:
+
+| | [Portal](#on-the-portal) | [Your repo + agent](#in-your-repository-with-an-agent) | [Your repo](#in-your-repository-by-hand) | [Chat](#in-a-chat) |
+|---|---|---|---|---|
+| **What it is** | Answer in a box on the class's web page | Answer in files, by asking an agent such as Claude Code | The same files, but you type the commands | Discuss the class with Claude, ChatGPT or another assistant that can read it |
+| **Set-up** | An [API key](./setup.md#api-key-for-the-questions) | [Your repository](./repo.md), an agent, and an API key. The agent does part of the set-up | [Your repository](./repo.md), [Python and the packages](./setup.md#your-computer), and an API key | Connect the assistant to the class. No API key |
+| **Official grades** | Yes | Yes | Yes | **No**, only practice estimates |
+| **File for Gradescope** | Yes | Yes | Yes | **No** |
+| **Your work is kept in** | That one browser | Your repo | Your repo | The chat |
+| **Labs** | Hand in files that you made on your computer | Yes | Yes | Discussion only |
+| **Good for** | A first try, short answers | Most of the class | Long answers and labs, in your own editor | Understanding a problem, studying for an exam |
+
+The grader is the same in the first three, and so is the cost of a grade. To try it now, use the portal. For the whole
+class, we suggest your own repository with an agent.
+
+{: .warning }
+> **Use one place for the grades of a unit.** Grades from the portal's page and grades from your repository are not
+> combined. With an agent or by hand makes no difference: both use the same files.
+
+## On the portal
+
+1. Open the class's portal: <https://llmgrader-e6o7.onrender.com/c/introwireless>
+2. Save your [API key](./setup.md#api-key-for-the-questions) there, once.
+3. Choose a unit, such as **Unit 1: Free Space Propagation**, and a question. A `*` marks a required one.
+4. Write your answer, and press **Grade**.
+
+Full instructions: [Do a Unit on the Portal](https://sdrangan.github.io/llmgrader/docs/student/grade.html)
+
+## In your repository, with an agent
+
+1. Make your own private `introwireless-work`, as in [Your Repository](./repo.md#create-your-repository-on-github). It
+   already has the files that tell the agent about this class.
+2. Open it in [Claude Code](https://claude.com/claude-code): on your computer, or in the cloud at
+   [claude.ai/code](https://claude.ai/code).
+3. Say what you want, for example:
+   * *I would like to start the unit 1 problems.*
+   * *I am stuck. How do I start?*
+   * *Grade it. Keep that grade.*
+   * *Start lab 1.*
+   * *We are done. Make the submission.*
+
+The agent gets the class's repository and the tool for you. What it says about your answer is only its own view: the
+portal gives the grade, and each one is paid for with your key.
+
+**Never paste your key into the chat.** On your computer, ask Claude to run `set_key`, and a window opens for it. In the
+cloud, the key goes in the settings of
+[your cloud environment](https://sdrangan.github.io/llmgrader/docs/student/claude.html#in-the-cloud). The host to enter
+there is `llmgrader-e6o7.onrender.com`.
+
+Full instructions: [Do a Unit with an Agent](https://sdrangan.github.io/llmgrader/docs/student/claude.html)
+
+## In your repository, by hand
+
+You need [both repositories](./repo.md#clone-both-repositories), [the packages](./setup.md#your-computer) and
+[your key in the terminal](./setup.md#use-your-key-in-the-terminal). Run the commands from the top of
+`introwireless-work`. For Unit 1:
+
+```bash
+llmgrader_work start ../introwireless/units/free-space/problems
+```
+
+Open `questions.html` in `units/free-space/problems` to read the questions, and write each answer in its file, such as
+`power-in-a-beam.md`. Then have one graded, and keep the grade that you want to count:
+
+```bash
+llmgrader_work grade units/free-space/problems power-in-a-beam
+llmgrader_work copy_grades units/free-space/problems power-in-a-beam
+```
+
+When the required questions are done, make the file for Gradescope:
+
+```bash
+llmgrader_work submit units/free-space/problems
+```
+
+Full instructions: [Do a Unit by Hand](https://sdrangan.github.io/llmgrader/docs/student/local.html)
+
+## In a chat
+
+Connect an assistant, such as Claude, ChatGPT or Gemini, to the class. It then answers from the actual slides, notes,
+demos and questions. The address is:
+
+```
+https://llmgrader-e6o7.onrender.com/mcp
+```
+
+The same address serves other classes, so name this one in your first message:
+
+* *In Introduction to Wireless Communications, list the questions in Unit 1.*
+* *Where do the slides explain antenna gain? Give me the link.*
+* *Give me a hint for the mismatched load question, not the answer.*
+
+A score in a chat is only an estimate, and does not count.
+
+Full instructions, for each assistant: [Studying with Your Own AI](https://sdrangan.github.io/llmgrader/docs/student/mcp.html)
+
+## Labs
+
+A [lab](../labs/) has its own pages, with the commands and how to submit it. Start with
+[Lab 1](../labs/drone-antenna/).
+
+## When you are done
+
+NYU students then [submit on Gradescope](./gradescope.md). A grade is not a submission.

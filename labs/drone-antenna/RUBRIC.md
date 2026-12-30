@@ -16,7 +16,8 @@
 3. Your code writes its files to `results/`. `llmgrader_work check labs/drone-antenna` runs the lab's checks on your code, and says what to fix.
 4. `llmgrader_work copy_results labs/drone-antenna` copies that run to `results_final/`, which is graded. Do it again after any change to your code.
 5. `llmgrader_work grade labs/drone-antenna` has the portal grade it, and shows the feedback. It uses your own API key, and asks before it does.
-6. `llmgrader_work submit labs/drone-antenna` writes the zip that you upload to Gradescope.
+6. `llmgrader_work copy_grades labs/drone-antenna` keeps that grade as the one that counts. The next grade does not replace it.
+7. `llmgrader_work submit labs/drone-antenna` writes the zip that you upload to Gradescope.
 
 Get the commands with `pip install llmgrader-lab`. You can also ask your AI agent: "Grade this and give me the feedback."
 

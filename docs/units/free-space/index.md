@@ -40,7 +40,7 @@ Propagation**. These three are required:
 * **Complex gain of a link**
 
 The others are practice. Answer on the page, or
-[in files on your computer](../../getting_started/usage.md#answer-in-your-own-editor).
+[in your own repository](../../getting_started/questions.md#in-your-repository-with-an-agent).
 
 ## Lab
 

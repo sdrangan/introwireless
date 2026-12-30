@@ -28,7 +28,7 @@ for what you use, and the cost is typically low.
 ### Use your key in the terminal
 
 On the portal's page, you save your key in the browser. To have
-[your answers](./usage.md#answer-in-your-own-editor) or [a lab](../labs/drone-antenna/submit.md#from-the-terminal)
+[your answers](./questions.md#in-your-repository-by-hand) or [a lab](../labs/drone-antenna/submit.md#from-the-terminal)
 graded from the terminal, save the key once on your computer. After you
 [install the packages](#your-computer), run:
 
@@ -39,14 +39,14 @@ llmgrader_work set_key
 Paste the key, and press Enter. It stays hidden while you do. It is saved in your home folder, outside your repositories, and is there the next time.
 
 Never put a key in a file of your repository, or in a chat with an AI assistant. If you work with
-[Claude Code](./usage.md#do-a-unit-with-claude), ask it to run `set_key`: a window opens for you to paste the key.
+[Claude Code](./questions.md#in-your-repository-with-an-agent), ask it to run `set_key`: a window opens for you to paste the key.
 
 If you already set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, that works too. A saved key comes first.
 
 ## Gradescope (NYU students)
 
 If you are taking the class at NYU, you also need access to the course on
-[Gradescope](https://www.gradescope.com/), to submit assignments.
+[Gradescope](https://www.gradescope.com/). [Submitting on Gradescope](./gradescope.md) shows how to submit.
 
 ## GitHub
 
