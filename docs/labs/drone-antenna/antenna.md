@@ -26,7 +26,14 @@ They are complex because the two parts are not in phase. That matters in Part 3,
 > Look at the angles before you use them. In this file an elevation of +90 is **straight down**. In the course,
 > θ is the inclination from straight up, so straight down is θ = 180°.
 
-The last azimuth, 360°, is the same direction as the first. Leave it out, or it counts twice.
+| Elevation in the file | Direction | θ in the course |
+|---|---|---|
+| −90° | Straight up | 0 |
+| 0° | The horizon | π/2 |
+| +90° | Straight down | π |
+
+The file is a grid of **91 elevations by 181 azimuths**. The last azimuth, 360°, is the same direction as the first, and would
+count twice, so the lab leaves it out. The tables that you use are **91 by 180**.
 
 ## Directivity
 
@@ -39,8 +46,16 @@ The average is over **solid angle**. The directions in the table are not spread 
 points of the last row are the same point. How much should each one count? The
 [slides](../../../units/free-space/) have the integral.
 
-Scale the fields, not only the power. Keep `C_theta` and `C_phi` so that
-&#124;<i>C</i><sub>θ</sub>&#124;² + &#124;<i>C</i><sub>φ</sub>&#124;² is the directivity. Then one line, which is given in `antenna.py`,
+Scale the fields, not only the power, and use **the same scale factor** for both. That keeps the ratio and the phase between V
+and H, and so the polarization:
+
+```python
+self.C_theta = scale * self.E_theta
+self.C_phi = scale * self.E_phi
+```
+
+Find the one number `scale` for which the total directivity, &#124;<i>C</i><sub>θ</sub>&#124;² + &#124;<i>C</i><sub>φ</sub>&#124;²,
+has an average of 1 over the sphere, with each direction weighted by its solid angle. Then one line, which is given in `antenna.py`,
 gives Sionna your antenna:
 
 ```python
@@ -49,7 +64,7 @@ register_grid_antenna("drone", self.C_theta, self.C_phi)
 
 Sionna asks for directions between the points of the table, so this function interpolates. It is in `drone.py`.
 
-**Test yourself.** What is the average of a directivity over the sphere?
+**Test yourself.** Why is the average of a directivity over the sphere always 1?
 
 ## What you should get
 
@@ -65,8 +80,11 @@ Sionna asks for directions between the points of the table, so this function int
 Write your code in `antenna.py`: step 1 in `read()`, step 2 in `scale()`, and step 3 in `show()`. In a class, a variable that
 other steps use starts with `self.`, such as `self.C_theta`.
 
-1. Read the file into tables of 91 inclinations by 180 azimuths. Keep the angles in `theta` and `phi`, in radians.
-2. Scale the fields to directivity, and keep them in `C_theta` (V) and `C_phi` (H).
+1. Find the inclination θ of each row, in radians, from the file's elevation, and keep it in `theta`. The rest of `read()` is
+   given: it reads the file, and makes the complex fields `E_theta` and `E_phi` and the azimuth `phi`. Read those lines too,
+   since you use these tables in the next steps.
+2. Compute `scale`, so that the average total directivity over the sphere is 1. The lines that make `C_theta` (V) and
+   `C_phi` (H) from it are given.
 3. Plot the directivity in V, &#124;<i>C</i><sub>θ</sub>&#124;², and in H, &#124;<i>C</i><sub>φ</sub>&#124;², in dBi against
    θ and φ. Return the figure, and the lab saves it as `results/patterns.png`.
 4. Print the numbers below in `show()`, and give them in the README:

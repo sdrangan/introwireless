@@ -17,8 +17,8 @@ class Part:
         return self.checks.that(f"part{self.number}-{id}", ok, note)
 
 
-def shapes(part, id, **want):
-    """Pass if each variable has its shape and holds finite numbers. want has name=(value, shape)"""
+def shapes(part, id, hint="", **want):
+    """Pass if each variable has its shape and holds finite numbers. want has name=(value, shape), and hint says what to do"""
     bad = []
     for name, (x, shape) in want.items():
         if x is None:
@@ -29,10 +29,29 @@ def shapes(part, id, **want):
             bad.append(f"{name} has shape {x.shape}, not {shape}")
         elif not np.isfinite(x).all():
             bad.append(f"{name} has values that are not finite")
-    return part.that(id, not bad, "; ".join(bad))
+    return part.that(id, not bad, "; ".join(bad) + (f". {hint}" if hint else ""))
 
 
 RING = np.sin(np.linspace(0, np.pi, 91))        # the share of the sphere in each row of the table
+
+
+def theta_problem(theta):
+    """What is wrong with theta, and what to do about it. Empty if it is right"""
+    first, last = theta[0], theta[-1]
+    found = f"theta goes from {first:.2f} to {last:.2f}, and should go from 0 in the first row to 3.14 in the last. "
+    if abs(last - first - np.pi) < .01 and abs(first) >= .01:
+        return found + "The range is right, but it starts at the wrong angle. What should you add to elevation, and in which units?"
+    if np.abs(theta).max() > 6.3:
+        return found + "These look like degrees. Convert them to radians"
+    if abs(first - np.pi) < .01 and abs(last) < .01:
+        return found + ("It is upside down: the first row, elevation -90, is straight up in this file, so theta is 0 there. "
+                        "Look at the sign of elevation in your formula")
+    if abs(first) >= .01 or abs(last - np.pi) >= .01:
+        return found + "Put elevation -90 and +90 into your formula by hand, and see what it gives"
+    if not np.allclose(np.diff(theta), np.pi/90, atol=1e-3):
+        return ("theta starts and ends right, but its steps are not equal. The file's elevation goes up by 2 degrees from "
+                "each row to the next, so theta should too, in radians")
+    return ""
 
 
 def friis(pos):
@@ -47,17 +66,21 @@ class DroneChecks:
     def read_check(self):
         """Look at the angles, and at the directions of the fields"""
         part, a = Part(1), self.antenna
-        if not shapes(part, "grid", theta=(a.theta, (91,)), phi=(a.phi, (180,)),
-                      E_theta=(a.E_theta, (91, 180)), E_phi=(a.E_phi, (91, 180))):
+        if not shapes(part, "grid", "theta needs one angle for each of the 91 rows, and phi one for each of the 180 columns. "
+                      "Start from the given variable elevation, and leave the given lines as they are",
+                      theta=(a.theta, (91,)), phi=(a.phi, (180,)), E_theta=(a.E_theta, (91, 180)), E_phi=(a.E_phi, (91, 180))):
             return part.checks
         theta, phi, Et, Ep = (np.asarray(x) for x in (a.theta, a.phi, a.E_theta, a.E_phi))
-        part.that("angles", abs(theta[0]) < .01 and abs(theta[-1] - np.pi) < .01 and 6.1 < phi[-1] - phi[0] < 6.3,
-                  f"theta goes from {theta[0]:.2f} to {theta[-1]:.2f}, and phi from {phi[0]:.2f} to {phi[-1]:.2f}. "
-                  "In radians, theta should go from 0 to 3.14, and phi should cover the whole circle once")
+        wrong = theta_problem(theta)
+        if not wrong and not 6.1 < phi[-1] - phi[0] < 6.3:
+            wrong = (f"phi goes from {phi[0]:.2f} to {phi[-1]:.2f}, and should cover the circle once, from 0 to 6.25 radians. "
+                     "Put back the given line for phi")
+        part.that("angles", not wrong, wrong)
         power = RING*(np.abs(Et)**2 + np.abs(Ep)**2).mean(axis=1)
         down = float(power[46:].sum()/power.sum())
         if not part.that("points-down", down > .9, f"{down:.0%} of your antenna's power goes below the horizon, and this "
-                         "antenna points down. Which row of the table is straight down?"):
+                         "antenna points down. The last row of E_theta and E_phi should be elevation +90. Did you "
+                         "change the order of the rows?"):
             part.that("h-and-v", False, "fix points-down first")
             return part.checks
         # Straight down is one point, so the fields of the last row must describe one vector
@@ -75,11 +98,27 @@ class DroneChecks:
         Ct, Cp = a.C_theta, a.C_phi
         if any(x is None or np.shape(x) != (91, 180) for x in (Ct, Cp)):
             part.that("average-one", False, f"C_theta and C_phi should have the shape of the fields, (91, 180). "
-                      f"They have {np.shape(Ct)} and {np.shape(Cp)}")
+                      f"They have {np.shape(Ct)} and {np.shape(Cp)}. scale should be one number for the whole table")
             return part.checks
-        mean = float(RING @ (np.abs(Ct)**2 + np.abs(Cp)**2).mean(axis=1)/RING.sum())
-        part.that("average-one", abs(mean - 1) < .02, "the directivity should have an average of 1 over the sphere, where "
-                  f"each direction counts by its solid angle. Yours has an average of {mean:.2f}")
+        # One number times both fields keeps every ratio between them
+        E, C = np.stack([a.E_theta, a.E_phi]), np.stack([Ct, Cp])
+        one = np.vdot(E, C)/np.vdot(E, E)
+        if np.linalg.norm(C - one*E) > 1e-3*np.linalg.norm(C):
+            part.that("average-one", False, "C_theta and C_phi are not the fields times one number. scale should be a single "
+                      "number, the same for both fields and all directions")
+            return part.checks
+        D = np.abs(Ct)**2 + np.abs(Cp)**2
+        mean = float(RING @ D.mean(axis=1)/RING.sum())
+        power = float(RING @ (np.abs(a.E_theta)**2 + np.abs(a.E_phi)**2).mean(axis=1)/RING.sum())
+        if abs(D.mean() - 1) < .002:
+            hint = "The plain average of your table is 1, but its rows are not equal parts of the sphere"
+        elif abs(mean*power - 1) < .0005:
+            hint = "scale multiplies the fields, and the directivity goes as the field squared"
+        else:
+            hint = "Find the average of |E_theta|^2 + |E_phi|^2 over the sphere first. What does scale do to it?"
+        # The file is close to directivity already, so a loose limit would pass scale = 1
+        part.that("average-one", abs(mean - 1) < .002, "the total directivity should have an average of 1 over the sphere, where "
+                  f"each direction counts by its solid angle. Yours has an average of {mean:.4g}. {hint}")
         return part.checks
 
     def direction_check(self):

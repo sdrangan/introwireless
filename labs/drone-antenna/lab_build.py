@@ -26,10 +26,10 @@ QUESTION = "Drone antenna"
 lab = Lab()
 
 # Part 1: the antenna pattern
-lab.add(InstructionStep("write_read", "Complete read(), in antenna.py"))
+lab.add(InstructionStep("write_read", "Complete the TODO in read(), in antenna.py: the angle theta"))
 lab.add(FunctionStep("read", antenna.read))
 lab.add(FunctionStep("read_check", checks.read_check))
-lab.add(InstructionStep("write_scale", "Complete scale(), in antenna.py"))
+lab.add(InstructionStep("write_scale", "Complete the TODO in scale(), in antenna.py: the number scale"))
 lab.add(FunctionStep("scale", antenna.scale))
 lab.add(FunctionStep("scale_check", checks.scale_check))
 lab.add(InstructionStep("write_show_pattern", "Complete show(), in antenna.py. Then look at results/patterns.png"))
