@@ -18,6 +18,7 @@ exclude:
   - introwireless/
   - README.md
   - CLAUDE.md
+  - agent_guidelines.md
   - pyproject.toml
   - requirements.txt
   - materials.xml
