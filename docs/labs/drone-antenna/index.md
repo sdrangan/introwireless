@@ -60,10 +60,10 @@ The lab runs in steps, which need version 0.10 or later of LLM Grader's tool. To
 We recommend [VS Code on your computer](../../getting_started/questions.md#labs), with or without an AI agent, since you
 write the code yourself.
 
-1. **Set up your repository,** if you have not yet. [Your Repository](../../getting_started/repo.md) shows how to put
-   your own `introwireless-work` next to `introwireless`.
+1. **Set up your repos,** if you have not yet. [Set Up Your Repositories](../../getting_started/repo.md) shows how to put
+   your work repo, `introwireless-work`, next to the course repo, `introwireless`.
 
-2. **Go to the top of `introwireless-work`,** with your virtual environment active.
+2. **Go to the top of your work repo,** with your virtual environment active.
 
 3. **Copy the starting files:**
 
@@ -72,7 +72,7 @@ write the code yourself.
    ```
 
    They are now in `introwireless-work/labs/drone-antenna`, listed below. If the command does not find the lab, run
-   `git pull` in `introwireless` first. If `llmgrader_work` is not found, see
+   `git pull` in the course repo first. If `llmgrader_work` is not found, see
    [If something goes wrong](./submit.md#if-something-goes-wrong).
 
 4. **Go to the lab's folder, and look at the steps:**
@@ -104,7 +104,7 @@ write the code yourself.
    that needs it waits. `Next` says what to do now. Without `--through`, all of the steps run.
 
 7. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part. Go back to the top of
-   `introwireless-work` for that, with `cd ../..`.
+   your work repo for that, with `cd ../..`.
 
 You can do the parts in another way too: read all of the files first, or try a few lines in a notebook and move them
 into the files when they work. What you submit is the four files that you wrote.

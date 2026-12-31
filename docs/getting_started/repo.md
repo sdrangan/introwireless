@@ -1,23 +1,26 @@
 ---
-title: Your Repository
+title: Your Repositories
 parent: Getting Started
 grand_parent: Introduction to Wireless
 nav_order: 2
 ---
 
-# Your Repository
+# Set Up Your Repositories
 
-You do the questions, labs and projects in a GitHub repository of your own. It sits next to the class's repository on your
-computer:
+You work with two repositories, side by side on your computer:
 
-| Repository | What it is | You |
-|---|---|---|
-| `introwireless` | The class: slides, demos, and the starting files of each lab | Read it, and do not edit it |
-| `introwireless-work` | Your answers, labs and projects | Write in it, and push it to GitHub |
+| Repo | Name | What it has | Who can see it |
+|---|---|---|---|
+| **Course repo** | `introwireless` | Slides, demos, and the starting files of each lab. Read it, and don't change it | Everyone |
+| **Work repo** | `introwireless-work` | Your answers, labs and grades. Write in it, and push it to GitHub | You choose. We recommend private |
 
-To submit a lab, you send its folder from your computer, or give the grader a link to it on GitHub.
+These pages use the two names everywhere. There are two because the course repo changes during the term. You can update it at any time, and
+it never collides with your work.
 
-## Create your repository on GitHub
+Later, your team makes a **project repo** for its project. You don't need it now: see [Your project repo](#your-project-repo).
+
+## Make your work repo
+{: #create-your-repository-on-github }
 
 1. **Create an account** at [github.com](https://github.com/), if you do not have one.
 
@@ -25,24 +28,22 @@ To submit a lab, you send its folder from your computer, or give the grader a li
    [introwireless-work-template](https://github.com/sdrangan/introwireless-work-template), and select
    **Use this template → Create a new repository**. Then:
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
-   * Choose **Private**, since your answers and grades will be in it.
+   * Choose **Private**. We recommend it, since your answers and grades will be in it, but it is up to you.
 
 The template has a few files that tell an AI agent, such as Claude Code, GitHub Copilot or Codex, about this class. You can use it with any editor.
 
 {: .warning }
-> **Do not fork the template.** A fork of a public repository cannot be private, and your classmates could read your answers there.
+> **Do not fork the template.** A fork of a public repository is always public, so you could not make it private.
 
 {: .note }
 > Never put an API key or a password in a repository, not even in a private one. Deleting the file later does not remove it from
 > the history.
 
-**If you already have an `introwireless-work`,** you can keep it. Make it private in its **Settings** on GitHub.
+**If you already have an `introwireless-work`,** you can keep it. To make it private or public, open its **Settings** on GitHub.
 
-**If you give the portal a link to a lab** in your private repository, you
-[make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that it can read the repository. From the
+To submit a lab, you send its folder from your computer, or give the grader a link to it on GitHub. **For a link into a private work repo,** you
+[make a token once](https://sdrangan.github.io/llmgrader/docs/student/private.html), so that the portal can read it. From the
 terminal you need no token.
-
-**For a project that is graded from its link,** the repository has to be public. Make a public repository just for the project.
 
 ## Set up your computer
 
@@ -52,15 +53,15 @@ the class, with three things side by side:
 ```
 wireless/
 ├── .venv/                 # the Python packages
-├── introwireless/         # the class: read it, and do not edit it
-└── introwireless-work/    # your work
+├── introwireless/         # the course repo: read it, and don't change it
+└── introwireless-work/    # your work repo
 ```
 
 An agent can do most of it. In the cloud, at [claude.ai/code](https://claude.ai/code), you can skip this part.
 
 ### With an agent
 
-1. **Clone your own repository** into a new folder for the class. In a terminal (PowerShell on Windows, or Terminal on a Mac):
+1. **Clone your work repo** into a new folder for the class. In a terminal (PowerShell on Windows, or Terminal on a Mac):
 
    ```bash
    mkdir wireless
@@ -72,10 +73,10 @@ An agent can do most of it. In the cloud, at [claude.ai/code](https://claude.ai/
 
 3. **Ask your agent:**
 
-   > Set up my computer for this class: get the class's repository, make the Python environment, and install the packages.
+   > Set up my computer for this class: get the course repo, make the Python environment, and install the packages.
    > Then test that Sionna works.
 
-   It asks before it installs anything. The class's repository and `.venv` go in `wireless`, outside of the open folder, so
+   It asks before it installs anything. The course repo and `.venv` go in `wireless`, outside of the open folder, so
    some agents ask for permission to work there. Say yes.
 
 4. **[Save your API key](#save-your-api-key).**
@@ -84,7 +85,7 @@ An agent can do most of it. In the cloud, at [claude.ai/code](https://claude.ai/
 
 In a terminal (PowerShell on Windows, or Terminal on a Mac):
 
-1. **Clone both repositories** into a new folder for the class:
+1. **Clone both repos** into a new folder for the class:
 
    ```bash
    mkdir wireless
@@ -148,51 +149,48 @@ it once.
   llmgrader_work set_key
   ```
 
-The key is saved in your home folder, outside your repositories. If you already set `OPENAI_API_KEY` or
+The key is saved in your home folder, outside your repos. If you already set `OPENAI_API_KEY` or
 `ANTHROPIC_API_KEY`, that works too. A saved key comes first.
 
 ### Use it
 
 * **In VS Code,** [choose the class's Python](./debug.md#choose-the-classs-python) once. It is the one in `wireless/.venv`.
 * **To run a demo,** start Jupyter with `jupyter lab`, and open a notebook in `introwireless/demos`.
-* **To get new material,** run `git pull` in `introwireless`. That is why you work in your own repository:
-  your changes and ours never collide.
+* **To get new material,** run `git pull` in the course repo.
 
-## Where the labs and projects go
+## Where your answers and labs go
+{: #where-the-labs-and-projects-go }
 
-Each lab has a folder in `labs/`, with the same name in both repositories. A project can have a folder in
-`projects/`, or a repository of its own.
+Each unit and each lab has a folder with the same name in both repos.
 
 ```
 wireless/
 ├── .venv/                    # the packages, from the set-up
-├── introwireless/            # the class
+├── introwireless/            # the course repo
 │   └── labs/
 │       └── drone-antenna/    # the starting files of Lab 1
-└── introwireless-work/       # yours
+└── introwireless-work/       # your work repo
     ├── units/
     │   └── free-space/problems/   # your answers for Unit 1
-    ├── labs/
-    │   └── drone-antenna/    # your Lab 1
-    └── projects/
-        └── my-project/       # a project
+    └── labs/
+        └── drone-antenna/    # your Lab 1
 ```
 
-You do not make the lab folders yourself. For each lab, `llmgrader_work start` makes the folder in your repository
+You do not make the lab folders yourself. For each lab, `llmgrader_work start` makes the folder in your work repo
 and copies the starting files into it.
 
 ## Start a lab
 
 With an agent, say *Start lab 1*. By hand:
 
-1. **Get the newest class material:**
+1. **Update the course repo:**
 
    ```bash
    cd introwireless
    git pull
    ```
 
-2. **Go to the top of your own repository:**
+2. **Go to the top of your work repo:**
 
    ```bash
    cd ../introwireless-work
@@ -205,10 +203,32 @@ With an agent, say *Start lab 1*. By hand:
    ```
 
    The files are now in `introwireless-work/labs/drone-antenna`. Run the `llmgrader_work` commands from the top of
-   your repository, with your [virtual environment](#by-hand) active. Run `python lab_build.py` in the
+   your work repo, with your [virtual environment](#by-hand) active. Run `python lab_build.py` in the
    lab's folder.
 
 If we update a lab, run the same steps again. They never overwrite your work.
 
 Then follow the lab's page, such as [Lab 1](../labs/drone-antenna/). Its last page explains
 [how to submit](../labs/drone-antenna/submit.md).
+
+## Your project repo
+
+You do the project in a team, in a repository of its own. Make it when you start the project. To work alone, ask the instructor
+for permission first.
+
+1. **One of you makes the repository** on GitHub, with **+ → New repository**. Name it after the project, such as `drone-beam-tracking`, and
+   not after the class.
+2. **Make it public, if you can.** Then you can show it to employers, and give a link to it in your resume. If your project uses material from
+   a company, or something else that you don't want to share, make it private.
+3. **Add your teammates** in **Settings → Collaborators**, so that all of you can push to it.
+4. **Each of you clones it** next to the other two repos, and not inside your work repo.
+
+A good project repo explains itself to somebody who has not taken the class. In the `README.md`, say what the project does, show a main
+result or plot near the top, say how to run it, and name everybody in the team.
+
+{: .warning }
+> Before you make a repository public, look at what is in it. Leave out API keys, your answers and grades, and data or code that is not yours to
+> share. Deleting a file later does not remove it from the history.
+
+{: .note }
+> If your project repo is private, tell the instructor early, so that you can agree on how to have it graded.

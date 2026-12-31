@@ -21,7 +21,7 @@ Make it in the place where you had the unit or lab graded:
 | [By hand](./questions.md#in-your-repository-by-hand) | Run `llmgrader_work submit`, as below | The same |
 | [In a chat](./questions.md#in-a-chat) | A chat has no official grades. Answer in one of the other ways first | |
 
-By hand, from the top of `introwireless-work`, for the Unit 1 problems:
+By hand, from the top of your work repo, for the Unit 1 problems:
 
 ```bash
 llmgrader_work submit units/free-space/problems
@@ -33,7 +33,7 @@ For Lab 1:
 llmgrader_work submit labs/drone-antenna
 ```
 
-In your repository, only the grades that you copied to `grades_final/` go into the file.
+In your work repo, only the grades that you copied to `grades_final/` go into the file.
 
 ## 2. Upload the file
 
