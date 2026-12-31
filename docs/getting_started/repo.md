@@ -27,7 +27,7 @@ To submit a lab, you send its folder from your computer, or give the grader a li
    * Name it `introwireless-work`. Another name works too, but these pages use this one.
    * Choose **Private**, since your answers and grades will be in it.
 
-The template has a few files that tell an AI agent, such as Claude Code, about this class. You can use it with any editor.
+The template has a few files that tell an AI agent, such as Claude Code, GitHub Copilot or Codex, about this class. You can use it with any editor.
 
 {: .warning }
 > **Do not fork the template.** A fork of a public repository cannot be private, and your classmates could read your answers there.

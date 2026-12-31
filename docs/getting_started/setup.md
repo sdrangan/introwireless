@@ -39,7 +39,7 @@ llmgrader_work set_key
 Paste the key, and press Enter. It stays hidden while you do. It is saved in your home folder, outside your repositories, and is there the next time.
 
 Never put a key in a file of your repository, or in a chat with an AI assistant. If you work with
-[Claude Code](./questions.md#in-your-repository-with-an-agent), ask it to run `set_key`: a window opens for you to paste the key.
+[an agent](./questions.md#in-your-repository-with-an-agent), ask it to run `set_key`: a window opens for you to paste the key.
 
 If you already set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, that works too. A saved key comes first.
 

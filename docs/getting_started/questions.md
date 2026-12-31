@@ -12,7 +12,7 @@ four ways to work:
 
 | | [Portal](#on-the-portal) | [Your repo + agent](#in-your-repository-with-an-agent) | [Your repo](#in-your-repository-by-hand) | [Chat](#in-a-chat) |
 |---|---|---|---|---|
-| **What it is** | Answer in a box on the class's web page | Answer in files, by asking an agent such as Claude Code | The same files, but you type the commands | Discuss the class with Claude, ChatGPT or another assistant that can read it |
+| **What it is** | Answer in a box on the class's web page | Answer in files, by asking an agent such as Claude Code, GitHub Copilot or Codex | The same files, but you type the commands | Discuss the class with Claude, ChatGPT or another assistant that can read it |
 | **Set-up** | An [API key](./setup.md#api-key-for-the-questions) | [Your repository](./repo.md), an agent, and an API key. The agent does part of the set-up | [Your repository](./repo.md), [Python and the packages](./setup.md#your-computer), and an API key | Connect the assistant to the class. No API key |
 | **Official grades** | Yes | Yes | Yes | **No**, only practice estimates |
 | **File for Gradescope** | Yes | Yes | Yes | **No** |
@@ -40,8 +40,10 @@ Full instructions: [Do a Unit on the Portal](https://sdrangan.github.io/llmgrade
 
 1. Make your own private `introwireless-work`, as in [Your Repository](./repo.md#create-your-repository-on-github). It
    already has the files that tell the agent about this class.
-2. Open it in [Claude Code](https://claude.com/claude-code): on your computer, or in the cloud at
-   [claude.ai/code](https://claude.ai/code).
+2. Open it in the agent that you have:
+   * **On your computer:** clone it, and open its own folder in VS Code, with Claude Code, GitHub Copilot (in Agent mode) or Codex.
+   * **In the cloud:** with Claude Code, at [claude.ai/code](https://claude.ai/code). In the cloud versions of Copilot and
+     Codex you can't save your key, so have your work graded on your computer.
 3. Say what you want, for example:
    * *I would like to start the unit 1 problems.*
    * *I am stuck. How do I start?*
@@ -52,8 +54,8 @@ Full instructions: [Do a Unit on the Portal](https://sdrangan.github.io/llmgrade
 The agent gets the class's repository and the tool for you. What it says about your answer is only its own view: the
 portal gives the grade, and each one is paid for with your key.
 
-**Never paste your key into the chat.** On your computer, ask Claude to run `set_key`, and a window opens for it. In the
-cloud, the key goes in the settings of
+**Never paste your key into the chat.** On your computer, ask the agent to run `set_key`, and a window opens for it. In
+Claude Code in the cloud, the key goes in the settings of
 [your cloud environment](https://sdrangan.github.io/llmgrader/docs/student/claude.html#in-the-cloud). The host to enter
 there is `llmgrader-e6o7.onrender.com`.
 
