@@ -17,11 +17,12 @@ four ways to work:
 | **Official grades** | Yes | Yes | Yes | **No**, only practice estimates |
 | **File for Gradescope** | Yes | Yes | Yes | **No** |
 | **Your work is kept in** | That one browser | Your repo | Your repo | The chat |
-| **Labs** | Hand in files that you made on your computer | Yes | Yes | Discussion only |
+| **Labs** | Hand in files that you made on your computer | Yes, best [in VS Code](#labs) | Yes | Discussion only |
 | **Good for** | A first try, short answers | Most of the class | Long answers and labs, in your own editor | Understanding a problem, studying for an exam |
 
 The grader is the same in the first three, and so is the cost of a grade. To try it now, use the portal. For the whole
-class, we suggest your own repository with an agent.
+class, we suggest your own repository with an agent. For the labs, open it in [VS Code](#labs), since you write the code
+yourself.
 
 {: .warning }
 > **Use one place for the grades of a unit.** Grades from the portal's page and grades from your repository are not
@@ -41,9 +42,11 @@ Full instructions: [Do a Unit on the Portal](https://sdrangan.github.io/llmgrade
 1. Make your own private `introwireless-work`, as in [Your Repository](./repo.md#create-your-repository-on-github). It
    already has the files that tell the agent about this class.
 2. Open it in the agent that you have:
-   * **On your computer:** clone it, and open its own folder in VS Code, with Claude Code, GitHub Copilot (in Agent mode) or Codex.
-   * **In the cloud:** with Claude Code, at [claude.ai/code](https://claude.ai/code). In the cloud versions of Copilot and
-     Codex you can't save your key, so have your work graded on your computer.
+   * **In VS Code, on your computer:** clone it, and open its own folder, with Claude Code, GitHub Copilot (in Agent mode) or
+     Codex. This is the best way to do [a lab](#labs).
+   * **In the cloud:** with Claude Code, at [claude.ai/code](https://claude.ai/code). There is nothing to install, and it works
+     from any computer. It suits the problems, where you mostly discuss and write short answers. In the cloud versions of
+     Copilot and Codex you can't save your key, so have your work graded on your computer.
 3. Say what you want, for example:
    * *I would like to start the unit 1 problems.*
    * *I am stuck. How do I start?*
@@ -108,7 +111,19 @@ Full instructions, for each assistant: [Studying with Your Own AI](https://sdran
 
 ## Labs
 
-A [lab](../labs/) has its own pages, with the commands and how to submit it. Start with
+**We recommend [VS Code](https://code.visualstudio.com/) on your computer,** with or without an agent. In a lab you write
+and change the code yourself. In VS Code you have the files, the plots and a debugger in front of you, and the agent beside
+them. You edit a line, run the step, and ask about what you see.
+
+1. Do [the set-up on your computer](./setup.md#your-computer), once.
+2. In VS Code, open the folder of your `introwireless-work`.
+3. Choose the environment in `wireless/.venv` with **Python: Select Interpreter**, in the Command Palette.
+4. Tell your agent *Start lab 1*, or type the commands on the lab's page.
+
+A lab also works in a cloud session, such as [claude.ai/code](https://claude.ai/code). But there you describe each change in the chat, and the
+agent makes it for you. That is an awkward way to write code, so use it when you can't use your own computer.
+
+Each [lab](../labs/) has its own pages, with the commands and how to submit it. Start with
 [Lab 1](../labs/drone-antenna/).
 
 ## When you are done

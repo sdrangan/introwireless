@@ -57,6 +57,9 @@ The lab runs in steps, which need version 0.10 or later of LLM Grader's tool. To
 
 ## Doing the lab
 
+We recommend [VS Code on your computer](../../getting_started/questions.md#labs), with or without an AI agent, since you
+write the code yourself.
+
 1. **Set up your repository,** if you have not yet. [Your Repository](../../getting_started/repo.md) shows how to put
    your own `introwireless-work` next to `introwireless`.
 
