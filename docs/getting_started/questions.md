@@ -13,7 +13,7 @@ four ways to work:
 | | [Portal](#on-the-portal) | [Your repo + agent](#in-your-repository-with-an-agent) | [Your repo](#in-your-repository-by-hand) | [Chat](#in-a-chat) |
 |---|---|---|---|---|
 | **What it is** | Answer in a box on the class's web page | Answer in files, by asking an agent such as Claude Code, GitHub Copilot or Codex | The same files, but you type the commands | Discuss the class with Claude, ChatGPT or another assistant that can read it |
-| **Set-up** | An [API key](./setup.md#api-key-for-the-questions) | [Your repository](./repo.md), an agent, and an API key. The agent does part of the set-up | [Your repository](./repo.md), [Python and the packages](./setup.md#your-computer), and an API key | Connect the assistant to the class. No API key |
+| **Set-up** | An [API key](./setup.md#api-key-for-the-questions) | [Your repository](./repo.md), an agent, and an API key. The agent does part of the set-up | [Your repository](./repo.md), [Python and the packages](./repo.md#set-up-your-computer), and an API key | Connect the assistant to the class. No API key |
 | **Official grades** | Yes | Yes | Yes | **No**, only practice estimates |
 | **File for Gradescope** | Yes | Yes | Yes | **No** |
 | **Your work is kept in** | That one browser | Your repo | Your repo | The chat |
@@ -66,8 +66,8 @@ Full instructions: [Do a Unit with an Agent](https://sdrangan.github.io/llmgrade
 
 ## In your repository, by hand
 
-You need [both repositories](./repo.md#clone-both-repositories), [the packages](./setup.md#your-computer) and
-[your key in the terminal](./setup.md#use-your-key-in-the-terminal). Run the commands from the top of
+You need [both repositories, the packages](./repo.md#by-hand) and
+[your key](./repo.md#save-your-api-key) on your computer. Run the commands from the top of
 `introwireless-work`. For Unit 1:
 
 ```bash
@@ -115,7 +115,7 @@ Full instructions, for each assistant: [Studying with Your Own AI](https://sdran
 and change the code yourself. In VS Code you have the files, the plots and a debugger in front of you, and the agent beside
 them. You edit a line, run the step, and ask about what you see.
 
-1. Do [the set-up on your computer](./setup.md#your-computer), once.
+1. Do [the set-up on your computer](./repo.md#set-up-your-computer), once.
 2. In VS Code, open the folder of your `introwireless-work`.
 3. Choose the environment in `wireless/.venv` with **Python: Select Interpreter**, in the Command Palette.
 4. Tell your agent *Start lab 1*, or type the commands on the lab's page.

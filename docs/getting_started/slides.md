@@ -22,4 +22,4 @@ Each [demo](../demos/) is a Python notebook that we go through in class. On its 
 **Open in Google Colab** and run the cells in order. Then change something, and run it again.
 
 To run them on your own computer, see
-[Set-Up](./setup.md#your-computer).
+[Set up your computer](./repo.md#set-up-your-computer).

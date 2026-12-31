@@ -17,7 +17,7 @@ The grader and the cost are the same. Use one way for the whole lab, because the
 Either way, we recommend that you keep your work on GitHub, in a private repository.
 
 Run the commands on this page from the top of `introwireless-work`, with your
-[virtual environment](../../getting_started/setup.md#your-computer) active.
+[virtual environment](../../getting_started/repo.md#by-hand) active.
 
 ## 1. Check your code
 
@@ -85,7 +85,7 @@ You need an [API key](../../getting_started/setup.md#api-key-for-the-questions),
 
 ### From the terminal
 
-[Save your key](../../getting_started/setup.md#use-your-key-in-the-terminal) once. Then:
+[Save your key](../../getting_started/repo.md#save-your-api-key) once. Then:
 
 ```bash
 llmgrader_work grade labs/drone-antenna
@@ -160,10 +160,10 @@ Each time you ask for a grade, you pay for one.
 
 | What you see | What to do |
 |---|---|
-| `llmgrader_work` is not found | Activate your [virtual environment](../../getting_started/setup.md#your-computer). If it is active, run `pip install --upgrade llmgrader-lab` |
+| `llmgrader_work` is not found | Activate your [virtual environment](../../getting_started/repo.md#by-hand). If it is active, run `pip install --upgrade llmgrader-lab` |
 | `llmgrader_lab` is not found | That is the old name. Use `llmgrader_work` |
 | `has no responses.xml` | Run `git pull` in `introwireless`. Then, in `introwireless-work`, run `llmgrader_work start ../introwireless/labs/drone-antenna` again. It keeps your work |
-| `with no key of yours` | [Save your key](../../getting_started/setup.md#use-your-key-in-the-terminal) |
+| `with no key of yours` | [Save your key](../../getting_started/repo.md#save-your-api-key) |
 | `copy_grades` or `set_key` is an `invalid choice` | Run `pip install --upgrade llmgrader-lab` |
 | `No module named 'llmgrader_lab.steps'` | Your tool is older than 0.10. Run `pip install --upgrade llmgrader-lab` |
 | A step says `[wait]` | It uses something from an earlier step. Fix the step that it names first |
