@@ -14,9 +14,9 @@ You submit your lab's folder once, and the portal grades all four parts. There a
 
 The grader and the cost are the same. Use one way for the whole lab, because the two do not share their grades.
 
-Either way, we recommend that you keep your work on GitHub, in a private repository.
+Either way, we recommend that you keep your work on GitHub, in your work repo.
 
-Run the commands on this page from the top of `introwireless-work`, with your
+Run the commands on this page from the top of your work repo, `introwireless-work`, with your
 [virtual environment](../../getting_started/repo.md#by-hand) active.
 
 ## 1. Check your code
@@ -100,7 +100,7 @@ The next grade replaces this one. To keep it as the one that counts:
 llmgrader_work copy_grades labs/drone-antenna
 ```
 
-This is free, and copies it to `grades_final/`. Push that folder too, if your repository is private.
+This is free, and copies it to `grades_final/`. Push that folder too. If your work repo is public, everybody can see your grades there.
 
 ### On the portal's page
 
@@ -109,19 +109,19 @@ This is free, and copies it to `grades_final/`. Push that folder too, if your re
 3. In the **Unit** menu, choose **Lab 1: A Drone Antenna**. In the **Question** menu, choose **Drone antenna**.
 4. Leave **Part** at **All**.
 5. Next to **Submit from**, choose how you submit:
-   * **Private GitHub:** for a private repository, such as your `introwireless-work`. The first time, [make a token on
+   * **Private GitHub:** for a private repository, such as a private work repo. The first time, [make a token on
      GitHub, and save it in the portal](https://sdrangan.github.io/llmgrader/docs/student/private.html). Then open your
      lab's folder on GitHub, and paste its address into the answer box. It looks like
      `https://github.com/<your-username>/introwireless-work/tree/main/labs/drone-antenna`.
    * **GitHub link:** for a public repository. Paste the address of the folder in the same way.
-   * **Folder:** choose `labs/drone-antenna` in your `introwireless-work`. The page lists the files that it will send,
+   * **Folder:** choose `labs/drone-antenna` in your work repo. The page lists the files that it will send,
      and sends no others.
    * **Zip file:** choose a zip of that folder.
 6. Press **Grade**. If a file is missing, the portal says which one before it grades. Choose **Cancel**, fix it, and
    try again.
 
 {: .warning }
-> A key or a token is like a password. Never put one in a file of your repository, and never give it to an AI assistant.
+> A key or a token is like a password. Never put one in a file of a repository, and never give it to an AI assistant.
 
 ### Improve your score
 
@@ -148,7 +148,7 @@ Gradescope does not grade the lab again. It reads the score from the file.
 
 ## Ask your AI agent
 
-`start` also adds a skill for AI agents, such as Claude Code, GitHub Copilot and Codex, to your repository. Open yours in `introwireless-work`,
+`start` also adds a skill for AI agents, such as Claude Code, GitHub Copilot and Codex, to your work repo. Open yours there,
 and say, for example:
 
 * *I am stuck on Part 2. How do I start?*
@@ -162,7 +162,7 @@ Each time you ask for a grade, you pay for one.
 |---|---|
 | `llmgrader_work` is not found | Activate your [virtual environment](../../getting_started/repo.md#by-hand). If it is active, run `pip install --upgrade llmgrader-lab` |
 | `llmgrader_lab` is not found | That is the old name. Use `llmgrader_work` |
-| `has no responses.xml` | Run `git pull` in `introwireless`. Then, in `introwireless-work`, run `llmgrader_work start ../introwireless/labs/drone-antenna` again. It keeps your work |
+| `has no responses.xml` | Run `git pull` in the course repo. Then, in your work repo, run `llmgrader_work start ../introwireless/labs/drone-antenna` again. It keeps your work |
 | `with no key of yours` | [Save your key](../../getting_started/repo.md#save-your-api-key) |
 | `copy_grades` or `set_key` is an `invalid choice` | Run `pip install --upgrade llmgrader-lab` |
 | `No module named 'llmgrader_lab.steps'` | Your tool is older than 0.10. Run `pip install --upgrade llmgrader-lab` |

@@ -76,9 +76,9 @@ your code, your plots and your README.
 
 ## Debug in VS Code: before the first time
 
-1. In VS Code, open the folder `introwireless-work`, and not `wireless` or the lab's folder.
+1. In VS Code, open the folder of your work repo, `introwireless-work`, and not `wireless` or the lab's folder.
 2. If VS Code offers to install the recommended extensions, say yes. They are Microsoft's **Python** and **Python Debugger**.
-3. See that `introwireless-work` has a folder `.vscode` with the file `launch.json`. If not,
+3. See that your work repo has a folder `.vscode` with the file `launch.json`. If not,
    [add it](#if-something-goes-wrong).
 
 F5 uses the class's Python by itself, if it is in `wireless/.venv` as in the [set-up](./repo.md#set-up-your-computer).
@@ -142,7 +142,7 @@ F5 finds `wireless/.venv` by itself. The rest of VS Code, such as its terminal a
 
 | What you see | What to do |
 |---|---|
-| There is no `.vscode/launch.json` | Your repository is older than this file. Download [launch.json](https://raw.githubusercontent.com/sdrangan/introwireless-work-template/main/.vscode/launch.json), and save it in a folder `.vscode` at the top of `introwireless-work`. Or ask your agent to do it |
+| There is no `.vscode/launch.json` | Your work repo is older than this file. Download [launch.json](https://raw.githubusercontent.com/sdrangan/introwireless-work-template/main/.vscode/launch.json), and save it in a folder `.vscode` at the top of your work repo. Or ask your agent to do it |
 | `Variable ${fileDirname} can not be resolved`, or `lab_build.py` is not found | Open one of the lab's own files, such as `antenna.py`, click in it, and press F5 again |
 | `No module named 'llmgrader_lab'`, or `'sionna'` | This is another Python. [Choose the class's Python](#choose-the-classs-python) |
 | The Python in `.venv` is not found | Do the [set-up](./repo.md#set-up-your-computer), with `.venv` in `wireless`. If your packages are somewhere else, see [above](#choose-the-classs-python) |
