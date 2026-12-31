@@ -35,13 +35,14 @@ variables, suggest a breakpoint, or `load("read")` from `llmgrader_lab.steps` in
 
 ## What to let them try first
 
+- The inclination `theta` from the file's elevation (Part 1). It is the only `TODO` in `read()`, and the rest is given
 - The average over the sphere (Part 1)
 - `local_angles`, and which vector to give it (Part 2)
 - What the loss between isotropic antennas should be, before they run it (Part 3)
 - Why the link fails at the worst time (Parts 3 and 4)
 - The one change that they recommend (Part 4). Ask for their idea before offering any.
 
-Help freely with reading the file, plotting, pandas, and Sionna and SciPy syntax. For the syntax, search the web for the library's documentation if the
+Help freely with the given lines of `read()`, plotting, pandas, and Sionna and SciPy syntax. For the syntax, search the web for the library's documentation if the
 agent can. If not, use the notebooks in `demos/rotations` (SciPy) and `demos/reflection` (Sionna) of the course repository, and
 `docs/conventions/index.md` there.
 
@@ -50,7 +51,8 @@ agent can. If not, use the notebooks in `demos/rotations` (SciPy) and `demos/ref
 Ask the question first. Then give a hint, and then the step.
 
 - **The average directivity is not 1:** Which covers more of the sphere, the 2° band next to the top, or the one at the horizon?
-- **The antenna points up:** Which rows of the file are straight down, and which rows of your table?
+- **`theta` is wrong in `read()`:** At an elevation of −90 in this file, which way are you looking? What should `theta` be there, and what does your
+  formula give? In what units?
 - **The angles in Part 2 look wrong:** If the drone were level and right above the ground station, what should `theta_d` be? What does
   your function give?
 - **The isotropic loss does not match Friis:** An `iso` antenna still has a polarization. Where did the rest of the power go?
