@@ -62,7 +62,7 @@ Sionna asks for directions between the points of the table, so this function int
 
 ## What to do
 
-Write your code in `antenna.py`: steps 1 and 2 in `pattern()`, and step 3 in `show()`. In a class, a variable that
+Write your code in `antenna.py`: step 1 in `read()`, step 2 in `scale()`, and step 3 in `show()`. In a class, a variable that
 other steps use starts with `self.`, such as `self.C_theta`.
 
 1. Read the file into tables of 91 inclinations by 180 azimuths. Keep the angles in `theta` and `phi`, in radians.
@@ -76,6 +76,7 @@ other steps use starts with `self.`, such as `self.C_theta`.
    * The smallest θ where the average directivity around the circle is 0 dBi or more. If the ground station is
      higher than this in the drone's frame, the antenna is worse on average than an isotropic one
 
-Test it with `python lab_build.py --through show_pattern`.
+Test it with `python lab_build.py --through read_check`, then `--through scale_check`, and then
+`--through show_pattern`.
 
 Next: [the flight and the link](./flight.md).

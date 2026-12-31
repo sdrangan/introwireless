@@ -1,7 +1,7 @@
 """The lab, step by step. Run it in this folder, and don't change it:
 
     python lab_build.py --list                      # the steps
-    python lab_build.py --through pattern_check     # up to one step
+    python lab_build.py --through read_check        # up to one step
     python lab_build.py                             # all of them
     python lab_build.py --grade grade_part1         # have Part 1 graded. Paid
 
@@ -26,9 +26,12 @@ QUESTION = "Drone antenna"
 lab = Lab()
 
 # Part 1: the antenna pattern
-lab.add(InstructionStep("write_pattern", "Complete pattern(), in antenna.py"))
-lab.add(FunctionStep("pattern", antenna.pattern))
-lab.add(FunctionStep("pattern_check", checks.pattern_check))
+lab.add(InstructionStep("write_read", "Complete read(), in antenna.py"))
+lab.add(FunctionStep("read", antenna.read))
+lab.add(FunctionStep("read_check", checks.read_check))
+lab.add(InstructionStep("write_scale", "Complete scale(), in antenna.py"))
+lab.add(FunctionStep("scale", antenna.scale))
+lab.add(FunctionStep("scale_check", checks.scale_check))
 lab.add(InstructionStep("write_show_pattern", "Complete show(), in antenna.py. Then look at results/patterns.png"))
 lab.add(FunctionStep("show_pattern", antenna.show, files=["patterns.png"]))
 lab.add(InstructionStep("explain_pattern", "Write the Part 1 section of README.md"))

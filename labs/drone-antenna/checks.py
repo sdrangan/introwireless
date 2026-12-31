@@ -32,6 +32,9 @@ def shapes(part, id, **want):
     return part.that(id, not bad, "; ".join(bad))
 
 
+RING = np.sin(np.linspace(0, np.pi, 91))        # the share of the sphere in each row of the table
+
+
 def friis(pos):
     """The loss between isotropic antennas at 28 GHz, in dB"""
     return 20*np.log10(4*np.pi*np.linalg.norm(pos, axis=1)*28e9/3e8)
@@ -41,33 +44,42 @@ class DroneChecks:
     def __init__(self, antenna, path, up, track):
         self.antenna, self.path, self.up, self.track = antenna, path, up, track
 
-    def pattern_check(self):
-        """Look at the angles and the directivity"""
+    def read_check(self):
+        """Look at the angles, and at the directions of the fields"""
         part, a = Part(1), self.antenna
         if not shapes(part, "grid", theta=(a.theta, (91,)), phi=(a.phi, (180,)),
-                      C_theta=(a.C_theta, (91, 180)), C_phi=(a.C_phi, (91, 180))):
+                      E_theta=(a.E_theta, (91, 180)), E_phi=(a.E_phi, (91, 180))):
             return part.checks
-        theta, phi, Ct, Cp = (np.asarray(x) for x in (a.theta, a.phi, a.C_theta, a.C_phi))
+        theta, phi, Et, Ep = (np.asarray(x) for x in (a.theta, a.phi, a.E_theta, a.E_phi))
         part.that("angles", abs(theta[0]) < .01 and abs(theta[-1] - np.pi) < .01 and 6.1 < phi[-1] - phi[0] < 6.3,
                   f"theta goes from {theta[0]:.2f} to {theta[-1]:.2f}, and phi from {phi[0]:.2f} to {phi[-1]:.2f}. "
                   "In radians, theta should go from 0 to 3.14, and phi should cover the whole circle once")
-        total = np.abs(Ct)**2 + np.abs(Cp)**2
-        ring = np.sin(np.linspace(0, np.pi, 91))
-        mean = float(ring @ total.mean(axis=1)/ring.sum())
-        part.that("average-one", abs(mean - 1) < .02, "the directivity should have an average of 1 over the sphere, where "
-                  f"each direction counts by its solid angle. Yours has an average of {mean:.2f}")
-        down = float(ring[46:] @ total[46:].mean(axis=1)/(ring @ total.mean(axis=1)))
+        power = RING*(np.abs(Et)**2 + np.abs(Ep)**2).mean(axis=1)
+        down = float(power[46:].sum()/power.sum())
         if not part.that("points-down", down > .9, f"{down:.0%} of your antenna's power goes below the horizon, and this "
                          "antenna points down. Which row of the table is straight down?"):
             part.that("h-and-v", False, "fix points-down first")
             return part.checks
         # Straight down is one point, so the fields of the last row must describe one vector
         turn = np.exp(1j*np.radians(2*np.arange(180)))
-        a, b = np.mean(Ct[-1]*turn), np.mean(Ct[-1]/turn)
-        c, d = np.mean(Cp[-1]*turn), np.mean(Cp[-1]/turn)
-        miss = (abs(c - 1j*a) + abs(d + 1j*b))/(abs(a) + abs(b) + 1e-12)
-        part.that("h-and-v", miss < .05, "C_theta and C_phi do not fit together straight down, where all azimuths are the "
+        a, b = np.mean(Et[-1]*turn), np.mean(Et[-1]/turn)
+        c, d = np.mean(Ep[-1]*turn), np.mean(Ep[-1]/turn)
+        miss = (abs(c - 1j*a) + abs(d + 1j*b))/(abs(a) + abs(b) + 1e-30)
+        part.that("h-and-v", miss < .05, "E_theta and E_phi do not fit together straight down, where all azimuths are the "
                   "same direction. Look for a sign, a conjugate, or V and H exchanged")
+        return part.checks
+
+    def scale_check(self):
+        """Look at the average of the directivity"""
+        part, a = Part(1), self.antenna
+        Ct, Cp = a.C_theta, a.C_phi
+        if any(x is None or np.shape(x) != (91, 180) for x in (Ct, Cp)):
+            part.that("average-one", False, f"C_theta and C_phi should have the shape of the fields, (91, 180). "
+                      f"They have {np.shape(Ct)} and {np.shape(Cp)}")
+            return part.checks
+        mean = float(RING @ (np.abs(Ct)**2 + np.abs(Cp)**2).mean(axis=1)/RING.sum())
+        part.that("average-one", abs(mean - 1) < .02, "the directivity should have an average of 1 over the sphere, where "
+                  f"each direction counts by its solid angle. Yours has an average of {mean:.2f}")
         return part.checks
 
     def direction_check(self):

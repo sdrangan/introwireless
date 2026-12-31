@@ -102,8 +102,9 @@ and copies the starting files into it.
    llmgrader_work start ../introwireless/labs/drone-antenna
    ```
 
-   The files are now in `introwireless-work/labs/drone-antenna`. Run all the lab commands from the top of your
-   repository, with your [virtual environment](./setup.md#your-computer) active.
+   The files are now in `introwireless-work/labs/drone-antenna`. Run the `llmgrader_work` commands from the top of
+   your repository, with your [virtual environment](./setup.md#your-computer) active. Run `python lab_build.py` in the
+   lab's folder.
 
 If we update a lab, run the same steps again. They never overwrite your work.
 

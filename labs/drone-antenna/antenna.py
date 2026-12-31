@@ -9,8 +9,8 @@ class Antenna:
     def __init__(self, file="uav_patch_bottom.csv.gz"):
         self.file = file
 
-    def pattern(self):
-        """Read the antenna's fields, and scale them to directivity"""
+    def read(self):
+        """Read the antenna's fields and their angles"""
         # TODO:  Read self.file into two complex tables, 91 inclinations by 180 azimuths.
         #   self.theta[i] and self.phi[j] are the angles of row i and column j, in radians
         #   self.E_theta[i,j] and self.E_phi[i,j] are the fields there. See DATA.md for the columns.
@@ -20,7 +20,9 @@ class Antenna:
         self.E_theta = ...
         self.E_phi = ...
 
-        # TODO:  Scale the fields so that |C_theta|^2 + |C_phi|^2 is the directivity, in linear scale
+    def scale(self):
+        """Scale the fields to directivity"""
+        # TODO:  Scale the fields E_theta and E_phi so that |C_theta|^2 + |C_phi|^2 is the directivity, in linear scale
         self.C_theta = ...
         self.C_phi = ...
 

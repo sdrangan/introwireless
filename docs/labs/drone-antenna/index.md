@@ -84,13 +84,14 @@ The lab runs in steps, which need version 0.10 or later of LLM Grader's tool. To
 5. **Write a piece, and run the lab up to there,** as often as you like:
 
    ```bash
-   python lab_build.py --through pattern_check
+   python lab_build.py --through read_check
    ```
 
    Each step says `[ok]`, `[FIX]` or `[TODO]`, and `Next` says what to do now. A step that needs something you have not
    written yet waits for it. Without `--through`, all of the steps run.
 
-6. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part.
+6. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part. Go back to the top of
+   `introwireless-work` for that, with `cd ../..`.
 
 You can do the parts in another way too: read all of the files first, or try a few lines in a notebook and move them
 into the files when they work. What you submit is the four files that you wrote.
@@ -99,7 +100,7 @@ into the files when they work. What you submit is the four files that you wrote.
 
 ```python
 from llmgrader_lab.steps import load
-load("pattern")["C_theta"].shape
+load("read")["E_theta"].shape
 ```
 
 [Do a Lab in Steps](https://sdrangan.github.io/llmgrader/docs/student/labsteps.html) has more, such as how to use a
