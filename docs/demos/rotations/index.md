@@ -24,7 +24,7 @@ This demo goes with [Unit 1](../../units/free-space/).
 * Turn a phone, and lose the signal to polarization
 
 Only the last two steps need Sionna. To run it on your computer, see
-[Set-Up](../../getting_started/setup.html#your-computer).
+[Set up your computer](../../getting_started/repo.html#set-up-your-computer).
 
 ## Yaw, pitch and roll
 
