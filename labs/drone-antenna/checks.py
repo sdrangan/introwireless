@@ -1,42 +1,26 @@
-"""The lab's checks. llmgrader_work runs them on your code:
+"""The lab's checks. lab_build.py runs them after the steps that they look at.
 
-    llmgrader_work check labs/drone-antenna
-
-They look at the variables that lab.py leaves, so keep the names in the instructions. The checks of a
-part that you have not written yet fail, and the others still count.
+They look at the variables of your classes, so keep the names in the files that you started from.
 A check is a first look, and not a grade.
 """
 import numpy as np
 
+from llmgrader_lab.steps import Checks
+
 
 class Part:
     """The checks of one part. Their names in the lab start with part1-, part2-, and so on"""
-    def __init__(self, checks, number, ids, v):
-        self.checks, self.number, self.left, self.v = checks, number, list(ids), v
+    def __init__(self, number):
+        self.checks, self.number = Checks(), number
 
     def that(self, id, ok, note=""):
-        self.left.remove(id)
         return self.checks.that(f"part{self.number}-{id}", ok, note)
 
 
-def lab(checks):
-    """Run lab.py once, and check each part with what it left"""
-    v = checks.run("lab.py")
-    for number, (function, ids) in enumerate(PARTS, 1):
-        part, why = Part(checks, number, ids, v), "fix the part's first failed check"
-        try:
-            function(part)
-        except Exception as e:              # such as a variable that is not there yet
-            why = str(e)
-        for id in list(part.left):
-            part.that(id, False, why)
-
-
-def shapes(checks, id, v, want):
-    """Pass if each variable has its shape and holds finite numbers"""
+def shapes(part, id, **want):
+    """Pass if each variable has its shape and holds finite numbers. want has name=(value, shape)"""
     bad = []
-    for name, shape in want.items():
-        x = v[name]
+    for name, (x, shape) in want.items():
         if x is None:
             bad.append(f"{name} is None")
             continue
@@ -45,116 +29,131 @@ def shapes(checks, id, v, want):
             bad.append(f"{name} has shape {x.shape}, not {shape}")
         elif not np.isfinite(x).all():
             bad.append(f"{name} has values that are not finite")
-    return checks.that(id, not bad, "; ".join(bad))
+    return part.that(id, not bad, "; ".join(bad))
 
 
-def pattern(checks):
-    """Part 1: theta, phi, C_theta and C_phi"""
-    v = checks.v
-    if not shapes(checks, "grid", v, dict(theta=(91,), phi=(180,), C_theta=(91, 180), C_phi=(91, 180))):
-        return
-    theta, phi = np.asarray(v["theta"]), np.asarray(v["phi"])
-    Ct, Cp = np.asarray(v["C_theta"]), np.asarray(v["C_phi"])
-    checks.that("angles", abs(theta[0]) < .01 and abs(theta[-1] - np.pi) < .01 and 6.1 < phi[-1] - phi[0] < 6.3,
-                f"theta goes from {theta[0]:.2f} to {theta[-1]:.2f}, and phi from {phi[0]:.2f} to {phi[-1]:.2f}. "
-                "In radians, theta should go from 0 to 3.14, and phi should cover the whole circle once")
-    total = np.abs(Ct)**2 + np.abs(Cp)**2
-    ring = np.sin(np.linspace(0, np.pi, 91))
-    mean = float(ring @ total.mean(axis=1)/ring.sum())
-    checks.that("average-one", abs(mean - 1) < .02, "the directivity should have an average of 1 over the sphere, where "
-                f"each direction counts by its solid angle. Yours has an average of {mean:.2f}")
-    down = float(ring[46:] @ total[46:].mean(axis=1)/(ring @ total.mean(axis=1)))
-    if not checks.that("points-down", down > .9, f"{down:.0%} of your antenna's power goes below the horizon, and this "
-                       "antenna points down. Which row of the table is straight down?"):
-        checks.that("h-and-v", False, "fix points-down first")
-        return
-    # Straight down is one point, so the fields of the last row must describe one vector
-    turn = np.exp(1j*np.radians(2*np.arange(180)))
-    a, b = np.mean(Ct[-1]*turn), np.mean(Ct[-1]/turn)
-    c, d = np.mean(Cp[-1]*turn), np.mean(Cp[-1]/turn)
-    miss = (abs(c - 1j*a) + abs(d + 1j*b))/(abs(a) + abs(b) + 1e-12)
-    checks.that("h-and-v", miss < .05, "C_theta and C_phi do not fit together straight down, where all azimuths are the "
-                "same direction. Look for a sign, a conjugate, or V and H exchanged")
+RING = np.sin(np.linspace(0, np.pi, 91))        # the share of the sphere in each row of the table
 
 
-def flight(checks):
-    """Part 2: dist, theta_d and phi_d"""
-    v = checks.v
-    pos, R = np.asarray(v["pos"]), v["R_drone"]
-    n = len(pos)
-    if not shapes(checks, "one-per-time", v, dict(dist=(n,), theta_d=(n,), phi_d=(n,))):
-        return
-    dist, th, ph = (np.asarray(v[k]) for k in ("dist", "theta_d", "phi_d"))
-    checks.that("distance", np.allclose(dist**2, (pos**2).sum(axis=1), rtol=1e-3),
-                f"dist goes from {dist.min():.0f} to {dist.max():.0f} m, and does not match pos. Is the altitude in it?")
-    if not checks.that("in-range", th.min() >= -.01 and th.max() < 3.15 and np.abs(ph).max() < 6.3,
-                       f"theta_d goes from {th.min():.1f} to {th.max():.1f}, and phi_d from {ph.min():.1f} to {ph.max():.1f}. "
-                       "In radians, theta_d is between 0 and 3.14"):
-        checks.that("to-the-ground", False, "fix in-range first")
-        return
-    # Follow each direction for the distance, from the drone. It should end at the ground station
-    ray = np.stack([np.sin(th)*np.cos(ph), np.sin(th)*np.sin(ph), np.cos(th)], axis=1)
-    miss = np.linalg.norm(pos + R.apply(ray)*np.linalg.norm(pos, axis=1)[:, None], axis=1)
-    checks.that("to-the-ground", miss.max() < 1, f"following your angles from the drone misses the ground station by up to "
-                f"{miss.max():.0f} m. Check which end the direction starts from, and which way the rotation goes")
+def friis(pos):
+    """The loss between isotropic antennas at 28 GHz, in dB"""
+    return 20*np.log10(4*np.pi*np.linalg.norm(pos, axis=1)*28e9/3e8)
 
 
-def _add(loss):
-    """The net loss if the powers of the V and H antennas are added"""
-    return -10*np.log10(np.sum(10**(-np.asarray(loss)/10), axis=1))
+class DroneChecks:
+    def __init__(self, antenna, path, up, track):
+        self.antenna, self.path, self.up, self.track = antenna, path, up, track
 
+    def read_check(self):
+        """Look at the angles, and at the directions of the fields"""
+        part, a = Part(1), self.antenna
+        if not shapes(part, "grid", theta=(a.theta, (91,)), phi=(a.phi, (180,)),
+                      E_theta=(a.E_theta, (91, 180)), E_phi=(a.E_phi, (91, 180))):
+            return part.checks
+        theta, phi, Et, Ep = (np.asarray(x) for x in (a.theta, a.phi, a.E_theta, a.E_phi))
+        part.that("angles", abs(theta[0]) < .01 and abs(theta[-1] - np.pi) < .01 and 6.1 < phi[-1] - phi[0] < 6.3,
+                  f"theta goes from {theta[0]:.2f} to {theta[-1]:.2f}, and phi from {phi[0]:.2f} to {phi[-1]:.2f}. "
+                  "In radians, theta should go from 0 to 3.14, and phi should cover the whole circle once")
+        power = RING*(np.abs(Et)**2 + np.abs(Ep)**2).mean(axis=1)
+        down = float(power[46:].sum()/power.sum())
+        if not part.that("points-down", down > .9, f"{down:.0%} of your antenna's power goes below the horizon, and this "
+                         "antenna points down. Which row of the table is straight down?"):
+            part.that("h-and-v", False, "fix points-down first")
+            return part.checks
+        # Straight down is one point, so the fields of the last row must describe one vector
+        turn = np.exp(1j*np.radians(2*np.arange(180)))
+        a, b = np.mean(Et[-1]*turn), np.mean(Et[-1]/turn)
+        c, d = np.mean(Ep[-1]*turn), np.mean(Ep[-1]/turn)
+        miss = (abs(c - 1j*a) + abs(d + 1j*b))/(abs(a) + abs(b) + 1e-30)
+        part.that("h-and-v", miss < .05, "E_theta and E_phi do not fit together straight down, where all azimuths are the "
+                  "same direction. Look for a sign, a conjugate, or V and H exchanged")
+        return part.checks
 
-def _link(checks, v, loss, gain):
-    """Checks that parts 3 and 4 share"""
-    apart = float(np.abs(np.diff(np.asarray(v[loss]), axis=1)).max())
-    if not checks.that("v-and-h", apart > 3, f"the V and H columns of {loss} differ by at most {apart:.1f} dB. The drone's "
-                       "polarization turns as it flies, so they should differ by more. Are they two simulations?"):
-        checks.that("sionna-and-gains", False, "fix v-and-h first")
-        return
-    pos = np.asarray(v["pos"])
-    expected = 20*np.log10(4*np.pi*np.linalg.norm(pos, axis=1)*28e9/3e8) - np.asarray(v["gain_drone"]) - np.asarray(v[gain])
-    off = _add(v[loss]) - expected
-    k = np.abs(off).argmax()
-    checks.that("sionna-and-gains", abs(off[k]) < .3, f"with the powers of V and H added, polarization costs nothing, so "
-                f"Sionna's loss should follow from the distance and your two gains. They differ by up to {abs(off[k]):.1f} dB, "
-                f"at {np.asarray(v['t'])[k]:.0f} s. Compare the orientations you gave Sionna with those in your gains")
+    def scale_check(self):
+        """Look at the average of the directivity"""
+        part, a = Part(1), self.antenna
+        Ct, Cp = a.C_theta, a.C_phi
+        if any(x is None or np.shape(x) != (91, 180) for x in (Ct, Cp)):
+            part.that("average-one", False, f"C_theta and C_phi should have the shape of the fields, (91, 180). "
+                      f"They have {np.shape(Ct)} and {np.shape(Cp)}")
+            return part.checks
+        mean = float(RING @ (np.abs(Ct)**2 + np.abs(Cp)**2).mean(axis=1)/RING.sum())
+        part.that("average-one", abs(mean - 1) < .02, "the directivity should have an average of 1 over the sphere, where "
+                  f"each direction counts by its solid angle. Yours has an average of {mean:.2f}")
+        return part.checks
 
+    def direction_check(self):
+        """Look at the distance and the direction"""
+        part, p = Part(2), self.path
+        pos, n = np.asarray(p.pos), len(p.pos)
+        if not shapes(part, "one-per-time", dist=(p.dist, (n,)), theta_d=(p.theta_d, (n,)), phi_d=(p.phi_d, (n,))):
+            return part.checks
+        dist, th, ph = (np.asarray(x) for x in (p.dist, p.theta_d, p.phi_d))
+        part.that("distance", np.allclose(dist**2, (pos**2).sum(axis=1), rtol=1e-3),
+                  f"dist goes from {dist.min():.0f} to {dist.max():.0f} m, and does not match pos. Is the altitude in it?")
+        if not part.that("in-range", th.min() >= -.01 and th.max() < 3.15 and np.abs(ph).max() < 6.3,
+                         f"theta_d goes from {th.min():.1f} to {th.max():.1f}, and phi_d from {ph.min():.1f} to {ph.max():.1f}. "
+                         "In radians, theta_d is between 0 and 3.14"):
+            part.that("to-the-ground", False, "fix in-range first")
+            return part.checks
+        # Follow each direction for the distance, from the drone. It should end at the ground station
+        ray = np.stack([np.sin(th)*np.cos(ph), np.sin(th)*np.sin(ph), np.cos(th)], axis=1)
+        miss = np.linalg.norm(pos + p.R_drone.apply(ray)*np.linalg.norm(pos, axis=1)[:, None], axis=1)
+        part.that("to-the-ground", miss.max() < 1, f"following your angles from the drone misses the ground station by up to "
+                  f"{miss.max():.0f} m. Check which end the direction starts from, and which way the rotation goes")
+        return part.checks
 
-def link_up(checks):
-    """Part 3: loss_iso, loss_up, gain_drone and gain_up"""
-    v = checks.v
-    pos = np.asarray(v["pos"])
-    n = len(pos)
-    if not shapes(checks, "one-per-time", v, dict(loss_iso=(n,), loss_up=(n, 2), gain_drone=(n,), gain_up=(n,))):
-        return
-    iso = np.asarray(v["loss_iso"])
-    off = iso - 20*np.log10(4*np.pi*np.linalg.norm(pos, axis=1)*28e9/3e8)
-    checks.that("friis", np.abs(off).max() < .2, f"with isotropic antennas, Sionna should match the Friis formula at 28 GHz. "
-                f"loss_iso differs from it by up to {off[np.abs(off).argmax()]:.1f} dB. Did you add the powers of V and H?")
-    gain = np.asarray(v["gain_up"])
-    high = np.arcsin(pos[:, 2]/np.linalg.norm(pos, axis=1))
-    checks.that("points-up", abs(int(gain.argmax()) - int(high.argmax())) <= 2 and np.ptp(gain) > 5,
-                "an antenna that points up has its largest gain when the drone is highest in the sky. Yours has it at "
-                f"{np.asarray(v['t'])[gain.argmax()]:.0f} s. A negative pitch points up, and Sionna wants radians")
-    _link(checks, v, "loss_up", "gain_up")
+    def isotropic_check(self):
+        """Compare the isotropic loss with the Friis formula"""
+        part, pos = Part(3), np.asarray(self.path.pos)
+        iso = self.up.loss_iso
+        if iso is None or np.shape(iso) != (len(pos),):
+            part.that("friis", False, f"loss_iso should have one number for each of the {len(pos)} times. "
+                      + ("It is None" if iso is None else f"It has shape {np.shape(iso)}. Did you add the powers of V and H?"))
+            return part.checks
+        off = np.asarray(iso) - friis(pos)
+        part.that("friis", np.abs(off).max() < .2, f"with isotropic antennas, Sionna should match the Friis formula at 28 GHz. "
+                  f"loss_iso differs from it by up to {off[np.abs(off).argmax()]:.1f} dB. Did you add the powers of V and H?")
+        return part.checks
 
+    def simulate_check(self):
+        """Look at the loss with the real antennas, and compare it with your gains"""
+        part, u, pos = Part(3), self.up, np.asarray(self.path.pos)
+        n = len(pos)
+        if not shapes(part, "one-per-time", loss_iso=(u.loss_iso, (n,)), loss_up=(u.loss_up, (n, 2)),
+                      gain_drone=(u.gain_drone, (n,)), gain_up=(u.gain_up, (n,))):
+            return part.checks
+        gain = np.asarray(u.gain_up)
+        high = np.arcsin(pos[:, 2]/np.linalg.norm(pos, axis=1))
+        part.that("points-up", abs(int(gain.argmax()) - int(high.argmax())) <= 2 and np.ptp(gain) > 5,
+                  "an antenna that points up has its largest gain when the drone is highest in the sky. Yours has it at "
+                  f"{self.path.t[gain.argmax()]:.0f} s. A negative pitch points up, and Sionna wants radians")
+        self._link(part, "loss_up", u.loss_up, gain)
+        return part.checks
 
-def link_track(checks):
-    """Part 4: loss_track and gain_track"""
-    v = checks.v
-    n = len(np.asarray(v["pos"]))
-    if not shapes(checks, "one-per-time", v, dict(loss_track=(n, 2), gain_track=(n,))):
-        return
-    gain = np.asarray(v["gain_track"])
-    checks.that("on-target", np.ptp(gain) < .2 and gain.min() > np.max(v["gain_up"]) - .2,
-                "an antenna that tracks the drone keeps its largest gain all the time. Yours goes from "
-                f"{gain.min():.1f} to {gain.max():.1f} dBi")
-    _link(checks, v, "loss_track", "gain_track")
+    def track_check(self):
+        """Look at the loss and the gain with tracking"""
+        part, n = Part(4), len(self.path.pos)
+        if not shapes(part, "one-per-time", loss_track=(self.track.loss_track, (n, 2)), gain_track=(self.track.gain_track, (n,))):
+            return part.checks
+        gain = np.asarray(self.track.gain_track)
+        part.that("on-target", np.ptp(gain) < .2 and gain.min() > np.max(self.up.gain_up) - .2,
+                  "an antenna that tracks the drone keeps its largest gain all the time. Yours goes from "
+                  f"{gain.min():.1f} to {gain.max():.1f} dBi")
+        self._link(part, "loss_track", self.track.loss_track, gain)
+        return part.checks
 
-
-PARTS = [
-    (pattern, ["grid", "angles", "average-one", "points-down", "h-and-v"]),
-    (flight, ["one-per-time", "distance", "in-range", "to-the-ground"]),
-    (link_up, ["one-per-time", "friis", "points-up", "v-and-h", "sionna-and-gains"]),
-    (link_track, ["one-per-time", "on-target", "v-and-h", "sionna-and-gains"]),
-]
+    def _link(self, part, name, loss, gain):
+        """Checks that parts 3 and 4 share"""
+        loss, pos = np.asarray(loss), np.asarray(self.path.pos)
+        apart = float(np.abs(np.diff(loss, axis=1)).max())
+        if not part.that("v-and-h", apart > 3, f"the V and H columns of {name} differ by at most {apart:.1f} dB. The drone's "
+                         "polarization turns as it flies, so they should differ by more. Are they two simulations?"):
+            part.that("sionna-and-gains", False, "fix v-and-h first")
+            return
+        added = -10*np.log10(np.sum(10**(-loss/10), axis=1))
+        off = added - (friis(pos) - np.asarray(self.up.gain_drone) - gain)
+        k = np.abs(off).argmax()
+        part.that("sionna-and-gains", abs(off[k]) < .3, f"with the powers of V and H added, polarization costs nothing, so "
+                  f"Sionna's loss should follow from the distance and your two gains. They differ by up to {abs(off[k]):.1f} dB, "
+                  f"at {self.path.t[k]:.0f} s. Compare the orientations you gave Sionna with those in your gains")

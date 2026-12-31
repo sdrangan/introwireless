@@ -25,7 +25,7 @@ Run the commands on this page from the top of `introwireless-work`, with your
 llmgrader_work check labs/drone-antenna
 ```
 
-This is free. It runs `lab.py`, and marks each check `[ok]` or `[FIX]`. A failed check takes no points by itself, and
+This is free. It runs all of the steps, and marks each check `[ok]` or `[FIX]`. A failed check takes no points by itself, and
 passing every check is not a full score. The grader also reads your code, your plots and your README.
 
 So look at these yourself:
@@ -46,7 +46,10 @@ should then have:
 ```
 labs/drone-antenna/
 ├── README.md
-├── lab.py
+├── antenna.py
+├── flightpath.py
+├── link.py
+├── tracking.py
 └── results_final/
     ├── patterns.png
     ├── flight.png
@@ -162,6 +165,9 @@ Each time you ask for a grade, you pay for one.
 | `has no responses.xml` | Run `git pull` in `introwireless`. Then, in `introwireless-work`, run `llmgrader_work start ../introwireless/labs/drone-antenna` again. It keeps your work |
 | `with no key of yours` | [Save your key](../../getting_started/setup.md#use-your-key-in-the-terminal) |
 | `copy_grades` or `set_key` is an `invalid choice` | Run `pip install --upgrade llmgrader-lab` |
+| `No module named 'llmgrader_lab.steps'` | Your tool is older than 0.10. Run `pip install --upgrade llmgrader-lab` |
+| A step says `[wait]` | It uses something from an earlier step. Fix the step that it names first |
+| `it did not make patterns.png`, or another plot | Your method has to return its figure. End it with `return fig` |
 | `changed since the last run`, or `out of date` | Repeat steps 1 to 3 of this page |
 | `is private, or does not exist` | On GitHub, open the repository's **Settings**, and see if it is private. If so, choose **Private GitHub**, or send the folder |
 

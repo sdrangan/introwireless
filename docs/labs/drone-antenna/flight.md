@@ -17,7 +17,7 @@ The ground station is at the origin. The drone speeds up, passes nearly overhead
 The path is given:
 
 ```python
-t, pos, R_drone = flight()
+self.t, self.pos, self.R_drone = flight()
 ```
 
 `pos` has the position at each time. `R_drone` is the orientation, a SciPy `Rotation`: `R_drone.apply(v)` takes
@@ -45,15 +45,19 @@ it is on the ground. Find the times when this happens, and look at what the dron
 
 ### What to do in Part 2
 
+Write your code in `flightpath.py`: steps 1 and 2 in `direction()`, with the function `local_angles()`, and step 3 in `show()`.
+
 1. Find the distance `dist` between the drone and the ground station at each time.
 2. Find the direction from the drone to the ground station in the drone's own frame, `theta_d` and `phi_d`, in
    radians. Use SciPy for the rotation.
 3. Plot the path from above. Against time, plot the distance; the drone's yaw, pitch and roll; and `theta_d` and
-   `phi_d`. Save the plots as `results/flight.png`.
+   `phi_d`. Return the figure, and the lab saves it as `results/flight.png`.
 4. In the README, give:
    * The smallest distance, and when it happens
    * The largest angle between the ground station and the drone's own straight down, 180° − θ, and when it happens
    * The drone's pitch and roll at that time
+
+Test it with `python lab_build.py --through show_flight`.
 
 ## Part 3: The ground antenna points up
 
@@ -86,11 +90,15 @@ isotropic curve has the same distance.
 
 ### What to do in Part 3
 
+Write your code in `link.py`. First write the simulation, `net_loss()`, and try it with isotropic antennas in
+`isotropic()`: you know what the answer should be. Then use the real antennas in `simulate()`, and plot both in
+`show_link()`.
+
 1. Find the net loss along the flight with isotropic antennas at both ends, `loss_iso`, and with the real antennas,
    `loss_up`. Give `loss_up` two columns: a V ground antenna, and an H one.
 2. Find the gain of each antenna toward the other, in dBi: `gain_drone` and `gain_up`.
 3. Plot the net loss against time for isotropic, V and H, with a line at the limit. Below it, plot for V what changes
-   the loss: both gains, and the polarization loss. Save the plots as `results/link_up.png`.
+   the loss: both gains, and the polarization loss. Return the figure, and the lab saves it as `results/link_up.png`.
 4. In the README, make a table for isotropic, V and H: the largest net loss, when it happens, and the percent of the
    time that the loss is above the limit.
 5. In the README, take the worst time for V:
@@ -98,6 +106,9 @@ isotropic curve has the same distance.
    * Say which antenna costs the most, compared with an isotropic one
 6. In the README, say when real antennas are better than isotropic ones, and when they are worse. Say where the drone
    is at those times.
+
+Test it with `python lab_build.py --through isotropic_check`, then `--through simulate_check`, and then
+`--through show_up`.
 
 ## Part 4: The ground antenna tracks the drone
 
@@ -114,13 +125,18 @@ The link is much better, and it still fails.
 
 ### What to do in Part 4
 
+Write your code in `track()`, in `tracking.py`. It uses your `net_loss()` and `show_link()` from Part 3.
+
 1. Find the net loss in V and H, `loss_track`, and the gain of the ground antenna, `gain_track`.
-2. Make the same two plots as in Part 3. Save them as `results/link_track.png`.
+2. Look at the same two plots as in Part 3. The lab makes them with your `show_link()`, and saves them as
+   `results/link_track.png`.
 3. In the README, make a table that compares Part 3 with this part, for V and H: the largest net loss, when it
    happens, and the percent of the time above the limit.
 4. In the README, give the isotropic loss, both gains and the polarization loss at the worst time for V. Say what
    costs the most now, and what the drone is doing at that time. Do the same for the worst time for H.
 5. In the README, recommend **one** more change to the system, and use your numbers to say how many dB it would save
    at the worst time.
+
+Test it with `python lab_build.py --through show_track`.
 
 Next: [Check and Submit](./submit.md)
