@@ -2,7 +2,7 @@
 title: Submitting on Gradescope
 parent: Getting Started
 grand_parent: Introduction to Wireless
-nav_order: 5
+nav_order: 6
 ---
 
 # Submitting on Gradescope

@@ -28,6 +28,7 @@ class Antenna:
         # TODO:  Convert elevation to the course's inclination theta, in radians, with one value for each row.
         #   Elevation -90 is straight up in this file, so theta = 0 there. Elevation +90 is straight down, so theta = pi
         self.theta = ...
+        return      # a good line for a breakpoint: all the variables above are set here
 
     def scale(self):
         """Scale the fields to directivity"""

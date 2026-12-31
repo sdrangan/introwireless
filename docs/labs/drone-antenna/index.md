@@ -83,17 +83,27 @@ write the code yourself.
    ```
 
    You do the lines marked `YOU`. The lab runs the others: your code, and a check of what it found.
+   [Run and Debug a Lab](../../getting_started/debug.md) explains the steps, the checks and the marks.
 
-5. **Write a piece, and run the lab up to there,** as often as you like:
+5. **Write a piece, and run it.** For `read()`, that is the step `read`:
+
+   ```bash
+   python lab_build.py --through read
+   ```
+
+   `[ok]` here says only that your code ran. The numbers can still be wrong, so look at a few of them: print them, or
+   [stop in your code with F5](../../getting_started/debug.md#stop-and-look-at-your-variables) in VS Code.
+
+6. **Then run its check,** the step with `_check` in its name:
 
    ```bash
    python lab_build.py --through read_check
    ```
 
-   Each step says `[ok]`, `[FIX]` or `[TODO]`, and `Next` says what to do now. A step that needs something you have not
-   written yet waits for it. Without `--through`, all of the steps run.
+   Now `[FIX]` says that a result is wrong, and what to look at. `[TODO]` is a piece that you have not written, and a step
+   that needs it waits. `Next` says what to do now. Without `--through`, all of the steps run.
 
-6. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part. Go back to the top of
+7. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part. Go back to the top of
    `introwireless-work` for that, with `cd ../..`.
 
 You can do the parts in another way too: read all of the files first, or try a few lines in a notebook and move them
@@ -106,8 +116,7 @@ from llmgrader_lab.steps import load
 load("read")["E_theta"].shape
 ```
 
-[Do a Lab in Steps](https://sdrangan.github.io/llmgrader/docs/student/labsteps.html) has more, such as how to use a
-debugger.
+[Do a Lab in Steps](https://sdrangan.github.io/llmgrader/docs/student/labsteps.html) has more about the steps.
 
 | File | What it is |
 |---|---|

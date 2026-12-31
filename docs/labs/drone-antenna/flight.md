@@ -57,7 +57,8 @@ Write your code in `flightpath.py`: steps 1 and 2 in `direction()`, with the fun
    * The largest angle between the ground station and the drone's own straight down, 180° − θ, and when it happens
    * The drone's pitch and roll at that time
 
-Test it with `python lab_build.py --through show_flight`.
+Test it with `python lab_build.py --through direction`, and look at a few values of `theta_d`. Then run `--through direction_check`,
+and then `--through show_flight`.
 
 ## Part 3: The ground antenna points up
 
@@ -107,8 +108,8 @@ Write your code in `link.py`. First write the simulation, `net_loss()`, and try 
 6. In the README, say when real antennas are better than isotropic ones, and when they are worse. Say where the drone
    is at those times.
 
-Test it with `python lab_build.py --through isotropic_check`, then `--through simulate_check`, and then
-`--through show_up`.
+Test it with `python lab_build.py --through isotropic`, and look at your values. Then run `--through isotropic_check`. Do the
+same with `simulate` and `simulate_check`, and then run `--through show_up`.
 
 ## Part 4: The ground antenna tracks the drone
 
@@ -137,6 +138,7 @@ Write your code in `track()`, in `tracking.py`. It uses your `net_loss()` and `s
 5. In the README, recommend **one** more change to the system, and use your numbers to say how many dB it would save
    at the worst time.
 
-Test it with `python lab_build.py --through show_track`.
+Test it with `python lab_build.py --through track`, and look at your values. Then run `--through track_check`, and then
+`--through show_track`.
 
 Next: [Check and Submit](./submit.md)

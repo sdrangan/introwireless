@@ -94,7 +94,15 @@ other steps use starts with `self.`, such as `self.C_theta`.
    * The smallest θ where the average directivity around the circle is 0 dBi or more. If the ground station is
      higher than this in the drone's frame, the antenna is worse on average than an isotropic one
 
-Test it with `python lab_build.py --through read_check`, then `--through scale_check`, and then
-`--through show_pattern`.
+Test each piece when you have written it. Run the step, look at a few values, and then run its check:
+
+| Piece | Run it | Look at | Check it |
+|---|---|---|---|
+| `read()` | `--through read` | The first and last `theta` | `--through read_check` |
+| `scale()` | `--through scale` | `scale` | `--through scale_check` |
+| `show()` | `--through show_pattern` | `results/patterns.png` | Compare it with the plot above |
+
+Each one goes after `python lab_build.py`, or press F5 in VS Code and type the step.
+[Run and Debug a Lab](../../getting_started/debug.md) shows how to look at the values.
 
 Next: [the flight and the link](./flight.md).

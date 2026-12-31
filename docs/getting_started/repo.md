@@ -153,8 +153,7 @@ The key is saved in your home folder, outside your repositories. If you already 
 
 ### Use it
 
-* **In VS Code,** choose the environment once with **Python: Select Interpreter**, in the Command Palette. It is the one in
-  `wireless/.venv`.
+* **In VS Code,** [choose the class's Python](./debug.md#choose-the-classs-python) once. It is the one in `wireless/.venv`.
 * **To run a demo,** start Jupyter with `jupyter lab`, and open a notebook in `introwireless/demos`.
 * **To get new material,** run `git pull` in `introwireless`. That is why you work in your own repository:
   your changes and ours never collide.
