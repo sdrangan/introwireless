@@ -12,4 +12,5 @@ has_toc: false
 * [Your Repository](./repo.md): your own repository for your answers, labs and projects, and how to set up Python next to it, with an agent or by hand.
 * [Slides and Demos](./slides.md): how to view the slides and run the demos.
 * [Questions and Labs](./questions.md): four ways to answer the questions and do the labs, from the portal to an agent.
+* [Run and Debug a Lab](./debug.md): what the steps and the checks are, what to run, and how to look at your variables in VS Code.
 * [Submitting on Gradescope](./gradescope.md): how NYU students hand in their grades.

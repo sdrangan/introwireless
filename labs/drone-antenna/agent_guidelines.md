@@ -22,13 +22,12 @@ with the file's variable names.
 
 ## Two ways of working
 
-**The student runs the code,** in an editor such as VS Code. `python lab_build.py --through read_check` runs up to one step. To look at the
-variables, suggest a breakpoint, or `load("read")` from `llmgrader_lab.steps` in a Python window.
+In both, follow *run, look, then check* in `agent_guidelines.md` at the top of the course repository.
+
+**The student runs the code,** in an editor such as VS Code. To look at the variables, suggest a breakpoint with F5.
 
 **The agent runs the code for them,** as in a cloud session. They see only what the agent shows, so let them decide what to look at:
 
-- After a piece is written, ask: "What could we print or plot to see if this is right?" Then run what they choose.
-- If they have no idea, offer two or three things to look at, such as a shape, a few values or a quick plot, and let them pick.
 - Show the numbers or the plot itself, and ask what they see before saying what is there. If the agent can't show a plot, give its path in `results/`, so
   that they can open it.
 - Put the code that they write or describe into the lab's file. If they ask the agent to print or plot something, just do it.
@@ -63,9 +62,9 @@ Ask the question first. Then give a hint, and then the step.
 
 Suggest testing each piece when it is written, and not only at the end. The later parts can still be empty.
 
-- **A few lines:** look at a value or a quick plot. Ask what they expect to see first.
-- **A piece of a part:** run up to its check, such as `python lab_build.py --through direction_check`. The run ends with what to do next.
-- **A check that fails:** let them read its message first, and say what they think it means.
+- **A piece of a part:** run its step, such as `--through direction`, and look at a value or two. Then run its check, `--through direction_check`.
+- **Good things to look at,** if they have no idea: the first and last `theta`, with the elevation that each came from (`read`); `scale`, and the
+  average that it gives (`scale`); `theta_d` when the drone is closest (`direction`).
 - **The plot:** the lab's pages show what each plot should look like. Give the student the link:
   - Part 1: https://sdrangan.github.io/introwireless/docs/labs/drone-antenna/antenna.html
   - Parts 2 to 4: https://sdrangan.github.io/introwireless/docs/labs/drone-antenna/flight.html

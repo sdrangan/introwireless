@@ -117,8 +117,9 @@ them. You edit a line, run the step, and ask about what you see.
 
 1. Do [the set-up on your computer](./repo.md#set-up-your-computer), once.
 2. In VS Code, open the folder of your `introwireless-work`.
-3. Choose the environment in `wireless/.venv` with **Python: Select Interpreter**, in the Command Palette.
+3. [Choose the class's Python](./debug.md#choose-the-classs-python), in `wireless/.venv`.
 4. Tell your agent *Start lab 1*, or type the commands on the lab's page.
+5. Press F5 to run a step, stop in your code and look at your variables: [Run and Debug a Lab](./debug.md).
 
 A lab also works in a cloud session, such as [claude.ai/code](https://claude.ai/code). But there you describe each change in the chat, and the
 agent makes it for you. That is an awkward way to write code, so use it when you can't use your own computer.
