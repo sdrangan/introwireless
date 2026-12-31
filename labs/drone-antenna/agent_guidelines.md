@@ -22,7 +22,7 @@ with the file's variable names.
 
 ## Two ways of working
 
-In both, follow *run, look, then check* in `agent_guidelines.md` at the top of the course repository.
+In both, run the step, look at a few values, and then check. `agent_guidelines.md` at the top of the course repo says how.
 
 **The student runs the code,** in an editor such as VS Code. To look at the variables, suggest a breakpoint with F5.
 
