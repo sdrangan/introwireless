@@ -52,7 +52,7 @@ and [Check and Submit](./submit.md) shows how to submit it.
 
 You need Python on your computer, and no GPU. The whole lab runs in less than a minute.
 
-The lab runs in steps, which need version 0.10 or later of LLM Grader's tool. To update it, run
+The lab runs in steps, which need version 0.11.1 or later of LLM Grader's tool. To update it, run
 `pip install --upgrade llmgrader-lab`.
 
 ## Doing the lab
@@ -91,7 +91,7 @@ write the code yourself.
    python lab_build.py --through read
    ```
 
-   `[ok]` here says only that your code ran. The numbers can still be wrong, so look at a few of them: print them, or
+   `[ran]` says only that your code ran. The numbers can still be wrong, so look at a few of them: print them, or
    [stop in your code with F5](../../getting_started/debug.md#stop-and-look-at-your-variables) in VS Code.
 
 6. **Then run its check,** the step with `_check` in its name:
@@ -100,7 +100,7 @@ write the code yourself.
    python lab_build.py --through read_check
    ```
 
-   Now `[FIX]` says that a result is wrong, and what to look at. `[TODO]` is a piece that you have not written, and a step
+   `[ok]` says that a result looks right. `[FIX]` says that it is wrong, and what to look at. `[TODO]` is a piece that you have not written, and a step
    that needs it waits. `Next` says what to do now. Without `--through`, all of the steps run.
 
 7. **[Check and submit](./submit.md)** when you are done, or to get feedback on one part. Go back to the top of

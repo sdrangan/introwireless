@@ -46,7 +46,7 @@ For each piece that you write:
    ```
 
 2. **Look at a few values.** Before you look, say what you expect. Print them, or [stop in your code](#stop-and-look-at-your-variables).
-3. **Run its check.**
+3. **Run its check.** `Next`, at the end of the output, names it.
 
    ```bash
    python lab_build.py --through read_check
@@ -57,14 +57,15 @@ For each piece that you write:
 Some pieces have no check, such as a plot. Compare those with the picture on the lab's page.
 
 {: .important }
-> **`[ok]` on a step says that your code ran, and not that it is right.** A wrong sign or a wrong unit runs without an error.
-> After such a step, `Next` can already name the next piece. Run the check first.
+> **`[ran]` says that your code ran, and not that it is right.** A wrong sign or a wrong unit runs without an error. Only a check
+> prints `[ok]`.
 
 ## What the output says
 
 | Mark | On a step | On a check |
 |---|---|---|
-| `[ok]` | Your code ran. Nothing has checked the result yet | This result looks right |
+| `[ran]` | Your code ran. Nothing has checked the result yet | |
+| `[ok]` | | This result looks right |
 | `[TODO]` | You have not written this piece yet | |
 | `[FIX]` | Your code stopped with an error. It names the line | This result is wrong. It says what you have, and what to look at |
 | `[wait]` | It needs something from an earlier step. Fix that one first | The same |
@@ -146,5 +147,6 @@ F5 finds `wireless/.venv` by itself. The rest of VS Code, such as its terminal a
 | `Variable ${fileDirname} can not be resolved`, or `lab_build.py` is not found | Open one of the lab's own files, such as `antenna.py`, click in it, and press F5 again |
 | `No module named 'llmgrader_lab'`, or `'sionna'` | This is another Python. [Choose the class's Python](#choose-the-classs-python) |
 | The Python in `.venv` is not found | Do the [set-up](./repo.md#set-up-your-computer), with `.venv` in `wireless`. If your packages are somewhere else, see [above](#choose-the-classs-python) |
+| A step that is not a check prints `[ok]`, or `Next` skips the check | Your tool is older than 0.11.1. With the class's environment active, run `pip install --upgrade llmgrader-lab` |
 | `invalid choice` | The step's name is not right. The message lists the names |
 | It does not stop at the red dot | That line did not run. See that the step you typed is the one that calls your function, and that no earlier step failed |
