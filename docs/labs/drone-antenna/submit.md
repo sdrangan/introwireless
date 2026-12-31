@@ -148,7 +148,7 @@ Gradescope does not grade the lab again. It reads the score from the file.
 
 ## Ask your AI agent
 
-`start` also adds a skill for AI agents, such as Claude Code, to your repository. Open yours in `introwireless-work`,
+`start` also adds a skill for AI agents, such as Claude Code, GitHub Copilot and Codex, to your repository. Open yours in `introwireless-work`,
 and say, for example:
 
 * *I am stuck on Part 2. How do I start?*
