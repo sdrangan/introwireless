@@ -1,6 +1,7 @@
 """Part 1: the antenna pattern. The data is described in DATA.md."""
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 from drone import register_grid_antenna
 
@@ -9,21 +10,23 @@ class Antenna:
     def __init__(self, file="uav_patch_bottom.csv.gz"):
         self.file = file
         self.ntheta = 91            # elevations in the file, from -90 to 90 degrees
-        self.nphi_full = 181        # azimuths in the file, from 0 to 360 degrees
-        self.nphi = 180             # azimuths after the repeated one, 360, is removed
+        self.nphi = 180             # azimuths, from 0 to 358 degrees. The file also has 360, which repeats 0
 
     def read(self):
         """Read the antenna's fields and their angles"""
-        # Given: the file has a row for each direction, on a grid of ntheta elevations by nphi_full azimuths
-        data = np.genfromtxt(self.file, delimiter=",", skip_header=1)
-        grid = data.reshape(self.ntheta, self.nphi_full, -1)      # grid[i, j] is the file's row for elevation i and azimuth j
+        # Given: the file has a row for each direction. Azimuth 360 is the same direction as 0, so leave it out
+        data = pd.read_csv(self.file)
+        data = data[data["Azimuth"] < 360]
 
-        # Given: azimuth 360 is the same direction as 0, so leave it out. The tables are then ntheta by nphi
-        grid = grid[:, :self.nphi]
-        self.phi = np.radians(grid[0, :, 2])
-        self.E_theta = grid[..., 4] + 1j*grid[..., 5]       # V
-        self.E_phi = grid[..., 6] + 1j*grid[..., 7]         # H
-        elevation = grid[:, 0, 1]       # the file's elevation of each row, in degrees: ntheta values, from -90 to 90
+        # Given: the angles along each side of the grid
+        self.phi = np.radians(data["Azimuth"].unique())
+        elevation = data["Elevation"].unique()      # in degrees: ntheta values, from -90 to 90
+
+        # Given: the fields, as tables of ntheta by nphi. E_theta[i, j] is for elevation i and azimuth j
+        E_theta = data["TotVReal"] + 1j*data["TotVImag"]        # V
+        E_phi = data["TotHReal"] + 1j*data["TotHImag"]          # H
+        self.E_theta = E_theta.to_numpy().reshape(self.ntheta, self.nphi)
+        self.E_phi = E_phi.to_numpy().reshape(self.ntheta, self.nphi)
 
         # TODO:  Convert elevation to the course's inclination theta, in radians, with one value for each row.
         #   Elevation -90 is straight up in this file, so theta = 0 there. Elevation +90 is straight down, so theta = pi

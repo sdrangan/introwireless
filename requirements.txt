@@ -1,5 +1,6 @@
 # To run the demos on your own computer. See docs/getting_started/.
 numpy
+pandas
 scipy
 matplotlib
 sionna-rt
