@@ -33,7 +33,7 @@ Divide what arrives by what was sent. Without an offset, the result is one numbe
 
 <img src="images/turning.png" alt="Left: the phase of the gain grows steadily with time when there is an offset, and is flat once it is removed. Right: in the complex plane, the gain with an offset goes around a circle, and the corrected gain stays at one point." width="760">
 
-With an offset, the gain turns in a circle, once every 1/|CFO| seconds. A receiver must find the offset and remove it.
+With an offset, the gain turns in a circle, and a larger offset turns it faster. A receiver must find the offset and remove it.
 
 ## Three estimators
 
