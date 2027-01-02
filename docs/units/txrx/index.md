@@ -20,6 +20,10 @@ From bits to an RF signal and back, one block at a time.
 
 *Planned.*
 
+## Demos
+
+* [Estimate a Carrier Frequency Offset](../../demos/frequency-offset/): simulate it, estimate it, measure the error against the SNR, and try it on a pair of radios.
+
 ## Lab
 
 *Planned.* Build a simple transmitter with a pulse-shaping filter on the Pluto and measure its PSD.

@@ -10,4 +10,5 @@
   <item id="rotations" unit="Unit 1: Free Space Propagation"/>
   <item id="drone-antenna" unit="Lab 1: A Drone Antenna"/>
   <item id="reflection" unit="Unit 3: Multipath Channels"/>
+  <item id="frequency-offset" unit="Unit 2: Upconversion and TX-RX Filtering"/>
 </materials>
