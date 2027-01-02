@@ -4,6 +4,7 @@ pandas
 scipy
 matplotlib
 sionna-rt
+torch
 jupyterlab
 # To start a unit or a lab, check it, and have it graded
 llmgrader-lab>=0.11.1
