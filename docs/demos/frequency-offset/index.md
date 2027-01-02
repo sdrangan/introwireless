@@ -2,7 +2,7 @@
 title: Estimate a Carrier Frequency Offset
 parent: Demos
 grand_parent: Introduction to Wireless
-nav_order: 4
+nav_order: 3
 ---
 
 # Estimate a Carrier Frequency Offset
